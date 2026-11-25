@@ -1,0 +1,20 @@
+## Cenário irace: BRKGA BLOCOS COM CHANCE FIXA
+## Rodar a partir desta pasta:  irace --scenario scenario-blocks.txt
+parameterFile      = "./parameters-blocks.txt"
+targetRunner       = "./target-runner-blocks"
+execDir            = "./exec-blocks"
+logFile            = "./irace.Rdata"   # relativo ao execDir
+
+## Instâncias de treino (seeds 8, 9 e 10). As seeds 1 a 7 ficam para teste.
+trainInstancesDir  = "../Instancias"
+trainInstancesFile = "./instances-train.txt"
+
+## Orçamento: 1000 execuções do solver (cada uma com limite de 100 gerações)
+maxExperiments     = 1000
+
+## Execuções em paralelo (a máquina tem 8 núcleos)
+parallel           = 6
+
+## Teste estatístico baseado em postos (Friedman): os custos das instâncias
+## têm escalas muito diferentes, então comparar postos é mais justo.
+testType           = "F-test"

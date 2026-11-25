@@ -1,0 +1,7 @@
+# Parâmetros do BRKGA PADRÃO (crossover uniforme com rho_e fixo)
+# nome        flag              tipo  faixa
+pop           "--pop "          i     (50, 200)
+elite         "--elite "        r     (0.10, 0.30)
+mutant        "--mutant "       r     (0.05, 0.30)
+stagnation    "--stagnation "   i     (10, 50)
+rho_e         "--rho-e "        r     (0.55, 0.85)

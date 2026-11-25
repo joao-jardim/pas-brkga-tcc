@@ -1,0 +1,5006 @@
+{
+  "BCC109": [
+    {
+      "course": "COM",
+      "period": 1
+    }
+  ],
+  "BCC201": [
+    {
+      "course": "COM",
+      "period": 1
+    },
+    {
+      "course": "BIA",
+      "period": 1
+    }
+  ],
+  "BCC501": [
+    {
+      "course": "COM",
+      "period": 1
+    }
+  ],
+  "MTM122": [
+    {
+      "course": "COM",
+      "period": 1
+    },
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "EST",
+      "period": 1
+    },
+    {
+      "course": "FSB",
+      "period": 1
+    },
+    {
+      "course": "FSL",
+      "period": 1
+    },
+    {
+      "course": "MTB",
+      "period": 2
+    },
+    {
+      "course": "MTL",
+      "period": 2
+    },
+    {
+      "course": "QLI",
+      "period": 2
+    },
+    {
+      "course": "QUI",
+      "period": 1
+    }
+  ],
+  "MTM131": [
+    {
+      "course": "COM",
+      "period": 1
+    },
+    {
+      "course": "EST",
+      "period": 1
+    },
+    {
+      "course": "FSB",
+      "period": 1
+    },
+    {
+      "course": "FSL",
+      "period": 1
+    },
+    {
+      "course": "MTB",
+      "period": 1
+    },
+    {
+      "course": "MTL",
+      "period": 1
+    },
+    {
+      "course": "QLI",
+      "period": 1
+    },
+    {
+      "course": "QUI",
+      "period": 1
+    }
+  ],
+  "BCC101": [
+    {
+      "course": "COM",
+      "period": 2
+    },
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 1
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC136": [
+    {
+      "course": "COM",
+      "period": 2
+    }
+  ],
+  "BCC137": [
+    {
+      "course": "COM",
+      "period": 2
+    },
+    {
+      "course": "BIA",
+      "period": 2
+    }
+  ],
+  "BCC324": [
+    {
+      "course": "COM",
+      "period": 2
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "EAD700": [
+    {
+      "course": "COM",
+      "period": 2
+    }
+  ],
+  "MTM123": [
+    {
+      "course": "COM",
+      "period": 2
+    },
+    {
+      "course": "EST",
+      "period": 2
+    },
+    {
+      "course": "FSB",
+      "period": 2
+    },
+    {
+      "course": "FSL",
+      "period": 2
+    },
+    {
+      "course": "MTB",
+      "period": 3
+    },
+    {
+      "course": "MTL",
+      "period": 3
+    },
+    {
+      "course": "QUI",
+      "period": 2
+    }
+  ],
+  "BCC102": [
+    {
+      "course": "COM",
+      "period": 3
+    }
+  ],
+  "BCC111": [
+    {
+      "course": "COM",
+      "period": 3
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC138": [
+    {
+      "course": "COM",
+      "period": 3
+    },
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 3
+    }
+  ],
+  "BCC203": [
+    {
+      "course": "COM",
+      "period": 3
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC263": [
+    {
+      "course": "COM",
+      "period": 3
+    }
+  ],
+  "MTM112": [
+    {
+      "course": "COM",
+      "period": 3
+    },
+    {
+      "course": "EST",
+      "period": 3
+    },
+    {
+      "course": "FSB",
+      "period": 2
+    },
+    {
+      "course": "FSL",
+      "period": 4
+    },
+    {
+      "course": "MTB",
+      "period": 2
+    },
+    {
+      "course": "MTL",
+      "period": 2
+    },
+    {
+      "course": "QUI",
+      "period": 2
+    }
+  ],
+  "BCC105": [
+    {
+      "course": "COM",
+      "period": 4
+    },
+    {
+      "course": "MTB",
+      "period": 4
+    },
+    {
+      "course": "MTL",
+      "period": 6
+    },
+    {
+      "course": "QUI",
+      "period": 4
+    }
+  ],
+  "BCC112": [
+    {
+      "course": "COM",
+      "period": 4
+    },
+    {
+      "course": "BIA",
+      "period": 4
+    }
+  ],
+  "BCC139": [
+    {
+      "course": "COM",
+      "period": 4
+    }
+  ],
+  "BCC204": [
+    {
+      "course": "COM",
+      "period": 4
+    },
+    {
+      "course": "BIA",
+      "period": 5
+    }
+  ],
+  "BCC264": [
+    {
+      "course": "COM",
+      "period": 4
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "EST202": [
+    {
+      "course": "COM",
+      "period": 4
+    },
+    {
+      "course": "BIA",
+      "period": 2
+    },
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    },
+    {
+      "course": "MTB",
+      "period": 3
+    },
+    {
+      "course": "MTL",
+      "period": 5
+    },
+    {
+      "course": "QLI",
+      "period": 2
+    },
+    {
+      "course": "QUI",
+      "period": 3
+    }
+  ],
+  "BCC107": [
+    {
+      "course": "COM",
+      "period": 5
+    },
+    {
+      "course": "BIA",
+      "period": 4
+    },
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "BCC113": [
+    {
+      "course": "COM",
+      "period": 5
+    }
+  ],
+  "BCC114": [
+    {
+      "course": "COM",
+      "period": 5
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC241": [
+    {
+      "course": "COM",
+      "period": 5
+    },
+    {
+      "course": "BIA",
+      "period": 3
+    }
+  ],
+  "BCC244": [
+    {
+      "course": "COM",
+      "period": 5
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC361": [
+    {
+      "course": "COM",
+      "period": 5
+    }
+  ],
+  "BCC115": [
+    {
+      "course": "COM",
+      "period": 6
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC116": [
+    {
+      "course": "COM",
+      "period": 6
+    }
+  ],
+  "BCC141": [
+    {
+      "course": "COM",
+      "period": 6
+    }
+  ],
+  "BCC328": [
+    {
+      "course": "COM",
+      "period": 6
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC502": [
+    {
+      "course": "COM",
+      "period": 6
+    }
+  ],
+  "BCC117": [
+    {
+      "course": "COM",
+      "period": 7
+    }
+  ],
+  "BCC118": [
+    {
+      "course": "COM",
+      "period": 7
+    }
+  ],
+  "BCC119": [
+    {
+      "course": "COM",
+      "period": 7
+    }
+  ],
+  "BCC327": [
+    {
+      "course": "COM",
+      "period": 7
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC120": [
+    {
+      "course": "COM",
+      "period": 8
+    }
+  ],
+  "DIR260": [
+    {
+      "course": "COM",
+      "period": 8
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "FIL823": [
+    {
+      "course": "COM",
+      "period": 8
+    }
+  ],
+  "BCC121": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC122": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC123": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC124": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC125": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC126": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC127": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC128": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC129": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 4
+    }
+  ],
+  "BCC131": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 5
+    }
+  ],
+  "BCC132": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC133": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC134": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC135": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC140": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC142": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC143": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC402": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC407": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC409": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC421": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC422": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC423": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC425": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC442": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC445": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    },
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "BCC446": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC447": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC448": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC449": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC450": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC461": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC463": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC464": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC465": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC482": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC483": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC485": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC486": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC488": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "BCC601": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "CAT141": [
+    {
+      "course": "COM",
+      "period": 0
+    }
+  ],
+  "FIS827": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    },
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "LET966": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    },
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "CBL",
+      "period": 9
+    },
+    {
+      "course": "EST",
+      "period": 0
+    },
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 2
+    },
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "MTL",
+      "period": 3
+    },
+    {
+      "course": "QLI",
+      "period": 1
+    },
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "PRO035": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "PRO315": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    },
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "ATV100": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "BIA",
+      "period": 0
+    },
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    },
+    {
+      "course": "EST",
+      "period": 0
+    },
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    },
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    },
+    {
+      "course": "QLI",
+      "period": 0
+    },
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "ATV300": [
+    {
+      "course": "COM",
+      "period": 0
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    },
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "BIA101": [
+    {
+      "course": "BIA",
+      "period": 1
+    }
+  ],
+  "MTM700": [
+    {
+      "course": "BIA",
+      "period": 1
+    }
+  ],
+  "MTM730": [
+    {
+      "course": "BIA",
+      "period": 1
+    }
+  ],
+  "BIA102": [
+    {
+      "course": "BIA",
+      "period": 2
+    }
+  ],
+  "MTM702": [
+    {
+      "course": "BIA",
+      "period": 2
+    }
+  ],
+  "BIA104": [
+    {
+      "course": "BIA",
+      "period": 3
+    }
+  ],
+  "BIA105": [
+    {
+      "course": "BIA",
+      "period": 3
+    }
+  ],
+  "BIA106": [
+    {
+      "course": "BIA",
+      "period": 3
+    }
+  ],
+  "BIA201": [
+    {
+      "course": "BIA",
+      "period": 4
+    }
+  ],
+  "BIA202": [
+    {
+      "course": "BIA",
+      "period": 5
+    }
+  ],
+  "EST326": [
+    {
+      "course": "BIA",
+      "period": 5
+    }
+  ],
+  "BIA110": [
+    {
+      "course": "BIA",
+      "period": 6
+    }
+  ],
+  "BIA111": [
+    {
+      "course": "BIA",
+      "period": 6
+    }
+  ],
+  "BIA112": [
+    {
+      "course": "BIA",
+      "period": 6
+    }
+  ],
+  "BIA203": [
+    {
+      "course": "BIA",
+      "period": 6
+    }
+  ],
+  "BIA204": [
+    {
+      "course": "BIA",
+      "period": 7
+    }
+  ],
+  "BIA205": [
+    {
+      "course": "BIA",
+      "period": 8
+    }
+  ],
+  "BCC851": [
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BCC852": [
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "CBI076": [
+    {
+      "course": "BIA",
+      "period": 0
+    },
+    {
+      "course": "CBB",
+      "period": 7
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CSO113": [
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "EST313": [
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "EST333": [
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "FIL110": [
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "FIL612": [
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "FIL613": [
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "FIL622": [
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "FIL643": [
+    {
+      "course": "BIA",
+      "period": 0
+    },
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 3
+    }
+  ],
+  "FIL652": [
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "FIS118": [
+    {
+      "course": "BIA",
+      "period": 0
+    },
+    {
+      "course": "CBL",
+      "period": 2
+    },
+    {
+      "course": "FSB",
+      "period": 1
+    },
+    {
+      "course": "FSL",
+      "period": 1
+    },
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "FIS123": [
+    {
+      "course": "BIA",
+      "period": 0
+    },
+    {
+      "course": "FSB",
+      "period": 1
+    },
+    {
+      "course": "FSL",
+      "period": 1
+    }
+  ],
+  "FIS331": [
+    {
+      "course": "BIA",
+      "period": 0
+    },
+    {
+      "course": "FSB",
+      "period": 4
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS600": [
+    {
+      "course": "BIA",
+      "period": 0
+    },
+    {
+      "course": "FSB",
+      "period": 3
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS701": [
+    {
+      "course": "BIA",
+      "period": 0
+    }
+  ],
+  "BEV278": [
+    {
+      "course": "CBB",
+      "period": 1
+    },
+    {
+      "course": "CBL",
+      "period": 1
+    }
+  ],
+  "CBI011": [
+    {
+      "course": "CBB",
+      "period": 1
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI270": [
+    {
+      "course": "CBB",
+      "period": 1
+    }
+  ],
+  "CSO117": [
+    {
+      "course": "CBB",
+      "period": 1
+    },
+    {
+      "course": "EST",
+      "period": 2
+    }
+  ],
+  "GEO110": [
+    {
+      "course": "CBB",
+      "period": 1
+    },
+    {
+      "course": "CBL",
+      "period": 8
+    },
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "MTM141": [
+    {
+      "course": "CBB",
+      "period": 1
+    },
+    {
+      "course": "CBL",
+      "period": 1
+    }
+  ],
+  "QUI309": [
+    {
+      "course": "CBB",
+      "period": 1
+    }
+  ],
+  "QUI310": [
+    {
+      "course": "CBB",
+      "period": 1
+    }
+  ],
+  "BEV281": [
+    {
+      "course": "CBB",
+      "period": 2
+    },
+    {
+      "course": "CBL",
+      "period": 3
+    }
+  ],
+  "BEV302": [
+    {
+      "course": "CBB",
+      "period": 2
+    },
+    {
+      "course": "CBL",
+      "period": 3
+    }
+  ],
+  "CBI271": [
+    {
+      "course": "CBB",
+      "period": 2
+    },
+    {
+      "course": "CBL",
+      "period": 3
+    }
+  ],
+  "CBI272": [
+    {
+      "course": "CBB",
+      "period": 2
+    }
+  ],
+  "EST211": [
+    {
+      "course": "CBB",
+      "period": 2
+    },
+    {
+      "course": "CBL",
+      "period": 5
+    }
+  ],
+  "FIS120": [
+    {
+      "course": "CBB",
+      "period": 2
+    }
+  ],
+  "BEV280": [
+    {
+      "course": "CBB",
+      "period": 3
+    },
+    {
+      "course": "CBL",
+      "period": 3
+    }
+  ],
+  "BEV282": [
+    {
+      "course": "CBB",
+      "period": 3
+    },
+    {
+      "course": "CBL",
+      "period": 4
+    }
+  ],
+  "BEV303": [
+    {
+      "course": "CBB",
+      "period": 3
+    },
+    {
+      "course": "CBL",
+      "period": 4
+    }
+  ],
+  "CBI114": [
+    {
+      "course": "CBB",
+      "period": 3
+    },
+    {
+      "course": "CBL",
+      "period": 5
+    }
+  ],
+  "CBI237": [
+    {
+      "course": "CBB",
+      "period": 3
+    }
+  ],
+  "CBI279": [
+    {
+      "course": "CBB",
+      "period": 3
+    }
+  ],
+  "EST212": [
+    {
+      "course": "CBB",
+      "period": 3
+    }
+  ],
+  "BEV277": [
+    {
+      "course": "CBB",
+      "period": 4
+    },
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "BEV283": [
+    {
+      "course": "CBB",
+      "period": 4
+    },
+    {
+      "course": "CBL",
+      "period": 4
+    }
+  ],
+  "BEV285": [
+    {
+      "course": "CBB",
+      "period": 4
+    },
+    {
+      "course": "CBL",
+      "period": 5
+    }
+  ],
+  "CBI149": [
+    {
+      "course": "CBB",
+      "period": 4
+    },
+    {
+      "course": "CBL",
+      "period": 7
+    }
+  ],
+  "CBI275": [
+    {
+      "course": "CBB",
+      "period": 4
+    },
+    {
+      "course": "CBL",
+      "period": 7
+    }
+  ],
+  "CBI277": [
+    {
+      "course": "CBB",
+      "period": 4
+    },
+    {
+      "course": "CBL",
+      "period": 7
+    }
+  ],
+  "GEO247": [
+    {
+      "course": "CBB",
+      "period": 4
+    },
+    {
+      "course": "CBL",
+      "period": 9
+    }
+  ],
+  "BEV111": [
+    {
+      "course": "CBB",
+      "period": 5
+    }
+  ],
+  "BEV112": [
+    {
+      "course": "CBB",
+      "period": 5
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV113": [
+    {
+      "course": "CBB",
+      "period": 5
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV137": [
+    {
+      "course": "CBB",
+      "period": 5
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV279": [
+    {
+      "course": "CBB",
+      "period": 5
+    },
+    {
+      "course": "CBL",
+      "period": 2
+    },
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "BEV289": [
+    {
+      "course": "CBB",
+      "period": 5
+    },
+    {
+      "course": "CBL",
+      "period": 6
+    }
+  ],
+  "CBI281": [
+    {
+      "course": "CBB",
+      "period": 5
+    }
+  ],
+  "CBI063": [
+    {
+      "course": "CBB",
+      "period": 5
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI064": [
+    {
+      "course": "CBB",
+      "period": 5
+    }
+  ],
+  "CBI067": [
+    {
+      "course": "CBB",
+      "period": 6
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI068": [
+    {
+      "course": "CBB",
+      "period": 6
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI069": [
+    {
+      "course": "CBB",
+      "period": 6
+    }
+  ],
+  "CBI070": [
+    {
+      "course": "CBB",
+      "period": 6
+    },
+    {
+      "course": "CBL",
+      "period": 8
+    }
+  ],
+  "CBI071": [
+    {
+      "course": "CBB",
+      "period": 6
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI072": [
+    {
+      "course": "CBB",
+      "period": 7
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI073": [
+    {
+      "course": "CBB",
+      "period": 7
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI075": [
+    {
+      "course": "CBB",
+      "period": 7
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI260": [
+    {
+      "course": "CBB",
+      "period": 7
+    }
+  ],
+  "CBI077": [
+    {
+      "course": "CBB",
+      "period": 8
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI261": [
+    {
+      "course": "CBB",
+      "period": 8
+    }
+  ],
+  "CBI280": [
+    {
+      "course": "CBB",
+      "period": 8
+    }
+  ],
+  "BEV114": [
+    {
+      "course": "CBB",
+      "period": 5
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV115": [
+    {
+      "course": "CBB",
+      "period": 5
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV116": [
+    {
+      "course": "CBB",
+      "period": 5
+    }
+  ],
+  "AMB201": [
+    {
+      "course": "CBB",
+      "period": 6
+    }
+  ],
+  "BEV117": [
+    {
+      "course": "CBB",
+      "period": 6
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV120": [
+    {
+      "course": "CBB",
+      "period": 6
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV121": [
+    {
+      "course": "CBB",
+      "period": 6
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV122": [
+    {
+      "course": "CBB",
+      "period": 7
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV180": [
+    {
+      "course": "CBB",
+      "period": 7
+    }
+  ],
+  "BEV250": [
+    {
+      "course": "CBB",
+      "period": 7
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV260": [
+    {
+      "course": "CBB",
+      "period": 7
+    }
+  ],
+  "BEV123": [
+    {
+      "course": "CBB",
+      "period": 8
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV124": [
+    {
+      "course": "CBB",
+      "period": 8
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV261": [
+    {
+      "course": "CBB",
+      "period": 8
+    }
+  ],
+  "ALI311": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "AMB107": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "AMB118": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "AMB176": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "AMB304": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV109": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV110": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV125": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV126": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV127": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV128": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV129": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV130": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV131": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV132": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV133": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV136": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV185": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV204": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV266": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV267": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV271": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV274": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "BEV290": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "BEV299": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "CBI007": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI078": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CBI079": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CBI080": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CBI081": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CBI213": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI251": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CBI282": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI283": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CSO006": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CSO008": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CSO010": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CSO012": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CSO013": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CSO112": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CSO114": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CSO115": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CSO119": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "CSO120": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "DIR751": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "EST002": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "EST008": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "EST",
+      "period": 4
+    }
+  ],
+  "EST009": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "EST",
+      "period": 3
+    }
+  ],
+  "FAR031": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "FAR102": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "FAR408": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "FAR413": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "FAR609": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "FAR617": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "GEO344": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "MED162": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "MED425": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "NCS160": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "PRO126": [
+    {
+      "course": "CBB",
+      "period": 0
+    }
+  ],
+  "PRO226": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "PRO227": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "PRO301": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "QUI175": [
+    {
+      "course": "CBB",
+      "period": 0
+    },
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "BEV276": [
+    {
+      "course": "CBL",
+      "period": 1
+    }
+  ],
+  "BEV713": [
+    {
+      "course": "CBL",
+      "period": 1
+    }
+  ],
+  "EDU256": [
+    {
+      "course": "CBL",
+      "period": 1
+    },
+    {
+      "course": "FSL",
+      "period": 4
+    },
+    {
+      "course": "MTL",
+      "period": 4
+    },
+    {
+      "course": "QLI",
+      "period": 3
+    }
+  ],
+  "QUI268": [
+    {
+      "course": "CBL",
+      "period": 1
+    }
+  ],
+  "CBI760": [
+    {
+      "course": "CBL",
+      "period": 2
+    }
+  ],
+  "EDU252": [
+    {
+      "course": "CBL",
+      "period": 2
+    },
+    {
+      "course": "FSL",
+      "period": 1
+    },
+    {
+      "course": "MTL",
+      "period": 3
+    },
+    {
+      "course": "QLI",
+      "period": 1
+    }
+  ],
+  "EDU253": [
+    {
+      "course": "CBL",
+      "period": 2
+    },
+    {
+      "course": "FSL",
+      "period": 2
+    },
+    {
+      "course": "MTL",
+      "period": 1
+    },
+    {
+      "course": "QLI",
+      "period": 2
+    }
+  ],
+  "QUI269": [
+    {
+      "course": "CBL",
+      "period": 2
+    }
+  ],
+  "CBI761": [
+    {
+      "course": "CBL",
+      "period": 3
+    }
+  ],
+  "BEV284": [
+    {
+      "course": "CBL",
+      "period": 4
+    }
+  ],
+  "CBI273": [
+    {
+      "course": "CBL",
+      "period": 4
+    }
+  ],
+  "MIF001": [
+    {
+      "course": "CBL",
+      "period": 4
+    },
+    {
+      "course": "FSL",
+      "period": 4
+    },
+    {
+      "course": "MTL",
+      "period": 2
+    },
+    {
+      "course": "QLI",
+      "period": 3
+    }
+  ],
+  "BEV286": [
+    {
+      "course": "CBL",
+      "period": 5
+    }
+  ],
+  "BEV287": [
+    {
+      "course": "CBL",
+      "period": 5
+    }
+  ],
+  "BEV288": [
+    {
+      "course": "CBL",
+      "period": 5
+    }
+  ],
+  "QUI077": [
+    {
+      "course": "CBL",
+      "period": 5
+    }
+  ],
+  "BEV291": [
+    {
+      "course": "CBL",
+      "period": 6
+    }
+  ],
+  "BEV292": [
+    {
+      "course": "CBL",
+      "period": 6
+    }
+  ],
+  "CBI762": [
+    {
+      "course": "CBL",
+      "period": 6
+    }
+  ],
+  "EDU254": [
+    {
+      "course": "CBL",
+      "period": 6
+    },
+    {
+      "course": "FSL",
+      "period": 5
+    },
+    {
+      "course": "MTL",
+      "period": 5
+    },
+    {
+      "course": "QLI",
+      "period": 4
+    }
+  ],
+  "MIF002": [
+    {
+      "course": "CBL",
+      "period": 6
+    },
+    {
+      "course": "FSL",
+      "period": 6
+    },
+    {
+      "course": "MTL",
+      "period": 4
+    },
+    {
+      "course": "QLI",
+      "period": 5
+    }
+  ],
+  "BEV294": [
+    {
+      "course": "CBL",
+      "period": 7
+    }
+  ],
+  "BEV295": [
+    {
+      "course": "CBL",
+      "period": 7
+    }
+  ],
+  "BEV297": [
+    {
+      "course": "CBL",
+      "period": 8
+    }
+  ],
+  "BEV726": [
+    {
+      "course": "CBL",
+      "period": 8
+    }
+  ],
+  "CBI753": [
+    {
+      "course": "CBL",
+      "period": 8
+    }
+  ],
+  "MIF003": [
+    {
+      "course": "CBL",
+      "period": 8
+    },
+    {
+      "course": "FSL",
+      "period": 8
+    },
+    {
+      "course": "MTL",
+      "period": 6
+    },
+    {
+      "course": "QLI",
+      "period": 9
+    }
+  ],
+  "BEV300": [
+    {
+      "course": "CBL",
+      "period": 9
+    }
+  ],
+  "BEV727": [
+    {
+      "course": "CBL",
+      "period": 9
+    }
+  ],
+  "CBI018": [
+    {
+      "course": "CBL",
+      "period": 9
+    }
+  ],
+  "BEV717": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV719": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV721": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BEV731": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI010": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI012": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI020": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI752": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "CBI764": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "QUI078": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "QUI080": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "QUI082": [
+    {
+      "course": "CBL",
+      "period": 0
+    }
+  ],
+  "BCC701": [
+    {
+      "course": "EST",
+      "period": 1
+    },
+    {
+      "course": "FSB",
+      "period": 3
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    },
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "EST300": [
+    {
+      "course": "EST",
+      "period": 1
+    }
+  ],
+  "EST306": [
+    {
+      "course": "EST",
+      "period": 1
+    }
+  ],
+  "BCC760": [
+    {
+      "course": "EST",
+      "period": 2
+    },
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "EST301": [
+    {
+      "course": "EST",
+      "period": 2
+    }
+  ],
+  "EST303": [
+    {
+      "course": "EST",
+      "period": 2
+    },
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "EST004": [
+    {
+      "course": "EST",
+      "period": 3
+    }
+  ],
+  "EST302": [
+    {
+      "course": "EST",
+      "period": 3
+    }
+  ],
+  "EST304": [
+    {
+      "course": "EST",
+      "period": 3
+    },
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "EST007": [
+    {
+      "course": "EST",
+      "period": 4
+    }
+  ],
+  "EST015": [
+    {
+      "course": "EST",
+      "period": 4
+    }
+  ],
+  "EST128": [
+    {
+      "course": "EST",
+      "period": 4
+    }
+  ],
+  "EST305": [
+    {
+      "course": "EST",
+      "period": 4
+    }
+  ],
+  "EST013": [
+    {
+      "course": "EST",
+      "period": 5
+    }
+  ],
+  "EST014": [
+    {
+      "course": "EST",
+      "period": 5
+    }
+  ],
+  "EST018": [
+    {
+      "course": "EST",
+      "period": 5
+    }
+  ],
+  "EST127": [
+    {
+      "course": "EST",
+      "period": 5
+    }
+  ],
+  "EST011": [
+    {
+      "course": "EST",
+      "period": 6
+    }
+  ],
+  "EST017": [
+    {
+      "course": "EST",
+      "period": 6
+    }
+  ],
+  "EST112": [
+    {
+      "course": "EST",
+      "period": 6
+    }
+  ],
+  "EST113": [
+    {
+      "course": "EST",
+      "period": 6
+    }
+  ],
+  "EST016": [
+    {
+      "course": "EST",
+      "period": 7
+    }
+  ],
+  "EST019": [
+    {
+      "course": "EST",
+      "period": 7
+    }
+  ],
+  "EST020": [
+    {
+      "course": "EST",
+      "period": 7
+    }
+  ],
+  "EST023": [
+    {
+      "course": "EST",
+      "period": 7
+    }
+  ],
+  "EST308": [
+    {
+      "course": "EST",
+      "period": 7
+    }
+  ],
+  "EST024": [
+    {
+      "course": "EST",
+      "period": 8
+    }
+  ],
+  "EST307": [
+    {
+      "course": "EST",
+      "period": 8
+    }
+  ],
+  "EST309": [
+    {
+      "course": "EST",
+      "period": 8
+    }
+  ],
+  "BCC342": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "BCC702": [
+    {
+      "course": "EST",
+      "period": 0
+    },
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "BEV175": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "BEV176": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST022": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST101": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST104": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST107": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST108": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST110": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST111": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST114": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST125": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST126": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST129": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "EST130": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "LET112": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "LET303": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "MIN214": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "MIN262": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "MTM110": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "MTM120": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "MTM124": [
+    {
+      "course": "EST",
+      "period": 0
+    },
+    {
+      "course": "FSB",
+      "period": 3
+    },
+    {
+      "course": "FSL",
+      "period": 3
+    },
+    {
+      "course": "MTB",
+      "period": 4
+    },
+    {
+      "course": "MTL",
+      "period": 4
+    }
+  ],
+  "MTM125": [
+    {
+      "course": "EST",
+      "period": 0
+    },
+    {
+      "course": "FSB",
+      "period": 3
+    },
+    {
+      "course": "FSL",
+      "period": 5
+    },
+    {
+      "course": "MTB",
+      "period": 4
+    },
+    {
+      "course": "MTL",
+      "period": 4
+    }
+  ],
+  "MTM129": [
+    {
+      "course": "EST",
+      "period": 0
+    },
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "MTM149": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "MTM238": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "PRO215": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "PRO216": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "PRO320": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "SSO324": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "SSO612": [
+    {
+      "course": "EST",
+      "period": 0
+    }
+  ],
+  "QUI242": [
+    {
+      "course": "FSB",
+      "period": 1
+    },
+    {
+      "course": "FSL",
+      "period": 3
+    }
+  ],
+  "QUI243": [
+    {
+      "course": "FSB",
+      "period": 1
+    },
+    {
+      "course": "FSL",
+      "period": 3
+    }
+  ],
+  "FIS106": [
+    {
+      "course": "FSB",
+      "period": 2
+    },
+    {
+      "course": "FSL",
+      "period": 2
+    },
+    {
+      "course": "MTB",
+      "period": 3
+    },
+    {
+      "course": "MTL",
+      "period": 3
+    },
+    {
+      "course": "QLI",
+      "period": 3
+    },
+    {
+      "course": "QUI",
+      "period": 2
+    }
+  ],
+  "FIS336": [
+    {
+      "course": "FSB",
+      "period": 2
+    },
+    {
+      "course": "FSL",
+      "period": 2
+    }
+  ],
+  "FIS400": [
+    {
+      "course": "FSB",
+      "period": 2
+    },
+    {
+      "course": "FSL",
+      "period": 2
+    }
+  ],
+  "FIS107": [
+    {
+      "course": "FSB",
+      "period": 3
+    },
+    {
+      "course": "FSL",
+      "period": 3
+    },
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "FIS108": [
+    {
+      "course": "FSB",
+      "period": 3
+    },
+    {
+      "course": "FSL",
+      "period": 3
+    },
+    {
+      "course": "MTB",
+      "period": 4
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    },
+    {
+      "course": "QLI",
+      "period": 8
+    },
+    {
+      "course": "QUI",
+      "period": 3
+    }
+  ],
+  "FIS337": [
+    {
+      "course": "FSB",
+      "period": 3
+    },
+    {
+      "course": "FSL",
+      "period": 3
+    }
+  ],
+  "FIS109": [
+    {
+      "course": "FSB",
+      "period": 4
+    },
+    {
+      "course": "FSL",
+      "period": 4
+    },
+    {
+      "course": "MTB",
+      "period": 5
+    },
+    {
+      "course": "QLI",
+      "period": 7
+    },
+    {
+      "course": "QUI",
+      "period": 5
+    }
+  ],
+  "FIS124": [
+    {
+      "course": "FSB",
+      "period": 4
+    },
+    {
+      "course": "FSL",
+      "period": 6
+    }
+  ],
+  "FIS338": [
+    {
+      "course": "FSB",
+      "period": 4
+    },
+    {
+      "course": "FSL",
+      "period": 4
+    }
+  ],
+  "FIS341": [
+    {
+      "course": "FSB",
+      "period": 4
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS110": [
+    {
+      "course": "FSB",
+      "period": 5
+    },
+    {
+      "course": "FSL",
+      "period": 5
+    },
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "QLI",
+      "period": 8
+    },
+    {
+      "course": "QUI",
+      "period": 4
+    }
+  ],
+  "FIS339": [
+    {
+      "course": "FSB",
+      "period": 5
+    },
+    {
+      "course": "FSL",
+      "period": 5
+    }
+  ],
+  "FIS515": [
+    {
+      "course": "FSB",
+      "period": 5
+    },
+    {
+      "course": "FSL",
+      "period": 7
+    }
+  ],
+  "FIS125": [
+    {
+      "course": "FSB",
+      "period": 6
+    },
+    {
+      "course": "FSL",
+      "period": 8
+    }
+  ],
+  "FIS302": [
+    {
+      "course": "FSB",
+      "period": 6
+    },
+    {
+      "course": "FSL",
+      "period": 6
+    },
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "FIS304": [
+    {
+      "course": "FSB",
+      "period": 6
+    },
+    {
+      "course": "FSL",
+      "period": 8
+    }
+  ],
+  "FIS628": [
+    {
+      "course": "FSB",
+      "period": 6
+    }
+  ],
+  "FIS126": [
+    {
+      "course": "FSB",
+      "period": 7
+    },
+    {
+      "course": "FSL",
+      "period": 7
+    }
+  ],
+  "FIS413": [
+    {
+      "course": "FSB",
+      "period": 7
+    },
+    {
+      "course": "FSL",
+      "period": 7
+    }
+  ],
+  "FIS516": [
+    {
+      "course": "FSB",
+      "period": 7
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS724": [
+    {
+      "course": "FSB",
+      "period": 7
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS127": [
+    {
+      "course": "FSB",
+      "period": 8
+    },
+    {
+      "course": "FSL",
+      "period": 8
+    }
+  ],
+  "FIS427": [
+    {
+      "course": "FSB",
+      "period": 8
+    },
+    {
+      "course": "FSL",
+      "period": 8
+    }
+  ],
+  "FIS629": [
+    {
+      "course": "FSB",
+      "period": 8
+    }
+  ],
+  "FIS822": [
+    {
+      "course": "FSB",
+      "period": 8
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "QUI244": [
+    {
+      "course": "FSB",
+      "period": 3
+    }
+  ],
+  "QUI245": [
+    {
+      "course": "FSB",
+      "period": 3
+    }
+  ],
+  "FIS340": [
+    {
+      "course": "FSB",
+      "period": 6
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS517": [
+    {
+      "course": "FSB",
+      "period": 5
+    }
+  ],
+  "FIS128": [
+    {
+      "course": "FSB",
+      "period": 6
+    }
+  ],
+  "FIS140": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS141": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS153": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "FIS157": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "FIS403": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 5
+    }
+  ],
+  "FIS412": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS415": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 4
+    }
+  ],
+  "FIS830": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "GEO104": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "GEO161": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "MTM118": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "MTB",
+      "period": 4
+    }
+  ],
+  "MTM136": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "MTB",
+      "period": 6
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM236": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "MTM286": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "MTB",
+      "period": 5
+    },
+    {
+      "course": "MTL",
+      "period": 6
+    }
+  ],
+  "MTM287": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "MTB",
+      "period": 6
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM288": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "MTB",
+      "period": 7
+    }
+  ],
+  "MUL450": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "MUL451": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "MUL452": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "QUI137": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "FIS136": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS137": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS525": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "FIS526": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "FIS621": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "FIS825": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "FIS829": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "MET138": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "MET158": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "MET159": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "MET160": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "MET268": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "QUI160": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "QUI178": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "QUI179": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "FIS138": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "FIS139": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS215": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS725": [
+    {
+      "course": "FSB",
+      "period": 0
+    }
+  ],
+  "FIS831": [
+    {
+      "course": "FSB",
+      "period": 0
+    },
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS406": [
+    {
+      "course": "FSL",
+      "period": 4
+    }
+  ],
+  "FIS407": [
+    {
+      "course": "FSL",
+      "period": 5
+    }
+  ],
+  "FIS408": [
+    {
+      "course": "FSL",
+      "period": 6
+    }
+  ],
+  "FIS409": [
+    {
+      "course": "FSL",
+      "period": 7
+    }
+  ],
+  "FIS410": [
+    {
+      "course": "FSL",
+      "period": 8
+    }
+  ],
+  "FIS405": [
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS524": [
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "FIS624": [
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "QUI275": [
+    {
+      "course": "FSL",
+      "period": 0
+    },
+    {
+      "course": "QLI",
+      "period": 4
+    }
+  ],
+  "ATV006": [
+    {
+      "course": "FSL",
+      "period": 0
+    }
+  ],
+  "MTM256": [
+    {
+      "course": "MTB",
+      "period": 1
+    },
+    {
+      "course": "MTL",
+      "period": 1
+    }
+  ],
+  "MTM257": [
+    {
+      "course": "MTB",
+      "period": 1
+    },
+    {
+      "course": "MTL",
+      "period": 1
+    }
+  ],
+  "MTM259": [
+    {
+      "course": "MTB",
+      "period": 1
+    },
+    {
+      "course": "MTL",
+      "period": 1
+    }
+  ],
+  "BCC104": [
+    {
+      "course": "MTB",
+      "period": 2
+    },
+    {
+      "course": "MTL",
+      "period": 4
+    },
+    {
+      "course": "QUI",
+      "period": 1
+    }
+  ],
+  "MTM246": [
+    {
+      "course": "MTB",
+      "period": 2
+    },
+    {
+      "course": "MTL",
+      "period": 2
+    }
+  ],
+  "MTM116": [
+    {
+      "course": "MTB",
+      "period": 3
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM135": [
+    {
+      "course": "MTB",
+      "period": 3
+    },
+    {
+      "course": "MTL",
+      "period": 3
+    }
+  ],
+  "MTM224": [
+    {
+      "course": "MTB",
+      "period": 5
+    },
+    {
+      "course": "MTL",
+      "period": 7
+    }
+  ],
+  "MTM249": [
+    {
+      "course": "MTB",
+      "period": 5
+    },
+    {
+      "course": "MTL",
+      "period": 5
+    }
+  ],
+  "MTM255": [
+    {
+      "course": "MTB",
+      "period": 5
+    },
+    {
+      "course": "MTL",
+      "period": 7
+    }
+  ],
+  "MTM250": [
+    {
+      "course": "MTB",
+      "period": 6
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM251": [
+    {
+      "course": "MTB",
+      "period": 6
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM252": [
+    {
+      "course": "MTB",
+      "period": 7
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM258": [
+    {
+      "course": "MTB",
+      "period": 7
+    }
+  ],
+  "MTM289": [
+    {
+      "course": "MTB",
+      "period": 7
+    }
+  ],
+  "MTM290": [
+    {
+      "course": "MTB",
+      "period": 8
+    }
+  ],
+  "MTM819": [
+    {
+      "course": "MTB",
+      "period": 8
+    },
+    {
+      "course": "MTL",
+      "period": 8
+    }
+  ],
+  "BCC106": [
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "EDU534": [
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    },
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "FIS105": [
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM108": [
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM193": [
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "MTM261": [
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "MTL",
+      "period": 6
+    }
+  ],
+  "MTM284": [
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM285": [
+    {
+      "course": "MTB",
+      "period": 0
+    },
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM322": [
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "MTM326": [
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "MTM329": [
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "MTM330": [
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "MTM482": [
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "MTM483": [
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "MTM484": [
+    {
+      "course": "MTB",
+      "period": 0
+    }
+  ],
+  "EMA245": [
+    {
+      "course": "MTL",
+      "period": 2
+    }
+  ],
+  "EMA485": [
+    {
+      "course": "MTL",
+      "period": 2
+    }
+  ],
+  "EMA486": [
+    {
+      "course": "MTL",
+      "period": 3
+    }
+  ],
+  "EMA488": [
+    {
+      "course": "MTL",
+      "period": 4
+    }
+  ],
+  "EMA489": [
+    {
+      "course": "MTL",
+      "period": 5
+    }
+  ],
+  "MTM390": [
+    {
+      "course": "MTL",
+      "period": 6
+    }
+  ],
+  "EMA203": [
+    {
+      "course": "MTL",
+      "period": 7
+    }
+  ],
+  "MTM253": [
+    {
+      "course": "MTL",
+      "period": 7
+    }
+  ],
+  "MTM391": [
+    {
+      "course": "MTL",
+      "period": 7
+    }
+  ],
+  "EMA204": [
+    {
+      "course": "MTL",
+      "period": 8
+    }
+  ],
+  "MTM248": [
+    {
+      "course": "MTL",
+      "period": 8
+    }
+  ],
+  "EMA018": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "EMA019": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "EMA174": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "EMA191": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "EMA217": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "EMA218": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "EMA221": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "EMA553": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "EMA554": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM275": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM276": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM820": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "MTM821": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "ATV101": [
+    {
+      "course": "MTL",
+      "period": 0
+    }
+  ],
+  "QUI251": [
+    {
+      "course": "QLI",
+      "period": 1
+    }
+  ],
+  "QUI252": [
+    {
+      "course": "QLI",
+      "period": 1
+    }
+  ],
+  "QUI253": [
+    {
+      "course": "QLI",
+      "period": 1
+    }
+  ],
+  "QUI271": [
+    {
+      "course": "QLI",
+      "period": 2
+    }
+  ],
+  "QUI272": [
+    {
+      "course": "QLI",
+      "period": 2
+    }
+  ],
+  "QUI227": [
+    {
+      "course": "QLI",
+      "period": 3
+    }
+  ],
+  "QUI228": [
+    {
+      "course": "QLI",
+      "period": 3
+    }
+  ],
+  "QUI241": [
+    {
+      "course": "QLI",
+      "period": 3
+    }
+  ],
+  "QUI273": [
+    {
+      "course": "QLI",
+      "period": 3
+    }
+  ],
+  "QUI274": [
+    {
+      "course": "QLI",
+      "period": 3
+    }
+  ],
+  "QUI225": [
+    {
+      "course": "QLI",
+      "period": 4
+    }
+  ],
+  "QUI226": [
+    {
+      "course": "QLI",
+      "period": 4
+    }
+  ],
+  "QUI230": [
+    {
+      "course": "QLI",
+      "period": 4
+    }
+  ],
+  "QUI231": [
+    {
+      "course": "QLI",
+      "period": 4
+    }
+  ],
+  "QUI276": [
+    {
+      "course": "QLI",
+      "period": 4
+    }
+  ],
+  "QUI193": [
+    {
+      "course": "QLI",
+      "period": 5
+    }
+  ],
+  "QUI229": [
+    {
+      "course": "QLI",
+      "period": 5
+    }
+  ],
+  "QUI233": [
+    {
+      "course": "QLI",
+      "period": 5
+    }
+  ],
+  "QUI247": [
+    {
+      "course": "QLI",
+      "period": 5
+    }
+  ],
+  "QUI270": [
+    {
+      "course": "QLI",
+      "period": 5
+    }
+  ],
+  "QUI278": [
+    {
+      "course": "QLI",
+      "period": 5
+    }
+  ],
+  "QUI130": [
+    {
+      "course": "QLI",
+      "period": 6
+    }
+  ],
+  "QUI248": [
+    {
+      "course": "QLI",
+      "period": 6
+    }
+  ],
+  "QUI249": [
+    {
+      "course": "QLI",
+      "period": 6
+    }
+  ],
+  "QUI279": [
+    {
+      "course": "QLI",
+      "period": 6
+    }
+  ],
+  "QUI280": [
+    {
+      "course": "QLI",
+      "period": 6
+    }
+  ],
+  "QUI281": [
+    {
+      "course": "QLI",
+      "period": 6
+    }
+  ],
+  "CBI256": [
+    {
+      "course": "QLI",
+      "period": 7
+    },
+    {
+      "course": "QUI",
+      "period": 5
+    }
+  ],
+  "QUI282": [
+    {
+      "course": "QLI",
+      "period": 7
+    }
+  ],
+  "QUI283": [
+    {
+      "course": "QLI",
+      "period": 7
+    }
+  ],
+  "QUI346": [
+    {
+      "course": "QLI",
+      "period": 7
+    }
+  ],
+  "GEO200": [
+    {
+      "course": "QLI",
+      "period": 8
+    }
+  ],
+  "QUI169": [
+    {
+      "course": "QLI",
+      "period": 8
+    }
+  ],
+  "QUI284": [
+    {
+      "course": "QLI",
+      "period": 8
+    }
+  ],
+  "QUI285": [
+    {
+      "course": "QLI",
+      "period": 8
+    }
+  ],
+  "QUI286": [
+    {
+      "course": "QLI",
+      "period": 9
+    }
+  ],
+  "ALI239": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "BEV500": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "CIV228": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "EDU400": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "EDU402": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "EDU409": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "EDU413": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "EDU502": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "EDU511": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "EDU512": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "EDU516": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "EDU520": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "EDU530": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "FAR363": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "FIL136": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "FIS119": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI181": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI500": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI501": [
+    {
+      "course": "QLI",
+      "period": 0
+    },
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI502": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI503": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI504": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI506": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI511": [
+    {
+      "course": "QLI",
+      "period": 0
+    },
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI512": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI513": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI514": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI515": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI516": [
+    {
+      "course": "QLI",
+      "period": 0
+    }
+  ],
+  "QUI023": [
+    {
+      "course": "QUI",
+      "period": 1
+    }
+  ],
+  "QUI024": [
+    {
+      "course": "QUI",
+      "period": 1
+    }
+  ],
+  "QUI025": [
+    {
+      "course": "QUI",
+      "period": 1
+    }
+  ],
+  "QUI026": [
+    {
+      "course": "QUI",
+      "period": 1
+    }
+  ],
+  "ARQ205": [
+    {
+      "course": "QUI",
+      "period": 2
+    }
+  ],
+  "GEO176": [
+    {
+      "course": "QUI",
+      "period": 2
+    }
+  ],
+  "QUI027": [
+    {
+      "course": "QUI",
+      "period": 2
+    }
+  ],
+  "QUI028": [
+    {
+      "course": "QUI",
+      "period": 2
+    }
+  ],
+  "QUI029": [
+    {
+      "course": "QUI",
+      "period": 3
+    }
+  ],
+  "QUI030": [
+    {
+      "course": "QUI",
+      "period": 3
+    }
+  ],
+  "QUI031": [
+    {
+      "course": "QUI",
+      "period": 3
+    }
+  ],
+  "QUI032": [
+    {
+      "course": "QUI",
+      "period": 3
+    }
+  ],
+  "QUI033": [
+    {
+      "course": "QUI",
+      "period": 3
+    }
+  ],
+  "QUI034": [
+    {
+      "course": "QUI",
+      "period": 3
+    }
+  ],
+  "QUI035": [
+    {
+      "course": "QUI",
+      "period": 4
+    }
+  ],
+  "QUI036": [
+    {
+      "course": "QUI",
+      "period": 4
+    }
+  ],
+  "QUI037": [
+    {
+      "course": "QUI",
+      "period": 4
+    }
+  ],
+  "QUI038": [
+    {
+      "course": "QUI",
+      "period": 4
+    }
+  ],
+  "QUI039": [
+    {
+      "course": "QUI",
+      "period": 4
+    }
+  ],
+  "QUI040": [
+    {
+      "course": "QUI",
+      "period": 4
+    }
+  ],
+  "QUI041": [
+    {
+      "course": "QUI",
+      "period": 4
+    }
+  ],
+  "FIS148": [
+    {
+      "course": "QUI",
+      "period": 5
+    }
+  ],
+  "QUI042": [
+    {
+      "course": "QUI",
+      "period": 5
+    }
+  ],
+  "QUI045": [
+    {
+      "course": "QUI",
+      "period": 5
+    }
+  ],
+  "QUI046": [
+    {
+      "course": "QUI",
+      "period": 5
+    }
+  ],
+  "QUI047": [
+    {
+      "course": "QUI",
+      "period": 5
+    }
+  ],
+  "CBI259": [
+    {
+      "course": "QUI",
+      "period": 6
+    }
+  ],
+  "QUI043": [
+    {
+      "course": "QUI",
+      "period": 6
+    }
+  ],
+  "QUI048": [
+    {
+      "course": "QUI",
+      "period": 6
+    }
+  ],
+  "QUI050": [
+    {
+      "course": "QUI",
+      "period": 6
+    }
+  ],
+  "QUI052": [
+    {
+      "course": "QUI",
+      "period": 6
+    }
+  ],
+  "QUI053": [
+    {
+      "course": "QUI",
+      "period": 6
+    }
+  ],
+  "QUI056": [
+    {
+      "course": "QUI",
+      "period": 6
+    }
+  ],
+  "QUI058": [
+    {
+      "course": "QUI",
+      "period": 6
+    }
+  ],
+  "PRO246": [
+    {
+      "course": "QUI",
+      "period": 7
+    }
+  ],
+  "QUI049": [
+    {
+      "course": "QUI",
+      "period": 7
+    }
+  ],
+  "QUI051": [
+    {
+      "course": "QUI",
+      "period": 7
+    }
+  ],
+  "QUI054": [
+    {
+      "course": "QUI",
+      "period": 7
+    }
+  ],
+  "QUI055": [
+    {
+      "course": "QUI",
+      "period": 7
+    }
+  ],
+  "QUI057": [
+    {
+      "course": "QUI",
+      "period": 7
+    }
+  ],
+  "QUI059": [
+    {
+      "course": "QUI",
+      "period": 7
+    }
+  ],
+  "QUI060": [
+    {
+      "course": "QUI",
+      "period": 8
+    }
+  ],
+  "ALI229": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "CAT178": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "DIR001": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "FAR402": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "FIS319": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "GEO169": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "MEC119": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "MEC126": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "PRO073": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "PRO081": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "PRO241": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "PRO242": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "PRO245": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI014": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI061": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI062": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI064": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI066": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI067": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI069": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI070": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI071": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI072": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI073": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI074": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ],
+  "QUI509": [
+    {
+      "course": "QUI",
+      "period": 0
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+codigo/
+├── CMakeLists.txt
+├── README.md
+├── instances/                  # Arquivos de dados das instâncias do ICEB
+├── include/
+│   ├── brkga/
+│   │   ├── brkga.hpp           # Motor genérico do BRKGA (agnóstico ao problema)
+│   │   └── population.hpp      # Estrutura de indivíduos e populações
+│   ├── problem/
+│   │   ├── instance.hpp        # Modelagem dos dados de entrada (salas, encontros, horários)
+│   │   ├── solution.hpp        # Representação da alocação (Encontro -> Sala)
+│   │   └── evaluator.hpp       # Avaliação das restrições (fortes/fracas) e cálculo do custo
+│   ├── decoder/
+│   │   └── pas_decoder.hpp     # A ponte: transforma vetor de chaves em Solution
+│   └── utils/
+│       ├── random.hpp          # Gerador pseudo-aleatório rápido e reprodutível (std::mt19937)
+│       └── timer.hpp           # Medição de tempo precisa (std::chrono)
+└── src/
+    ├── main.cpp                # Ponto de entrada (CLI, flags, leitura de parâmetros e execução)
+    ├── problem/
+    │   ├── instance.cpp        # Leitura e parsing dos dados do ICEB
+    │   ├── solution.cpp        # Operações na solução (clone, exportação, verificação)
+    │   └── evaluator.cpp       # Cálculo detalhado das penalidades e sala virtual
+    └── decoder/
+        └── pas_decoder.cpp     # Algoritmo construtivo decodificador

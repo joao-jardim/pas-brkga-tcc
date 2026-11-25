@@ -1,0 +1,9 @@
+# Parâmetros do BRKGA com BLOCOS INDIVISÍVEIS e chance FIXA de herdar do elite
+# (crossover inteligente sem a probabilidade adaptativa pela nota)
+# nome          flag               tipo  faixa
+pop             "--pop "           i     (50, 200)
+elite           "--elite "         r     (0.10, 0.30)
+mutant          "--mutant "        r     (0.05, 0.30)
+stagnation      "--stagnation "    i     (10, 50)
+rho_fixed       "--rho-fixed "     r     (0.55, 0.85)
+max_block       "--max-block "     i     (2, 5)

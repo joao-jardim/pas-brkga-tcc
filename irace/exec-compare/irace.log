@@ -1,0 +1,403 @@
+#------------------------------------------------------------------------------
+# irace: An implementation in R of (Elitist) Iterated Racing
+# Version: 4.5.1.d5507ea
+# Copyright (C) 2010-2025
+# Manuel Lopez-Ibanez     <manuel.lopez-ibanez@manchester.ac.uk>
+# Jeremie Dubois-Lacoste
+# Leslie Perez Caceres    <leslie.perez.caceres@ulb.ac.be>
+#
+# This is free software, and you are welcome to redistribute it under certain
+# conditions.  See the GNU General Public License for details. There is NO
+# WARRANTY; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+#
+# irace builds upon previous code from the race package:
+#     race: Racing methods for the selection of the best
+#     Copyright (C) 2003 Mauro Birattari
+#------------------------------------------------------------------------------
+# installed at: /opt/homebrew/lib/R/4.6/site-library/irace
+# called with: --scenario scenario-compare.txt
+# 2026-11-24 17:57:46 -03: Reading parameter file '/Users/joaojardim/Documents/UFOP/9periodo/tcc2/codigo/irace/parameters-compare.txt'.
+# 2026-11-24 17:57:46 -03: Initialization
+# Elitist race
+# Elitist new instances: 1
+# Elitist limit: 2
+# nbIterations: 5
+# minNbSurvival: 5
+# nbParameters: 8
+# seed: 1650341053
+# confidence level: 0.95
+# budget: 1000
+# mu: 5
+# deterministic: FALSE
+
+# 2026-11-24 17:57:46 -03: Iteration 1 of 5
+# experimentsUsed: 0
+# remainingBudget: 1000
+# currentBudget: 200
+# nbConfigurations: 33
+# Markers:
+     x No test is performed.
+     c Configurations are discarded only due to capping.
+     - The test is performed and some configurations are discarded.
+     = The test is performed but no configuration is discarded.
+     ! The test is performed and configurations could be discarded but elite configurations are preserved.
+     . Alive configurations were already evaluated on this instance and nothing is discarded.
+     : All alive configurations are elite, but some need to be evaluated on this instance.
+
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+| |   Instance|      Alive|       Best|       Mean best| Exp so far|  W time|  rho|KenW|  Qvar|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+|x|          1|         33|         30|     6429.200000|         33|00:01:15|   NA|  NA|    NA|
+|x|          2|         33|          6|     94783.30000|         66|00:01:11|+0.39|0.69|0.5181|
+|x|          3|         33|         17|     66289.46667|         99|00:01:20|+0.39|0.59|0.4884|
+|x|          4|         33|          6|     95328.15000|        132|00:01:12|+0.52|0.64|0.3867|
+|-|          5|          9|          6|     78025.20000|        165|00:01:31|+0.03|0.22|0.7810|
+|=|          6|          9|          6|     66077.96667|        174|00:00:32|+0.13|0.27|0.7009|
+|=|          7|          9|          6|     57554.31429|        183|00:00:31|+0.07|0.20|0.7838|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+Best-so-far configuration:           6    mean value:      57554.31429
+Description of the best-so-far configuration:
+  .ID. pop  elite mutant stagnation rho_min  rho_e rho_max max_block .PARENT.
+6    6 158 0.1065 0.1133         20  0.5405 0.6018   0.705         4       NA
+
+# 2026-11-24 18:05:22 -03: Elite configurations (first number is the configuration ID; listed from best to worst according to the sum of ranks):
+   pop  elite mutant stagnation rho_min  rho_e rho_max max_block
+6  158 0.1065 0.1133         20  0.5405 0.6018  0.7050         4
+17 144 0.1877 0.1055         34  0.4311 0.7893  0.8591         2
+22 163 0.1127 0.1993         29  0.4936 0.7393  0.9679         4
+30 172 0.2752 0.0586         16  0.3374 0.7643  0.7685         5
+1  139 0.2315 0.0821         14  0.4780 0.5518  0.8863         2
+# 2026-11-24 18:05:22 -03: Iteration 2 of 5
+# experimentsUsed: 183
+# remainingBudget: 817
+# currentBudget: 204
+# nbConfigurations: 29
+# Markers:
+     x No test is performed.
+     c Configurations are discarded only due to capping.
+     - The test is performed and some configurations are discarded.
+     = The test is performed but no configuration is discarded.
+     ! The test is performed and configurations could be discarded but elite configurations are preserved.
+     . Alive configurations were already evaluated on this instance and nothing is discarded.
+     : All alive configurations are elite, but some need to be evaluated on this instance.
+
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+| |   Instance|      Alive|       Best|       Mean best| Exp so far|  W time|  rho|KenW|  Qvar|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+|x|          8|         29|         40|     8440.600000|         29|00:01:32|   NA|  NA|    NA|
+|x|          3|         29|         39|     8544.500000|         53|00:01:14|+0.69|0.85|0.2892|
+|x|          5|         29|         39|     8535.400000|         77|00:01:15|+0.65|0.77|0.3011|
+|x|          7|         29|         39|     7984.800000|        101|00:01:14|+0.61|0.70|0.3531|
+|-|          1|         11|         39|     7675.440000|        125|00:01:13|+0.39|0.51|0.5201|
+|-|          2|         10|         39|     36916.90000|        131|00:00:18|+0.42|0.51|0.5263|
+|!|          6|         10|         39|     32561.54286|        136|00:00:19|+0.36|0.45|0.5463|
+|-|          4|          6|         39|     51372.55000|        141|00:00:17|-0.07|0.07|0.8260|
+|=|          9|          6|         39|     66015.31111|        147|00:00:18|-0.06|0.06|0.8285|
+|=|         10|          6|         39|     77723.54000|        153|00:00:18|-0.02|0.08|0.7777|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+Best-so-far configuration:          39    mean value:      77723.54000
+Description of the best-so-far configuration:
+   .ID. pop  elite mutant stagnation rho_min  rho_e rho_max max_block .PARENT.
+39   39 177 0.1484 0.1458         24  0.5206 0.6152  0.7546         4        6
+
+# 2026-11-24 18:13:25 -03: Elite configurations (first number is the configuration ID; listed from best to worst according to the sum of ranks):
+   pop  elite mutant stagnation rho_min  rho_e rho_max max_block
+39 177 0.1484 0.1458         24  0.5206 0.6152  0.7546         4
+57 172 0.1313 0.1995         15  0.5045 0.5125  0.7099         4
+49 184 0.2647 0.0536         28  0.4706 0.7893  0.8074         3
+6  158 0.1065 0.1133         20  0.5405 0.6018  0.7050         4
+54 162 0.1685 0.0907         31  0.5335 0.7527  0.7799         5
+# 2026-11-24 18:13:25 -03: Iteration 3 of 5
+# experimentsUsed: 336
+# remainingBudget: 664
+# currentBudget: 221
+# nbConfigurations: 24
+# Markers:
+     x No test is performed.
+     c Configurations are discarded only due to capping.
+     - The test is performed and some configurations are discarded.
+     = The test is performed but no configuration is discarded.
+     ! The test is performed and configurations could be discarded but elite configurations are preserved.
+     . Alive configurations were already evaluated on this instance and nothing is discarded.
+     : All alive configurations are elite, but some need to be evaluated on this instance.
+
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+| |   Instance|      Alive|       Best|       Mean best| Exp so far|  W time|  rho|KenW|  Qvar|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+|x|         11|         24|         76|     6192.200000|         24|00:01:31|   NA|  NA|    NA|
+|x|          1|         24|         76|     6223.000000|         43|00:01:13|+0.60|0.80|0.4409|
+|x|         10|         24|         76|     65177.73333|         62|00:01:05|+0.60|0.74|0.4090|
+|x|          2|         24|         76|     94634.35000|         81|00:01:01|+0.54|0.65|0.3957|
+|-|          9|          8|         76|     112320.4800|        100|00:00:57|+0.34|0.47|0.6410|
+|-|          4|          6|         76|     124111.5333|        103|00:00:14|+0.36|0.47|0.5932|
+|!|          8|          6|         76|     107593.7714|        104|00:00:15|+0.34|0.43|0.5633|
+|=|          6|          6|         76|     94946.75000|        105|00:00:15|+0.16|0.26|0.7028|
+|=|          3|          6|         76|     85346.46667|        106|00:00:14|+0.15|0.24|0.7192|
+|!|          5|          6|         76|     77665.00000|        107|00:00:14|+0.15|0.24|0.7025|
+|-|          7|          1|         76|     71169.65455|        108|00:00:17|   NA|  NA|    NA|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+Best-so-far configuration:          76    mean value:      71169.65455
+Description of the best-so-far configuration:
+   .ID. pop elite mutant stagnation rho_min  rho_e rho_max max_block .PARENT.
+76   76 179  0.19 0.0953         14  0.5156 0.5764  0.7269         4       39
+
+# 2026-11-24 18:20:47 -03: Elite configurations (first number is the configuration ID; listed from best to worst according to the sum of ranks):
+   pop elite mutant stagnation rho_min  rho_e rho_max max_block
+76 179  0.19 0.0953         14  0.5156 0.5764  0.7269         4
+# 2026-11-24 18:20:47 -03: Iteration 4 of 5
+# experimentsUsed: 444
+# remainingBudget: 556
+# currentBudget: 278
+# nbConfigurations: 24
+# Markers:
+     x No test is performed.
+     c Configurations are discarded only due to capping.
+     - The test is performed and some configurations are discarded.
+     = The test is performed but no configuration is discarded.
+     ! The test is performed and configurations could be discarded but elite configurations are preserved.
+     . Alive configurations were already evaluated on this instance and nothing is discarded.
+     : All alive configurations are elite, but some need to be evaluated on this instance.
+
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+| |   Instance|      Alive|       Best|       Mean best| Exp so far|  W time|  rho|KenW|  Qvar|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+|x|         12|         24|         81|     8397.000000|         24|01:17:24|   NA|  NA|    NA|
+|x|          9|         24|         76|     95808.20000|         47|01:16:45|+0.09|0.54|0.9200|
+|x|          1|         24|         76|     65956.73333|         70|01:05:44|+0.20|0.47|0.7662|
+|x|         10|         24|         77|     95217.30000|         93|00:23:46|+0.25|0.44|0.7434|
+|=|          5|         24|         76|     77897.84000|        116|00:35:30|+0.11|0.29|0.8816|
+|-|          7|         11|         76|     65950.90000|        139|00:25:57|-0.00|0.17|0.9537|
+|=|          6|         11|         76|     57446.14286|        149|00:19:43|-0.05|0.10|0.9755|
+|=|          2|         11|         76|     73140.90000|        159|00:08:30|+0.02|0.14|0.9173|
+|=|         11|         11|         76|     65702.15556|        169|00:01:15|+0.06|0.17|0.8709|
+|=|          4|         11|         76|     77438.62000|        179|00:01:02|+0.07|0.16|0.8685|
+|=|          8|         11|         76|     71170.30909|        189|00:01:02|+0.07|0.16|0.8508|
+|=|          3|         11|         76|     65951.46667|        199|00:00:45|+0.06|0.14|0.8651|
+|=|         13|         11|         76|     74967.00000|        210|00:00:39|+0.05|0.13|0.8730|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+Best-so-far configuration:          76    mean value:      74967.00000
+Description of the best-so-far configuration:
+   .ID. pop elite mutant stagnation rho_min  rho_e rho_max max_block .PARENT.
+76   76 179  0.19 0.0953         14  0.5156 0.5764  0.7269         4       39
+
+# 2026-11-24 23:58:55 -03: Elite configurations (first number is the configuration ID; listed from best to worst according to the sum of ranks):
+   pop  elite mutant stagnation rho_min  rho_e rho_max max_block
+76 179 0.1900 0.0953         14  0.5156 0.5764  0.7269         4
+91 180 0.1332 0.0716         10  0.4923 0.5529  0.7364         4
+89 186 0.2120 0.1231         15  0.5399 0.5980  0.7204         4
+81 195 0.1805 0.0899         15  0.5119 0.6256  0.7397         4
+77 194 0.2022 0.1253         10  0.5254 0.5623  0.7463         5
+# 2026-11-24 23:58:55 -03: Iteration 5 of 5
+# experimentsUsed: 654
+# remainingBudget: 346
+# currentBudget: 346
+# nbConfigurations: 29
+# Markers:
+     x No test is performed.
+     c Configurations are discarded only due to capping.
+     - The test is performed and some configurations are discarded.
+     = The test is performed but no configuration is discarded.
+     ! The test is performed and configurations could be discarded but elite configurations are preserved.
+     . Alive configurations were already evaluated on this instance and nothing is discarded.
+     : All alive configurations are elite, but some need to be evaluated on this instance.
+
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+| |   Instance|      Alive|       Best|       Mean best| Exp so far|  W time|  rho|KenW|  Qvar|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+|x|         14|         29|         77|     8457.200000|         29|00:01:54|   NA|  NA|    NA|
+|x|         13|         29|        121|     95756.50000|         53|00:01:20|+0.28|0.64|0.8217|
+|x|         12|         29|        112|     66674.93333|         77|00:01:36|+0.23|0.49|0.8198|
+|x|          3|         29|        112|     52132.70000|        101|00:01:44|+0.28|0.46|0.7530|
+|-|          8|          9|        112|     43394.00000|        125|00:01:48|+0.16|0.32|0.7682|
+|=|          4|          9|        112|     66666.30000|        129|00:00:21|+0.16|0.30|0.7875|
+|=|          2|          9|        112|     83317.25714|        133|00:00:21|+0.02|0.16|0.8859|
+|=|          1|          9|        112|     73691.77500|        137|00:00:23|-0.05|0.08|0.9157|
+|=|          9|          9|        112|     85834.77778|        141|00:00:20|-0.04|0.07|0.9139|
+|=|         11|          9|        112|     77879.12000|        145|00:00:23|-0.04|0.06|0.9035|
+|=|          6|          9|        112|     71369.83636|        149|00:00:23|-0.02|0.07|0.8911|
+|=|          7|          9|        112|     65953.96667|        153|00:00:23|-0.01|0.07|0.8810|
+|=|         10|          9|        112|     74978.52308|        157|00:00:20|-0.02|0.06|0.8928|
+|=|          5|          9|         76|     70223.98571|        161|00:00:23|-0.02|0.05|0.8944|
+|=|         15|          9|        116|     65972.29333|        170|00:00:49|-0.02|0.05|0.8965|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+Best-so-far configuration:         116    mean value:      65972.29333
+Description of the best-so-far configuration:
+    .ID. pop elite mutant stagnation rho_min  rho_e rho_max max_block .PARENT.
+116  116 195 0.132 0.0573         11  0.5844 0.5529   0.752         4       91
+
+# 2026-11-25 00:11:30 -03: Elite configurations (first number is the configuration ID; listed from best to worst according to the sum of ranks):
+    pop  elite mutant stagnation rho_min  rho_e rho_max max_block
+116 195 0.1320 0.0573         11  0.5844 0.5529  0.7520         4
+76  179 0.1900 0.0953         14  0.5156 0.5764  0.7269         4
+112 193 0.1418 0.0792         14  0.4524 0.5952  0.7276         4
+123 199 0.1393 0.1110         13  0.5317 0.5850  0.7653         4
+77  194 0.2022 0.1253         10  0.5254 0.5623  0.7463         5
+# 2026-11-25 00:11:30 -03: Iteration 6 of 6
+# experimentsUsed: 824
+# remainingBudget: 176
+# currentBudget: 176
+# nbConfigurations: 15
+# Markers:
+     x No test is performed.
+     c Configurations are discarded only due to capping.
+     - The test is performed and some configurations are discarded.
+     = The test is performed but no configuration is discarded.
+     ! The test is performed and configurations could be discarded but elite configurations are preserved.
+     . Alive configurations were already evaluated on this instance and nothing is discarded.
+     : All alive configurations are elite, but some need to be evaluated on this instance.
+
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+| |   Instance|      Alive|       Best|       Mean best| Exp so far|  W time|  rho|KenW|  Qvar|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+|x|         16|         15|        112|     8415.800000|         15|00:01:17|   NA|  NA|    NA|
+|x|          8|         15|        112|     8427.500000|         25|00:00:50|+0.55|0.78|0.3260|
+|x|          1|         15|        129|     7728.800000|         35|00:00:50|+0.19|0.46|0.6814|
+|x|          9|         15|        112|     51536.80000|         45|00:00:47|+0.12|0.34|0.7623|
+|=|          5|         15|        129|     42961.44000|         55|00:00:59|+0.11|0.29|0.7742|
+|=|         14|         15|        112|     37200.83333|         65|00:00:56|+0.12|0.27|0.7515|
+|=|          4|         15|        112|     58033.25714|         75|00:00:47|+0.07|0.20|0.8272|
+|-|          3|          9|        112|     51842.35000|         85|00:00:54|-0.02|0.10|0.8580|
+|=|          6|          9|        112|     46779.53333|         89|00:00:25|-0.02|0.09|0.8405|
+|=|          2|          9|        129|     60430.22000|         93|00:00:21|-0.04|0.07|0.8791|
+|=|         15|          9|        129|     55512.61818|         97|00:00:24|-0.05|0.04|0.9053|
+|=|         13|          9|        129|     66132.43333|        101|00:00:22|-0.04|0.05|0.8969|
+|=|         11|          9|        129|     61528.35385|        105|00:00:25|-0.06|0.03|0.9171|
+|=|         10|          9|        129|     70208.75714|        109|00:00:22|-0.03|0.04|0.9041|
+|=|          7|          9|        129|     65947.53333|        113|00:00:25|-0.03|0.04|0.8985|
+|=|         12|          9|        129|     62365.51250|        117|00:00:25|-0.05|0.02|0.9156|
+|=|         17|          9|        129|     59074.57647|        126|00:00:50|-0.05|0.02|0.9177|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+Best-so-far configuration:         129    mean value:      59074.57647
+Description of the best-so-far configuration:
+    .ID. pop elite mutant stagnation rho_min  rho_e rho_max max_block .PARENT.
+129  129 194 0.172 0.0967         20  0.5365 0.5545  0.7185         4       76
+
+# 2026-11-25 00:22:57 -03: Elite configurations (first number is the configuration ID; listed from best to worst according to the sum of ranks):
+    pop  elite mutant stagnation rho_min  rho_e rho_max max_block
+129 194 0.1720 0.0967         20  0.5365 0.5545  0.7185         4
+132 198 0.2096 0.0808         15  0.5180 0.6028  0.7306         4
+123 199 0.1393 0.1110         13  0.5317 0.5850  0.7653         4
+76  179 0.1900 0.0953         14  0.5156 0.5764  0.7269         4
+116 195 0.1320 0.0573         11  0.5844 0.5529  0.7520         4
+# 2026-11-25 00:22:57 -03: Iteration 7 of 7
+# experimentsUsed: 950
+# remainingBudget: 50
+# currentBudget: 50
+# nbConfigurations: 7
+# Markers:
+     x No test is performed.
+     c Configurations are discarded only due to capping.
+     - The test is performed and some configurations are discarded.
+     = The test is performed but no configuration is discarded.
+     ! The test is performed and configurations could be discarded but elite configurations are preserved.
+     . Alive configurations were already evaluated on this instance and nothing is discarded.
+     : All alive configurations are elite, but some need to be evaluated on this instance.
+
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+| |   Instance|      Alive|       Best|       Mean best| Exp so far|  W time|  rho|KenW|  Qvar|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+|x|         18|          7|        132|     182908.6000|          7|00:00:39|   NA|  NA|    NA|
+|x|         14|          7|        123|     95749.20000|          9|00:00:17|+0.64|0.82|0.3690|
+|x|         17|          7|        123|     65906.93333|         11|00:00:18|+0.29|0.52|0.6842|
+|x|          1|          7|        123|     51008.05000|         13|00:00:17|-0.05|0.21|0.9055|
+|=|         10|          7|        129|     77427.96000|         15|00:00:15|-0.13|0.10|0.9686|
+|=|          6|          7|        129|     65559.83333|         17|00:00:17|-0.09|0.10|0.9159|
+|=|         15|          7|        129|     57099.37143|         19|00:00:17|-0.03|0.12|0.8508|
+|=|          8|          7|        129|     51023.45000|         21|00:00:17|-0.06|0.07|0.8818|
+|=|         16|          7|        129|     46305.35556|         23|00:00:18|-0.02|0.10|0.8534|
+|=|          5|          7|        129|     42521.72000|         25|00:00:17|+0.00|0.10|0.8327|
+|=|          3|          7|        129|     39428.09091|         27|00:00:17|+0.02|0.11|0.8318|
+|=|         12|          7|        129|     36862.01667|         29|00:00:17|+0.01|0.10|0.8428|
+|=|          9|          7|        132|     48109.18462|         31|00:00:15|+0.01|0.08|0.8487|
+|=|          4|          7|        132|     57735.68571|         33|00:00:15|+0.02|0.09|0.8407|
+|=|          2|          7|        132|     66086.21333|         35|00:00:15|+0.04|0.10|0.8209|
+|=|         11|          7|        132|     62347.13750|         37|00:00:18|+0.04|0.10|0.8105|
+|=|         13|          7|        132|     69458.01176|         39|00:00:16|+0.03|0.09|0.8195|
+|=|          7|          7|        132|     65952.71111|         41|00:00:18|+0.01|0.06|0.8420|
+|=|         19|          7|        132|     62930.74737|         48|00:00:45|+0.02|0.07|0.8364|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+Best-so-far configuration:         132    mean value:      62930.74737
+Description of the best-so-far configuration:
+    .ID. pop  elite mutant stagnation rho_min  rho_e rho_max max_block .PARENT.
+132  132 198 0.2096 0.0808         15   0.518 0.6028  0.7306         4       76
+
+# 2026-11-25 00:29:17 -03: Elite configurations (first number is the configuration ID; listed from best to worst according to the sum of ranks):
+    pop  elite mutant stagnation rho_min  rho_e rho_max max_block
+132 198 0.2096 0.0808         15  0.5180 0.6028  0.7306         4
+123 199 0.1393 0.1110         13  0.5317 0.5850  0.7653         4
+129 194 0.1720 0.0967         20  0.5365 0.5545  0.7185         4
+76  179 0.1900 0.0953         14  0.5156 0.5764  0.7269         4
+116 195 0.1320 0.0573         11  0.5844 0.5529  0.7520         4
+# 2026-11-25 00:29:17 -03: Stopped because there is not enough budget left to race more than the minimum (5).
+# You may either increase the budget or set 'minNbSurvival' to a lower value.
+# Iteration: 8
+# nbIterations: 8
+# experimentsUsed: 998
+# timeUsed: 0
+# remainingBudget: 2
+# currentBudget: 2
+# number of elites: 5
+# nbConfigurations: 5
+# Total CPU user time: 19302.86, CPU sys time: 126.08, Wall-clock time: 23490.55
+# 2026-11-25 00:29:17 -03: Starting post-selection:
+# Configurations selected: 132, 123.
+# Pending instances: 0, 0.
+# 2026-11-25 00:29:17 -03: seed: 1650341053
+# Configurations: 2
+# Available experiments: 2
+# minSurvival: 1
+# Markers:
+     x No test is performed.
+     c Configurations are discarded only due to capping.
+     - The test is performed and some configurations are discarded.
+     = The test is performed but no configuration is discarded.
+     ! The test is performed and configurations could be discarded but elite configurations are preserved.
+     . Alive configurations were already evaluated on this instance and nothing is discarded.
+     : All alive configurations are elite, but some need to be evaluated on this instance.
+
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+| |   Instance|      Alive|       Best|       Mean best| Exp so far|  W time|  rho|KenW|  Qvar|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+|.|         16|          2|        132|     8475.400000|          0|00:00:00|   NA|  NA|    NA|
+|.|          5|          2|        132|     8459.300000|          0|00:00:00|+1.00|1.00|0.0000|
+|.|          6|          2|        132|     7720.533333|          0|00:00:00|-0.33|0.11|0.6667|
+|.|          1|          2|        132|     7366.000000|          0|00:00:00|+0.00|0.25|0.5000|
+|.|          2|          2|        132|     42491.52000|          0|00:00:00|+0.20|0.36|0.4000|
+|.|         10|          2|        132|     65939.26667|          0|00:00:00|+0.33|0.44|0.3333|
+|.|         15|          2|        132|     57430.42857|          0|00:00:00|+0.05|0.18|0.4762|
+|.|          4|          2|        132|     73111.65000|          0|00:00:00|+0.14|0.25|0.4286|
+|.|         14|          2|        132|     65932.55556|          0|00:00:00|+0.00|0.11|0.5000|
+|.|          7|          2|        132|     59975.56000|          0|00:00:00|-0.07|0.04|0.5333|
+|.|         19|          2|        132|     55299.18182|          0|00:00:00|-0.02|0.07|0.5091|
+|.|          3|          2|        132|     51405.05000|          0|00:00:00|-0.06|0.03|0.5303|
+|.|         12|          2|        132|     48109.69231|          0|00:00:00|-0.08|0.01|0.5385|
+|.|          8|          2|        132|     45282.72857|          0|00:00:00|-0.05|0.02|0.5275|
+|.|         18|          2|        132|     54457.78667|          0|00:00:00|-0.03|0.04|0.5143|
+|.|         11|          2|        132|     51445.48750|          0|00:00:00|+0.00|0.06|0.5000|
+|.|         13|          2|        132|     59197.63529|          0|00:00:00|-0.03|0.03|0.5147|
+|.|          9|          2|        132|     66080.67778|          0|00:00:00|-0.01|0.05|0.5033|
+|.|         17|          2|        132|     62930.74737|          0|00:00:00|-0.03|0.02|0.5146|
+|=|         20|          2|        132|     60106.93000|          2|00:00:20|-0.04|0.01|0.5211|
++-+-----------+-----------+-----------+----------------+-----------+--------+-----+----+------+
+Best-so-far configuration:         132    mean value:      60106.93000
+Description of the best-so-far configuration:
+    .ID. pop  elite mutant stagnation rho_min  rho_e rho_max max_block .PARENT.
+132  132 198 0.2096 0.0808         15   0.518 0.6028  0.7306         4       76
+
+# 2026-11-25 00:29:37 -03: Elite configurations (first number is the configuration ID; listed from best to worst according to the sum of ranks):
+    pop  elite mutant stagnation rho_min  rho_e rho_max max_block
+132 198 0.2096 0.0808         15  0.5180 0.6028  0.7306         4
+123 199 0.1393 0.1110         13  0.5317 0.5850  0.7653         4
+# Total CPU user time: 19341.5, CPU sys time: 126.298, Wall-clock time: 23511
+# Best configurations (first number is the configuration ID; listed from best to worst according to the sum of ranks):
+    pop  elite mutant stagnation rho_min  rho_e rho_max max_block
+132 198 0.2096 0.0808         15  0.5180 0.6028  0.7306         4
+123 199 0.1393 0.1110         13  0.5317 0.5850  0.7653         4
+# Best configurations as commandlines (first number is the configuration ID; listed from best to worst according to the sum of ranks):
+132 --pop 198 --elite 0.2096 --mutant 0.0808 --stagnation 15 --rho-min 0.518 --rho-e 0.6028 --rho-max 0.7306 --max-block 4
+123 --pop 199 --elite 0.1393 --mutant 0.111 --stagnation 13 --rho-min 0.5317 --rho-e 0.585 --rho-max 0.7653 --max-block 4
+
+
+# Testing of elite configurations: 1 
+# Testing iteration configurations: FALSE 
+# 2026-11-25 00:29:37 -03: No test instances, skip testing

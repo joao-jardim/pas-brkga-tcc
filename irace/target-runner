@@ -1,0 +1,38 @@
+#!/bin/bash
+###############################################################################
+# target-runner do irace para o PAS-BRKGA
+#
+# Chamado pelo irace como:
+#   target-runner <config_id> <instance_id> <seed> <instance_path> [parâmetros...]
+#
+# O algoritmo (std ou smart) vem da variável PAS_ALGO, definida pelos
+# wrappers target-runner-std e target-runner-smart.
+# Imprime na saída padrão apenas o custo final (quanto menor, melhor).
+###############################################################################
+set -e
+
+CONFIG_ID="$1"
+INSTANCE_ID="$2"
+SEED="$3"
+INSTANCE="$4"
+shift 4
+
+ALGO="${PAS_ALGO:-smart}"
+GENERATIONS=100   # Limite fixo de gerações para todas as configurações
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SOLVER="$SCRIPT_DIR/../bin/pas_solver"
+
+if [ ! -x "$SOLVER" ]; then
+  echo "Erro: executável não encontrado em $SOLVER (rode make)" >&2
+  exit 1
+fi
+
+COST=$("$SOLVER" "$INSTANCE" --irace --algo "$ALGO" --gen "$GENERATIONS" --seed "$SEED" "$@" | tail -n 1)
+
+if ! [[ "$COST" =~ ^-?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$ ]]; then
+  echo "Erro: saída inválida do solver para config $CONFIG_ID, instância $INSTANCE_ID: '$COST'" >&2
+  exit 1
+fi
+
+echo "$COST"

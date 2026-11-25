@@ -1,0 +1,12 @@
+# Parâmetros do BRKGA INTELIGENTE (crossover adaptativo por blocos + mutação guiada opcional)
+# nome          flag               tipo  faixa                                  condição
+pop             "--pop "           i     (50, 200)
+elite           "--elite "         r     (0.10, 0.30)
+mutant          "--mutant "        r     (0.05, 0.30)
+stagnation      "--stagnation "    i     (10, 50)
+rho_min         "--rho-min "       r     (0.30, 0.60)
+rho_max         "--rho-max "       r     (0.80, 0.99)
+max_block       "--max-block "     i     (2, 5)
+guided_mut      ""                 c     ("--guided-mut", "--no-guided-mut")
+gm_rate         "--gm-rate "       r     (0.00, 0.15)                           | guided_mut == "--guided-mut"
+gm_threshold    "--gm-threshold "  r     (0.10, 0.50)                           | guided_mut == "--guided-mut"

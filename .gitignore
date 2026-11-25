@@ -1,0 +1,9 @@
+# Arquivos gerados pela compilação
+build/
+bin/
+
+# Sistema
+.DS_Store
+
+# Configurações locais do Claude Code
+.claude/settings.local.json

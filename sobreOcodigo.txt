@@ -1,0 +1,37 @@
+2. O Mapeamento do Domínio em C++ (O "Óbvio")
+
+Para garantir que o código seja extremamente rápido durante as milhares de avaliações do algoritmo genético, não vamos fazer buscas lineares nem manipulação de strings durante a decodificação:
+
+2.1 Estrutura de Representação da Solução:
+- Visão Vetorial O(1) (Usada internamente pelo BRKGA):
+  std::vector<int> room_of_meeting;
+  Onde o índice m (0 a M-1) representa o encontro, e o valor é o índice da sala física (0 a 35) ou VIRTUAL_ROOM_INDEX (-1 para a Sala Virtual).
+
+- Visão em Matriz de Grade Horária (Grade Dias x Horários):
+  Cada sala possui uma matriz bidimensional:
+  grade[dia_da_semana][horario_bloco] = meeting_id;
+  - Colunas: Dias da semana (Segunda, Terça, Quarta, Quinta, Sexta, Sábado).
+  - Linhas: Blocos de horários (1 a 16: das 07:30 até 22:30).
+  Isso permite:
+  1) Checagem instantânea de conflitos em O(1): se grade[d][s] != -1, a sala já está ocupada.
+  2) Impressão visual e exportação da grade completa das salas de forma idêntica ao que a secretaria do ICEB utiliza.
+
+2.2 Pré-computação de Compatibilidade e Reservas:
+- Matriz de reservas pré-computada na carga da instância:
+  reservations_matrix[sala][dia][horario] == true/false.
+  Evita qualquer busca durante o loop do algoritmo evolutivo.
+
+--------------------------------------------------------------------------------
+3. Roteiro Sugerido para Leitura do Código (Passo a Passo):
+--------------------------------------------------------------------------------
+Para entender o código com total clareza, recomendo ler os arquivos exatamente nesta ordem lógica:
+
+1º. include/problem/instance.hpp  -> Veja as structs (Classroom, Meeting, Schedule, Preference, etc.).
+2º. src/problem/instance.cpp      -> Veja como o JSON é lido e como a matriz de reservas é montada em O(1).
+3º. include/problem/solution.hpp  -> Veja como a alocação (Encontro -> Sala) e a grade física são modeladas.
+4º. src/problem/solution.cpp      -> Veja como a função assign() bloqueia conflitos e como o CSV é gerado.
+5º. include/problem/evaluator.hpp e src/problem/evaluator.cpp -> Veja a fórmula de cálculo de notas (fitness).
+6º. include/decoder/pas_decoder.hpp e src/decoder/pas_decoder.cpp -> O pulo do gato: ordenação por chaves e Best-Fit.
+7º. include/brkga/population.hpp  -> A estrutura dos indivíduos e ordenação de população.
+8º. include/brkga/brkga.hpp       -> Os 3 pilares do BRKGA: Elitismo, Mutantes e Cruzamento Enviesado.
+9º. src/main.cpp                  -> Ponto de entrada que conecta tudo e gera os relatórios comparativos.
