@@ -44,7 +44,7 @@ codigo/
 ├── export_matriz.py  gera grade_matriz.csv e grade_horarios.html a partir de grade_horarios.csv
 ├── run_experiments.py + gerar_dashboard.py   bateria com todas as instâncias -> dashboard HTML
 ├── resultados_finais.md   tabelas finais do TCC (geradas por irace/tabelas_finais.R)
-└── antigos/          resultados de versões anteriores (não usar no texto)
+└── antigos/          resultados de versões anteriores, mantidos para registro
 ```
 
 ## Como compilar

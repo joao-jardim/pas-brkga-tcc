@@ -1,0 +1,476 @@
+<title>BRKGA da Alocação de Salas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: navegação de cenas no topo, palco com texto à esquerda e ilustração à direita (empilha no celular). */
+:root {
+  --bg: #F3F5F7; --surface: #FFFFFF; --sunk: #E8ECF0; --ink: #15202B; --muted: #5A6674; --line: #D3DAE1;
+  --accent: #1E56C8; --accent-soft: #DCE6FA;
+  --elite: #1E56C8; --elite-soft: #DCE6FA;
+  --non: #B5541B; --non-soft: #F8E3D6;
+  --mut: #7445C0; --mut-soft: #EBE1F8;
+  --child: #23825A; --child-soft: #D8F0E5;
+  --bad: #BE3A2B; --bad-soft: #F8DEDA;
+  --t-com: #0F7F86; --t-bia: #B83E74; --t-fis: #A66A12; --t-qui: #3E7F26; --t-est: #5E4CC0;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F151C; --surface: #17202A; --sunk: #1F2A36; --ink: #E6ECF2; --muted: #9AA7B5; --line: #2C3946;
+  --accent: #7FA8F5; --accent-soft: #1F3156;
+  --elite: #7FA8F5; --elite-soft: #1F3156;
+  --non: #F0A06B; --non-soft: #4A2C1B;
+  --mut: #B79AF0; --mut-soft: #35264F;
+  --child: #6CCB9C; --child-soft: #183D2E;
+  --bad: #F08A7C; --bad-soft: #4A221D;
+  --t-com: #4CC3C9; --t-bia: #EE84B2; --t-fis: #E0A94E; --t-qui: #8CC970; --t-est: #A59AF2;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0F151C; --surface: #17202A; --sunk: #1F2A36; --ink: #E6ECF2; --muted: #9AA7B5; --line: #2C3946;
+  --accent: #7FA8F5; --accent-soft: #1F3156;
+  --elite: #7FA8F5; --elite-soft: #1F3156;
+  --non: #F0A06B; --non-soft: #4A2C1B;
+  --mut: #B79AF0; --mut-soft: #35264F;
+  --child: #6CCB9C; --child-soft: #183D2E;
+  --bad: #F08A7C; --bad-soft: #4A221D;
+  --t-com: #4CC3C9; --t-bia: #EE84B2; --t-fis: #E0A94E; --t-qui: #8CC970; --t-est: #A59AF2;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+header.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; }
+h1 { font-family: var(--f-display); font-size: 1.55rem; margin: 0; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0; font-size: 0.92rem; }
+nav.scenes { display: flex; gap: 6px; overflow-x: auto; padding: 14px 0 12px; scrollbar-width: thin; }
+nav.scenes button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 5px 11px; font: 500 0.82rem var(--f-body); cursor: pointer; white-space: nowrap; }
+nav.scenes button .n { font-family: var(--f-mono); margin-right: 5px; color: var(--muted); }
+nav.scenes button[aria-current="step"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+nav.scenes button[aria-current="step"] .n { color: var(--bg); }
+nav.scenes button:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 540px; }
+.text { padding: 26px 26px 22px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.visual { padding: 22px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font: 600 0.72rem var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+h2 { font-family: var(--f-display); font-size: 1.45rem; line-height: 1.2; margin: 0; text-wrap: balance; }
+.text p { margin: 0; max-width: 62ch; }
+.text ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.key { background: var(--sunk); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; }
+.key strong { font-weight: 600; }
+.code { font-family: var(--f-mono); font-size: 0.85em; background: var(--sunk); padding: 1px 5px; border-radius: 4px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 7px 13px; font: 500 0.88rem var(--f-body); cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; }
+.pager .count { color: var(--muted); font: 500 0.85rem var(--f-mono); }
+.hint { color: var(--muted); font-size: 0.82rem; }
+.cap { font: 600 0.72rem var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+
+/* Aulas e salas */
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.aula { border: 1px solid var(--line); border-left: 4px solid var(--tc); border-radius: 8px; padding: 6px 9px; background: var(--surface); font-size: 0.82rem; line-height: 1.35; min-width: 0; }
+.aula b { display: block; font-weight: 600; }
+.mini-chip { padding: 5px 7px; font-size: 0.78rem; }
+.mini-chip b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-chip .meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aula .meta { color: var(--muted); font-family: var(--f-mono); font-size: 0.74rem; }
+.tag { display: inline-block; font: 600 0.68rem var(--f-mono); color: var(--tc); letter-spacing: 0.03em; }
+.rooms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.room { border: 1px dashed var(--line); border-radius: 8px; padding: 7px 9px; font-size: 0.82rem; }
+.room b { font-family: var(--f-display); }
+.room .meta { color: var(--muted); font-family: var(--f-mono); font-size: 0.74rem; }
+
+/* Grade sala x horário */
+table.grid { border-collapse: separate; border-spacing: 4px; width: 100%; table-layout: fixed; min-width: 420px; }
+table.grid th { font: 600 0.74rem var(--f-mono); color: var(--muted); text-align: left; padding: 2px 4px; }
+table.grid th.slot { width: 64px; }
+table.grid td { background: var(--sunk); border-radius: 7px; height: 50px; padding: 0; vertical-align: top; }
+table.grid td .aula { height: 100%; border-radius: 7px; }
+table.grid td.flash .aula { animation: pop 0.45s ease-out; }
+@keyframes pop { from { transform: scale(0.85); opacity: 0.2; } to { transform: none; opacity: 1; } }
+.virtual { border: 1px dashed var(--bad); background: var(--bad-soft); border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; color: var(--bad); }
+
+/* Cromossomo */
+.chromo { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+.gene { border-radius: 8px; background: var(--sunk); padding: 6px 4px 5px; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 2px solid transparent; min-width: 0; }
+.gene .bar { width: 100%; height: 64px; display: flex; align-items: flex-end; justify-content: center; }
+.gene .bar i { display: block; width: 62%; border-radius: 4px 4px 2px 2px; background: var(--tc); }
+.gene .v { font: 600 0.8rem var(--f-mono); }
+.gene .pos { font: 500 0.68rem var(--f-mono); color: var(--muted); }
+.gene.from-e { border-color: var(--elite); background: var(--elite-soft); }
+.gene.from-n { border-color: var(--non); background: var(--non-soft); }
+.chromo.small .gene { padding: 3px 2px; }
+.chromo.small .gene .bar { height: 34px; }
+.chromo.small .gene .v { font-size: 0.7rem; }
+.blockmark { outline: 2px dashed var(--ink); outline-offset: 2px; }
+
+/* Lista genérica */
+table.data { border-collapse: collapse; width: 100%; font-size: 0.84rem; }
+table.data th { text-align: left; font: 600 0.72rem var(--f-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.data td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.data td.num, table.data th.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+table.data tr.best td { background: var(--child-soft); }
+table.data tr.off td { color: var(--muted); }
+table.data tfoot td { font-weight: 600; border-bottom: none; }
+.pill { display: inline-block; border-radius: 999px; padding: 1px 8px; font: 600 0.72rem var(--f-mono); }
+.pill.e { background: var(--elite-soft); color: var(--elite); }
+.pill.n { background: var(--non-soft); color: var(--non); }
+.pill.m { background: var(--mut-soft); color: var(--mut); }
+.pill.c { background: var(--child-soft); color: var(--child); }
+.pill.b { background: var(--bad-soft); color: var(--bad); }
+.pos-val { color: var(--bad); } .neg-val { color: var(--child); }
+
+/* Barras de custo por aula */
+.gcbars { display: grid; gap: 5px; }
+.gcrow { display: grid; grid-template-columns: 150px minmax(0, 1fr) 68px; gap: 8px; align-items: center; font-size: 0.82rem; }
+.gcrow .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gcaxis { position: relative; height: 18px; background: var(--sunk); border-radius: 4px; }
+.gcaxis .zero { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
+.gcaxis .seg { position: absolute; top: 3px; height: 12px; border-radius: 3px; }
+
+/* População */
+.poprow { display: grid; grid-template-columns: 34px minmax(0, 1fr) 70px 92px; gap: 8px; align-items: center; padding: 3px 6px; border-radius: 7px; font-size: 0.8rem; }
+.poprow.elite { background: var(--elite-soft); }
+.poprow.pick { outline: 2px solid var(--ink); }
+.mini { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; height: 22px; align-items: end; }
+.mini i { display: block; background: var(--muted); border-radius: 2px 2px 0 0; opacity: 0.75; }
+.poprow.elite .mini i { background: var(--elite); }
+
+/* Blocos na grade de turmas */
+.turmas { display: grid; grid-template-columns: 64px repeat(5, minmax(0, 1fr)); gap: 4px; min-width: 460px; }
+.turmas .h { font: 600 0.72rem var(--f-mono); color: var(--muted); padding: 2px; }
+.turmas .cell { background: var(--sunk); border-radius: 7px; min-height: 50px; }
+.turmas .blk { border: 2px solid var(--tc); border-radius: 9px; padding: 4px; display: grid; gap: 4px; background: var(--surface); }
+.turmas .blk .lbl { font: 600 0.7rem var(--f-mono); color: var(--tc); }
+
+/* Partições da geração */
+.parts { display: flex; height: 44px; border-radius: 9px; overflow: hidden; border: 1px solid var(--line); }
+.parts div { display: flex; align-items: center; justify-content: center; font: 600 0.78rem var(--f-mono); padding: 0 6px; white-space: nowrap; overflow: hidden; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); gap: 8px; align-items: stretch; }
+.flow .col { display: grid; gap: 6px; }
+.flow .box { border-radius: 9px; padding: 8px 10px; font-size: 0.84rem; border: 1px solid var(--line); }
+.flow .arrow { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.3rem; }
+
+/* Gráficos */
+svg text { font-family: var(--f-mono); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+.hbars { display: grid; gap: 7px; }
+.hbar { display: grid; grid-template-columns: 220px minmax(0, 1fr) 64px; gap: 10px; align-items: center; font-size: 0.82rem; }
+.hbar .track { position: relative; height: 20px; background: var(--sunk); border-radius: 4px; }
+.hbar .track i { position: absolute; top: 3px; height: 14px; border-radius: 3px; }
+.hbar .track .zero { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
+
+@media (max-width: 860px) {
+  .stage { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .text { border-right: none; border-bottom: 1px solid var(--line); padding: 20px 18px; }
+  .visual { padding: 16px; }
+  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gcrow { grid-template-columns: 110px minmax(0, 1fr) 60px; }
+  .hbar { grid-template-columns: 130px minmax(0, 1fr) 56px; }
+  .poprow { grid-template-columns: 28px minmax(0, 1fr) 58px 80px; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>BRKGA da alocação de salas, passo a passo</h1>
+    <p class="sub">Exemplo pequeno calculado ao vivo com as mesmas regras do código do TCC</p>
+  </header>
+  <nav class="scenes" id="nav" aria-label="Cenas"></nav>
+  <main class="stage" id="stage">
+    <section class="text" id="text"></section>
+    <section class="visual" id="visual"></section>
+  </main>
+  <div class="pager">
+    <button class="btn" id="prev">← Anterior</button>
+    <span class="count" id="count"></span>
+    <button class="btn primary" id="next">Próxima →</button>
+  </div>
+  <p class="hint">Use as setas do teclado para trocar de cena.</p>
+</div>
+
+<script>
+// ============ Lógica (espelha pas_decoder.cpp, evaluator.cpp e brkga.hpp) ============
+function makeRng(seed){let s=seed>>>0||1;return function(){s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
+const W={unalloc:25000,cap:20,idle:1,sameRoom:60,sameBldg:25,student:50};
+function buildInst(rooms,aulas,trans){const byAula=aulas.map(()=>[]);trans.forEach(([a,b],k)=>{byAula[a].push(k);byAula[b].push(k);});return{rooms,aulas,trans,byAula};}
+function roomFree(inst,assign,m,r){const slot=inst.aulas[m].slot;for(let i=0;i<inst.aulas.length;i++)if(i!==m&&assign[i]===r&&inst.aulas[i].slot===slot)return false;return true;}
+function marginal(inst,assign,m,r){const a=inst.aulas[m],c=inst.rooms[r];let cost=0;const parts=[];
+  if(a.dem>c.cap){cost+=(a.dem-c.cap)*W.cap;parts.push([`${a.dem-c.cap} alunos em pé × 20`,(a.dem-c.cap)*W.cap]);}
+  else{const t=0.6*c.cap;if(a.dem<t){cost+=(t-a.dem)*W.idle;parts.push([`${fmt(t-a.dem)} cadeiras ociosas × 1`,(t-a.dem)*W.idle]);}cost+=(c.cap-a.dem)*0.001;}
+  for(const k of inst.byAula[m]){const[x,y]=inst.trans[k];const o=x===m?y:x;if(assign[o]>=0){
+    if(assign[o]===r){cost-=W.sameRoom;parts.push(["mesma sala da aula seguida",-W.sameRoom]);}
+    else if(inst.rooms[assign[o]].b===c.b){cost-=W.sameBldg;parts.push(["mesmo prédio da aula seguida",-W.sameBldg]);}
+    else{cost+=W.student;parts.push(["troca de prédio",W.student]);}}}
+  return{cost,parts};}
+function decode(inst,keys,withSteps){const n=inst.aulas.length;const order=keys.map((k,i)=>[k,i]).sort((p,q)=>q[0]-p[0]).map(p=>p[1]);
+  const assign=new Array(n).fill(-1);const steps=[];
+  for(const m of order){let best=-1,bestCost=1e9;const cands=[];
+    for(let r=0;r<inst.rooms.length;r++){const free=roomFree(inst,assign,m,r);if(!free){cands.push({r,free:false});continue;}
+      const mc=marginal(inst,assign,m,r);cands.push({r,free:true,cost:mc.cost,parts:mc.parts});if(mc.cost<bestCost){bestCost=mc.cost;best=r;}}
+    assign[m]=best;if(withSteps)steps.push({m,cands,chosen:best,snapshot:assign.slice()});}
+  const gc=geneCost(inst,assign);const fit=gc.reduce((s,v)=>s+v,0);return{order,assign,steps,gc,fit};}
+function ownCost(inst,assign,i){const r=assign[i];if(r<0)return W.unalloc;const a=inst.aulas[i],c=inst.rooms[r];let cost=0;
+  if(a.dem>c.cap)cost+=(a.dem-c.cap)*W.cap;const t=0.6*c.cap;if(a.dem>0&&a.dem<t)cost+=(t-a.dem)*W.idle;return cost;}
+function pairCost(inst,assign,k){const[x,y]=inst.trans[k];const ra=assign[x],rb=assign[y];if(ra<0||rb<0)return 0;
+  if(ra===rb)return -W.sameRoom;if(inst.rooms[ra].b===inst.rooms[rb].b)return -W.sameBldg;return W.student;}
+function geneCost(inst,assign){const gc=inst.aulas.map((_,i)=>ownCost(inst,assign,i));
+  inst.trans.forEach((_,k)=>{const p=pairCost(inst,assign,k)/2;gc[inst.trans[k][0]]+=p;gc[inst.trans[k][1]]+=p;});return gc;}
+function buildBlocks(inst,maxBlock){const n=inst.aulas.length,id=new Array(n).fill(-1),blocks=[];
+  for(const[u,v]of inst.trans){const bu=id[u],bv=id[v];
+    if(bu<0&&bv<0){id[u]=id[v]=blocks.length;blocks.push([u,v]);}
+    else if(bu>=0&&bv<0){if(blocks[bu].length<maxBlock){blocks[bu].push(v);id[v]=bu;}}
+    else if(bu<0&&bv>=0){if(blocks[bv].length<maxBlock){blocks[bv].push(u);id[u]=bv;}}}
+  for(let i=0;i<n;i++)if(id[i]<0){id[i]=blocks.length;blocks.push([i]);}return blocks;}
+function crossoverCompare(blocks,pe,ge,pn,gn,P,rng){const child=new Array(pe.length);const log=[];
+  for(const b of blocks){let ce=0,cn=0;for(const m of b){ce+=ge[m];cn+=gn[m];}
+    let prob,caso;if(ce<cn-1e-6){prob=P.rhoMax;caso="melhor";}else if(ce>cn+1e-6){prob=P.rhoMin;caso="pior";}else{prob=P.rhoE;caso="empate";}
+    const sorteio=rng();const fromElite=sorteio<prob;for(const m of b)child[m]=fromElite?pe[m]:pn[m];log.push({b,ce,cn,prob,caso,sorteio,fromElite});}
+  return{child,log};}
+
+// ============ Instância de exemplo ============
+const TURMAS={COM:{nome:"COM 1º",c:"--t-com"},BIA:{nome:"BIA 1º",c:"--t-bia"},FIS:{nome:"FIS 2º",c:"--t-fis"},QUI:{nome:"QUI 3º",c:"--t-qui"},EST:{nome:"EST 2º",c:"--t-est"}};
+const ROOMS=[{id:"Sala 101",b:"ICEB",cap:40},{id:"Sala 102",b:"ICEB",cap:25},{id:"Sala 202",b:"ICEB",cap:60},{id:"Sala 05",b:"PSA",cap:45}];
+const SLOTS={2:"08:20",3:"09:20"};
+const AULAS=[
+  {nome:"Cálculo I",t:"COM",slot:2,dem:45},{nome:"Cálculo I",t:"COM",slot:3,dem:45},
+  {nome:"Programação I",t:"BIA",slot:2,dem:38},{nome:"Programação I",t:"BIA",slot:3,dem:38},
+  {nome:"Física I",t:"FIS",slot:2,dem:55},{nome:"Química Geral",t:"QUI",slot:3,dem:25},
+  {nome:"Estatística I",t:"EST",slot:2,dem:30},{nome:"Probabilidade",t:"EST",slot:3,dem:30}];
+const INST=buildInst(ROOMS,AULAS,[[0,1],[2,3],[6,7]]);
+const BLOCKS=buildBlocks(INST,4);
+const P={pop:198,elite:0.2096,mutant:0.0808,rhoE:0.6028,rhoMin:0.518,rhoMax:0.7306,maxBlock:4,stag:15,gens:100};
+
+// ============ Estado ============
+const S={seed:7,keys:null,dec:null,step:0,pop:null,pe:0,pn:5,xseed:11,xover:null};
+function newChromosome(){const r=makeRng(S.seed);S.keys=AULAS.map(()=>Math.floor(r()*100)/100);S.dec=decode(INST,S.keys,true);S.step=0;}
+function newPopulation(){const r=makeRng(2024);S.pop=Array.from({length:12},()=>{const keys=AULAS.map(()=>Math.floor(r()*100)/100);const d=decode(INST,keys,false);return{keys,fit:d.fit,gc:d.gc,assign:d.assign};}).sort((a,b)=>a.fit-b.fit);}
+function doCrossover(){const e=S.pop[S.pe],n=S.pop[S.pn];const x=crossoverCompare(BLOCKS,e.keys,e.gc,n.keys,n.gc,P,makeRng(S.xseed));const d=decode(INST,x.child,false);S.xover={...x,fit:d.fit,assign:d.assign};}
+const NE=3; // elite da população de exemplo (21% de 12 ≈ 3)
+
+// ============ Utilidades de desenho ============
+const $=s=>document.querySelector(s);
+const fmt=(v,d=0)=>Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt1=v=>fmt(v,Math.abs(v-Math.round(v))>1e-9?1:0);
+const key=v=>v.toFixed(2).replace(".",",");
+const pct=v=>fmt(v*100,0)+"%";
+function aulaChip(i,extra=""){const a=AULAS[i],t=TURMAS[a.t];return `<div class="aula" style="--tc:var(${t.c})"><b>${a.nome}</b><span class="tag">aula ${i} · ${t.nome}</span><div class="meta">Seg ${SLOTS[a.slot]} · ${a.dem} alunos${extra}</div></div>`;}
+function miniChip(i){const a=AULAS[i],t=TURMAS[a.t];return `<div class="aula mini-chip" style="--tc:var(${t.c})" title="${a.nome} · ${t.nome} · ${a.dem} alunos"><b>${a.nome}</b><div class="meta">aula ${i} · ${a.dem} al.</div></div>`;}
+function chromoHTML(keys,opts={}){return `<div class="chromo ${opts.small?"small":""}">`+keys.map((k,i)=>{const t=TURMAS[AULAS[i].t];const cls=opts.src?(opts.src[i]?"from-e":"from-n"):"";const bm=opts.blocks&&opts.blocks.has(i)?" blockmark":"";
+  return `<div class="gene ${cls}${bm}" style="--tc:var(${t.c})" title="aula ${i}"><div class="bar"><i style="height:${Math.max(4,k*100)}%"></i></div><span class="v">${key(k)}</span><span class="pos">aula ${i}</span></div>`;}).join("")+`</div>`;}
+function gridHTML(assign,opts={}){let h=`<div class="scroll"><table class="grid"><thead><tr><th class="slot">Seg</th>`+ROOMS.map(r=>`<th>${r.id}<br><span style="font-weight:400">${r.b} · ${r.cap} lug.</span></th>`).join("")+`</tr></thead><tbody>`;
+  for(const s of [2,3]){h+=`<tr><th class="slot">${SLOTS[s]}</th>`;for(let r=0;r<ROOMS.length;r++){const m=AULAS.findIndex((a,i)=>a.slot===s&&assign[i]===r);
+    h+=`<td class="${opts.flash===m&&m>=0?"flash":""}">${m>=0?miniChip(m):""}</td>`;}h+=`</tr>`;}
+  h+=`</tbody></table></div>`;const virt=AULAS.map((_,i)=>i).filter(i=>assign[i]<0&&(!opts.placed||opts.placed.has(i)));
+  if(virt.length)h+=`<div class="virtual">Sala virtual (sem sala): ${virt.map(i=>"aula "+i).join(", ")} · 25.000 cada</div>`;return h;}
+function signCls(v){return v>0?"pos-val":v<0?"neg-val":"";}
+
+// ============ Cenas ============
+const SCENES=[
+{id:"problema",nav:"O problema",render(){return{
+ text:`<span class="eyebrow">O que o algoritmo decide</span><h2>O horário já vem pronto. Falta escolher a sala.</h2>
+ <p>Cada aula chega com dia, horário e número de alunos definidos pela instância. O BRKGA não mexe nisso: ele só decide <strong>em qual sala</strong> cada aula acontece.</p>
+ <p>Neste exemplo são 8 aulas na segunda-feira, em dois horários seguidos, e 4 salas em dois prédios.</p>
+ <div class="key"><strong>Custo de uma grade</strong> (quanto menor, melhor):
+ <ul><li>aula sem sala: <span class="mono">25.000</span></li><li>aluno sem cadeira: <span class="mono">20</span> por aluno</li><li>sala com menos de 60% ocupada: <span class="mono">1</span> por cadeira ociosa</li><li>aula seguida da mesma turma na mesma sala: <span class="mono">−60</span>; no mesmo prédio: <span class="mono">−25</span>; em outro prédio: <span class="mono">+50</span></li></ul></div>`,
+ visual:`<span class="cap">8 aulas (horários fixos)</span><div class="chips">${AULAS.map((_,i)=>aulaChip(i)).join("")}</div>
+ <span class="cap">4 salas</span><div class="rooms">${ROOMS.map(r=>`<div class="room"><b>${r.id}</b><div class="meta">${r.b} · ${r.cap} lugares</div></div>`).join("")}</div>
+ <p class="hint">Às 08:20 há 4 aulas para 4 salas, e às 09:20 também. A pergunta é quem fica em qual sala.</p>`};}},
+
+{id:"cromossomo",nav:"Cromossomo",render(){return{
+ text:`<span class="eyebrow">Representação</span><h2>Um cromossomo é uma lista de prioridades</h2>
+ <p>O cromossomo tem um número para cada aula, sorteado em <span class="mono">[0, 1)</span>: pode ser 0, nunca chega a 1. Esse número é a <strong>chave</strong>, ou prioridade, da aula.</p>
+ <p>A <strong>posição é fixa</strong>: a posição 4 é sempre a aula 4 (Física I), em qualquer cromossomo. O que muda de um cromossomo para outro são os números.</p>
+ <div class="key">O cromossomo não diz a sala de ninguém. Quem transforma essas prioridades em uma grade é o <strong>decodificador</strong>, nas próximas cenas.</div>
+ <div class="controls"><button class="btn primary" data-act="reroll">Sortear outro cromossomo</button></div>`,
+ visual:`<span class="cap">Cromossomo atual (altura = chave)</span>${chromoHTML(S.keys)}
+ <p class="hint">No TCC são cerca de 1.000 aulas por instância, então o cromossomo tem cerca de 1.000 chaves.</p>`};}},
+
+{id:"ordem",nav:"Ordenar",render(){const o=S.dec.order;const rank=[];o.forEach((m,k)=>rank[m]=k);
+ const w=800,h=210,x=i=>50+i*100;
+ let svg=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Ligação entre a posição de cada aula e sua ordem de alocação">`;
+ AULAS.forEach((a,i)=>{const c=`var(${TURMAS[a.t].c})`;svg+=`<line x1="${x(i)}" y1="52" x2="${x(rank[i])}" y2="150" stroke="${c}" stroke-width="2.2" opacity="0.8"/>`;});
+ AULAS.forEach((a,i)=>{const c=`var(${TURMAS[a.t].c})`;svg+=`<rect x="${x(i)-38}" y="12" width="76" height="40" rx="7" fill="var(--sunk)" stroke="${c}" stroke-width="2"/><text x="${x(i)}" y="30" text-anchor="middle" font-size="12" fill="var(--muted)">aula ${i}</text><text x="${x(i)}" y="46" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${key(S.keys[i])}</text>`;});
+ o.forEach((m,k)=>{const c=`var(${TURMAS[AULAS[m].t].c})`;svg+=`<rect x="${x(k)-38}" y="150" width="76" height="44" rx="7" fill="var(--surface)" stroke="${c}" stroke-width="2"/><text x="${x(k)}" y="168" text-anchor="middle" font-size="12" fill="var(--muted)">${k+1}º</text><text x="${x(k)}" y="186" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">aula ${m}</text>`;});
+ svg+=`<text x="4" y="36" font-size="11" fill="var(--muted)" transform="rotate(-90 10 36)"></text></svg>`;
+ return{text:`<span class="eyebrow">Decodificador · passo 1</span><h2>Ordenar as aulas da maior chave para a menor</h2>
+ <p>O decodificador ordena as aulas pela chave, da maior para a menor. Essa ordem diz <strong>quem escolhe sala primeiro</strong>.</p>
+ <p>Quem escolhe primeiro pega a melhor sala livre. Quem vem por último fica com o que sobrou. Por isso cromossomos diferentes geram grades diferentes.</p>
+ <div class="key">A ordem existe só aqui dentro, enquanto a grade é montada. O cromossomo continua igual, com cada aula na sua posição.</div>
+ <div class="controls"><button class="btn" data-act="reroll">Sortear outro cromossomo</button></div>`,
+ visual:`<span class="cap">Em cima: o cromossomo (posição fixa). Embaixo: a ordem de alocação.</span><div class="scroll">${svg}</div>`};}},
+
+{id:"sala",nav:"Escolher sala",render(){const st=S.dec.steps;const k=S.step;const placed=new Set(st.slice(0,k).map(s=>s.m));
+ const assign=k>0?st[k-1].snapshot:new Array(8).fill(-1);const cur=st[Math.min(k,7)];const done=k>=8;
+ let table="";if(!done){const a=AULAS[cur.m];table=`<span class="cap">Vez da aula ${cur.m} (${k+1}º na ordem): ${a.nome}, ${a.dem} alunos, ${SLOTS[a.slot]}</span>
+ <table class="data"><thead><tr><th>Sala</th><th>Situação</th><th class="num">Custo se ficar aqui</th></tr></thead><tbody>`+
+ cur.cands.map(c=>{const r=ROOMS[c.r];if(!c.free)return `<tr class="off"><td>${r.id}</td><td>ocupada às ${SLOTS[a.slot]}</td><td class="num">—</td></tr>`;
+  const why=c.parts.length?c.parts.map(p=>`${p[0]} (${p[1]>0?"+":""}${fmt1(p[1])})`).join("; "):"cabe bem";
+  return `<tr class="${c.r===cur.chosen?"best":""}"><td>${r.id}${c.r===cur.chosen?` <span class="pill c">escolhida</span>`:""}</td><td>${why}</td><td class="num ${signCls(c.cost)}">${fmt1(c.cost)}</td></tr>`;}).join("")+`</tbody></table>`;}
+ return{text:`<span class="eyebrow">Decodificador · passo 2</span><h2>Cada aula pega a sala livre que custa menos</h2>
+ <p>Seguindo a ordem, cada aula olha as salas <strong>livres naquele horário</strong> e calcula quanto a grade pioraria (ou melhoraria) se ela ficasse ali. Fica com a de menor custo. Isso é o <strong>best-fit</strong>.</p>
+ <p>O custo considera as aulas que já foram alocadas. Se a aula seguida da mesma turma já tem sala, ficar na mesma sala dá bônus de −60.</p>
+ <div class="key">Se nenhuma sala estiver livre, a aula vai para a <strong>sala virtual</strong> e custa 25.000. Neste exemplo há salas para todos, mas nas instâncias reais isso acontece.</div>
+ <div class="controls"><button class="btn primary" data-act="step" ${done?"disabled":""}>Alocar próxima aula</button><button class="btn" data-act="all" ${done?"disabled":""}>Alocar todas</button><button class="btn" data-act="restart">Recomeçar</button></div>`,
+ visual:`${gridHTML(assign,{flash:k>0?st[k-1].m:-1,placed})}${done?`<div class="key">Grade completa. Custo total: <strong class="mono">${fmt1(S.dec.fit)}</strong>. Veja a conta na próxima cena.</div>`:table}`};}},
+
+{id:"fitness",nav:"Fitness",render(){const as=S.dec.assign;const rows=[];
+ AULAS.forEach((a,i)=>{const r=as[i];if(r<0){rows.push([`aula ${i} sem sala`,25000]);return;}const c=ROOMS[r];
+  if(a.dem>c.cap)rows.push([`aula ${i}: ${a.dem-c.cap} alunos em pé na ${c.id}`,(a.dem-c.cap)*20]);
+  const t=0.6*c.cap;if(a.dem<t)rows.push([`aula ${i}: ${fmt1(t-a.dem)} cadeiras ociosas na ${c.id}`,t-a.dem]);});
+ INST.trans.forEach(([x,y],k)=>{const p=pairCost(INST,as,k);const lbl=p===-60?"mesma sala":p===-25?"mesmo prédio":"troca de prédio";rows.push([`aulas ${x} e ${y} (${TURMAS[AULAS[x].t].nome}): ${lbl}`,p]);});
+ return{text:`<span class="eyebrow">Avaliação</span><h2>O fitness é a soma de todas as penalidades da grade</h2>
+ <p>Com a grade pronta, o avaliador soma tudo o que está ruim (e subtrai os bônus). O resultado é o <strong>fitness</strong>: um único número por cromossomo. Quanto menor, melhor.</p>
+ <p>É por esse número que o BRKGA compara cromossomos e decide quem é elite.</p>
+ <div class="controls"><button class="btn" data-act="reroll">Sortear outro cromossomo</button></div>`,
+ visual:`${gridHTML(as)}<table class="data"><thead><tr><th>Item</th><th class="num">Custo</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="num ${signCls(r[1])}">${r[1]>0?"+":""}${fmt1(r[1])}</td></tr>`).join("")}</tbody><tfoot><tr><td>Fitness</td><td class="num">${fmt1(S.dec.fit)}</td></tr></tfoot></table>`};}},
+
+{id:"custo-gene",nav:"Custo por aula",render(){const gc=S.dec.gc;const max=Math.max(60,...gc.map(Math.abs));const sc=v=>v/max*48;
+ const bars=gc.map((v,i)=>{const a=AULAS[i];const left=v<0?50+sc(v):50;const wd=Math.abs(sc(v));
+  return `<div class="gcrow"><span class="lbl">aula ${i} · ${a.nome}</span><div class="gcaxis"><span class="zero" style="left:50%"></span><span class="seg" style="left:${left}%;width:${Math.max(wd,0.6)}%;background:var(${TURMAS[a.t].c})"></span></div><span class="mono ${signCls(v)}" style="text-align:right">${fmt1(v)}</span></div>`;}).join("");
+ return{text:`<span class="eyebrow">A peça nova do TCC</span><h2>Dividir o fitness entre as aulas</h2>
+ <p>Para o crossover comparar pedaços da solução, o código reparte o fitness entre as aulas (<span class="code">compute_gene_cost</span>):</p>
+ <ul><li>as penalidades de uma aula ficam com ela;</li><li>o bônus ou penalidade de duas aulas seguidas é dividido ao meio. Mesma sala vale −60, então cada uma fica com −30.</li></ul>
+ <div class="key">A soma das barras é exatamente o fitness. Nada é inventado: é o mesmo custo, só que separado por aula.</div>`,
+ visual:`<span class="cap">Custo de cada aula neste cromossomo</span><div class="gcbars">${bars}</div>
+ <div class="key mono">Soma = ${gc.map(v=>fmt1(v)).join(" + ").replace(/\+ -/g,"− ")} = <strong>${fmt1(S.dec.fit)}</strong> = fitness</div>`};}},
+
+{id:"populacao",nav:"População",render(){return{
+ text:`<span class="eyebrow">População</span><h2>Muitos cromossomos, ordenados pelo fitness</h2>
+ <p>O BRKGA mantém uma população de cromossomos. Cada um é decodificado e avaliado, e a população é ordenada do menor fitness para o maior.</p>
+ <p>Os melhores formam a <strong>elite</strong>. O resto é a <strong>não-elite</strong>.</p>
+ <div class="key">No TCC (calibrado pelo irace): população de <strong>198</strong>, elite de <strong>21%</strong> (42 cromossomos) e <strong>8%</strong> de mutantes (16). Aqui, para caber na tela, são 12 cromossomos com elite de 3.</div>`,
+ visual:`<span class="cap">População de exemplo (12 cromossomos)</span><div>${S.pop.map((p,i)=>`<div class="poprow ${i<NE?"elite":""}"><span class="mono">${i+1}º</span><div class="mini">${p.keys.map(k=>`<i style="height:${Math.max(6,k*100)}%"></i>`).join("")}</div><span class="mono" style="text-align:right">${fmt1(p.fit)}</span><span>${i<NE?`<span class="pill e">elite</span>`:`<span class="pill n">não-elite</span>`}</span></div>`).join("")}</div>`};}},
+
+{id:"pais",nav:"Escolher pais",render(){const e=S.pop[S.pe],n=S.pop[S.pn];return{
+ text:`<span class="eyebrow">Seleção</span><h2>Um pai da elite, um pai de fora dela</h2>
+ <p>Para gerar cada filho, o BRKGA sorteia <strong>um pai da elite</strong> e <strong>um pai da não-elite</strong>, cada um com chance igual dentro do seu grupo.</p>
+ <p>Isso é o "enviesado" do nome: um dos pais é sempre bom, e o filho tende a puxar mais dele.</p>
+ <div class="controls"><button class="btn primary" data-act="pais">Sortear outros pais</button></div>`,
+ visual:`<div><span class="pill e">pai elite</span> <span class="mono">${S.pe+1}º da população · fitness ${fmt1(e.fit)}</span></div>${chromoHTML(e.keys,{small:true})}${gridHTML(e.assign)}
+ <div><span class="pill n">pai não-elite</span> <span class="mono">${S.pn+1}º da população · fitness ${fmt1(n.fit)}</span></div>${chromoHTML(n.keys,{small:true})}${gridHTML(n.assign)}`};}},
+
+{id:"blocos",nav:"Blocos",render(){const cols=["COM","BIA","FIS","QUI","EST"];
+ let g=`<div class="scroll"><div class="turmas"><div class="h"></div>${cols.map(c=>`<div class="h" style="color:var(${TURMAS[c].c})">${TURMAS[c].nome}</div>`).join("")}`;
+ const blockOf=i=>BLOCKS.findIndex(b=>b.includes(i));
+ for(const s of [2,3]){g+=`<div class="h">${SLOTS[s]}</div>`;for(const c of cols){const i=AULAS.findIndex(a=>a.t===c&&a.slot===s);
+  if(i<0){g+=`<div class="cell"></div>`;continue;}const b=BLOCKS[blockOf(i)];
+  if(b.length>1&&s===3){continue;}
+  if(b.length>1){g+=`<div class="blk" style="--tc:var(${TURMAS[c].c});grid-row:span 2">${b.map(m=>miniChip(m)).join("")}<span class="lbl">bloco {${b.join(", ")}}</span></div>`;}
+  else g+=`<div class="blk" style="--tc:var(${TURMAS[c].c})">${miniChip(i)}<span class="lbl">bloco {${i}}</span></div>`;}}
+ g+=`</div></div>`;
+ return{text:`<span class="eyebrow">Blocos indivisíveis</span><h2>Os blocos vêm do horário, não do cromossomo</h2>
+ <p>Um bloco junta aulas <strong>seguidas no horário da mesma turma</strong>. Cálculo I às 08:20 e às 09:20 para COM 1º formam o bloco {0, 1}.</p>
+ <p>Os blocos são montados <strong>uma vez só</strong>, no início, olhando a instância. Como a aula i está sempre na posição i, os blocos são os mesmos em todos os cromossomos.</p>
+ <div class="key">Aula sem aula seguida da mesma turma vira um bloco de uma aula só. No TCC, o irace escolheu blocos de até <strong>4</strong> aulas.</div>`,
+ visual:`<span class="cap">Blocos deste exemplo: ${BLOCKS.map(b=>"{"+b.join(", ")+"}").join("  ")}</span>${g}
+ <span class="cap">Os mesmos blocos marcados nos dois pais (pontilhado = bloco {0, 1})</span>
+ <div><span class="pill e">pai elite</span></div>${chromoHTML(S.pop[S.pe].keys,{small:true,blocks:new Set([0,1])})}
+ <div><span class="pill n">pai não-elite</span></div>${chromoHTML(S.pop[S.pn].keys,{small:true,blocks:new Set([0,1])})}`};}},
+
+{id:"crossover",nav:"Crossover",render(){const x=S.xover;const e=S.pop[S.pe],n=S.pop[S.pn];const src=[];x.log.forEach(l=>l.b.forEach(m=>src[m]=l.fromElite));
+ const casoTxt={melhor:"melhor no elite",pior:"pior no elite",empate:"empate"};
+ const rows=x.log.map(l=>`<tr><td class="mono">{${l.b.join(", ")}}</td><td class="num">${fmt1(l.ce)}</td><td class="num">${fmt1(l.cn)}</td><td>${casoTxt[l.caso]}</td><td class="num">${pct(l.prob)}</td><td class="num">${key(l.sorteio)}</td><td>${l.fromElite?`<span class="pill e">elite</span>`:`<span class="pill n">não-elite</span>`}</td></tr>`).join("");
+ return{text:`<span class="eyebrow">Crossover por comparação de pais</span><h2>Para cada bloco, de qual pai herdar?</h2>
+ <p>Para cada bloco, soma-se o custo das suas aulas na grade de cada pai e compara-se:</p>
+ <ul><li>bloco <strong>melhor no elite</strong>: herda do elite com <span class="mono">73%</span> de chance;</li><li><strong>empate</strong>: <span class="mono">60%</span>;</li><li>bloco <strong>pior no elite</strong>: <span class="mono">52%</span>.</li></ul>
+ <p>Sorteia-se um número em [0, 1). Se for menor que a chance, o bloco inteiro vem do elite. Senão, vem do outro pai. As chaves do bloco são copiadas juntas.</p>
+ <div class="key">O BRKGA padrão faz diferente: sorteia gene por gene, com 67% de chance de vir do elite, sem olhar custo nenhum.</div>
+ <div class="controls"><button class="btn primary" data-act="xover">Refazer os sorteios</button><button class="btn" data-act="pais">Trocar os pais</button></div>`,
+ visual:`<div class="scroll"><table class="data"><thead><tr><th>Bloco</th><th class="num">Custo elite</th><th class="num">Custo outro</th><th>Caso</th><th class="num">Chance</th><th class="num">Sorteio</th><th>Herdou de</th></tr></thead><tbody>${rows}</tbody></table></div>
+ <span class="cap">Filho (borda azul = veio do elite, laranja = do outro pai)</span>${chromoHTML(x.child,{src})}
+ <div class="legend"><span style="--c:var(--elite)">pai elite: ${fmt1(e.fit)}</span><span style="--c:var(--non)">pai não-elite: ${fmt1(n.fit)}</span><span style="--c:var(--child)"><strong>filho: ${fmt1(x.fit)}</strong></span></div>${gridHTML(x.assign)}`};}},
+
+{id:"geracao",nav:"Próxima geração",render(){const E=42,M=16,C=198-E-M;return{
+ text:`<span class="eyebrow">Uma geração</span><h2>Como a próxima população é montada</h2>
+ <ul><li><strong>Elite copiada:</strong> os 42 melhores passam intactos. A melhor solução nunca se perde.</li>
+ <li><strong>Mutantes:</strong> 16 cromossomos totalmente novos, sorteados do zero. Trazem diversidade.</li>
+ <li><strong>Filhos:</strong> os outros 140 vêm do crossover, cada um com um pai elite e um não-elite.</li></ul>
+ <p>Todos os novos são decodificados e avaliados, a população é ordenada de novo, e a elite da próxima geração sai daí.</p>
+ <div class="key">No BRKGA a mutação é o cromossomo inteiro novo, e não a troca de alguns genes.</div>`,
+ visual:`<span class="cap">Próxima geração (198 cromossomos, proporção real)</span>
+ <div class="parts"><div style="flex:${E};background:var(--elite-soft);color:var(--elite)">elite 42</div><div style="flex:${M};background:var(--mut-soft);color:var(--mut)">mut. 16</div><div style="flex:${C};background:var(--child-soft);color:var(--child)">filhos do crossover 140</div></div>
+ <div class="flow"><div class="col"><div class="box" style="background:var(--elite-soft)"><strong>Geração atual</strong><br>elite (42 melhores)</div><div class="box"><strong>Geração atual</strong><br>não-elite (156)</div></div><div class="arrow">→</div>
+ <div class="col"><div class="box" style="background:var(--elite-soft)">copiados: elite</div><div class="box" style="background:var(--mut-soft)">novos aleatórios: mutantes</div><div class="box" style="background:var(--child-soft)">1 pai elite + 1 pai não-elite → filho</div></div></div>`};}},
+
+{id:"parada",nav:"Repetir e parar",render(){return{
+ text:`<span class="eyebrow">O ciclo</span><h2>Repetir até parar de melhorar</h2>
+ <p>O processo da cena anterior se repete, geração após geração. O melhor fitness só pode descer, porque a elite é sempre copiada.</p>
+ <p>O algoritmo para no que vier primeiro:</p>
+ <ul><li><strong>100 gerações</strong>; ou</li><li><strong>15 gerações seguidas sem melhora</strong> (valor calibrado pelo irace).</li></ul>
+ <p>No fim, o melhor cromossomo é decodificado mais uma vez e vira a grade final (<span class="code">grade_horarios.csv</span>).</p>
+ <div class="controls"><button class="btn primary" data-act="run">Rodar um BRKGA aqui</button></div>
+ <p class="hint">Roda o crossover por comparação numa instância sintética de cerca de 65 aulas e 10 salas, com população de 60.</p>`,
+ visual:`<span class="cap">Melhor fitness por geração</span><div id="runchart" class="scroll"></div><div id="runinfo" class="key">Clique em "Rodar um BRKGA aqui" para ver a curva.</div>`};}},
+
+{id:"resultados",nav:"Resultados",render(){const T2=[["BRKGA padrão (parâmetros originais)",2.75],["Inteligente pela nota (original)",3.07],["Inteligente pela nota (irace)",-0.33],["Só blocos, chance fixa 67%",-0.26],["Só blocos (irace)",-0.36],["Comparação de pais (irace)",-2.67]];
+ const T3=[["seed 1",-0.33],["seed 2",-1.06],["seed 3",-0.44],["seed 4",-7.72],["seed 5",-1.24],["seed 6",-7.57],["seed 7",-0.35]];
+ const bars=(rows,max,hi)=>rows.map(([l,v])=>{const z=max.neg/(max.neg+max.pos)*100;const w=Math.abs(v)/(max.neg+max.pos)*100;const left=v<0?z-w:z;const c=v<0?(hi&&hi(l)?"var(--child)":"var(--accent)"):"var(--bad)";
+  return `<div class="hbar"><span>${l}</span><div class="track"><span class="zero" style="left:${z}%"></span><i style="left:${left}%;width:${w}%;background:${c}"></i></div><span class="mono" style="text-align:right">${v>0?"+":""}${fmt(v,2)}%</span></div>`;}).join("");
+ return{text:`<span class="eyebrow">Resultados reais do TCC</span><h2>Comparar pais pelo custo real foi o que funcionou</h2>
+ <p>Teste nas instâncias seed 1 a 7, que o irace não viu, com 10 sementes cada (70 pares). Base de comparação: BRKGA padrão calibrado.</p>
+ <ul><li>Calibrar os parâmetros reduziu o custo em cerca de 3%.</li><li>A nota heurística e os blocos sozinhos empataram com o padrão.</li><li>A comparação de pais ganhou em <strong>70 de 70</strong> pares (p = 3,6 × 10⁻¹³).</li></ul>
+ <div class="key">O ganho é maior nas instâncias com folga de salas (seeds 4 e 6, cerca de −7,5%), onde o custo vem de cadeiras ociosas e trocas de prédio.</div>`,
+ visual:`<span class="cap">Diferença média de custo contra o BRKGA padrão calibrado (negativo = melhor)</span><div class="hbars">${bars(T2,{neg:3.2,pos:3.2},l=>l.startsWith("Comparação"))}</div>
+ <p class="hint">Cinza-azul e vermelho: diferenças sem significância (ou piores). Verde: a única melhora significativa.</p>
+ <span class="cap">Comparação de pais vs padrão calibrado, por instância (todas com 10/10 vitórias)</span><div class="hbars">${bars(T3,{neg:8,pos:0.4},()=>true)}</div>`};}}
+];
+
+// ============ Corrida (cena "parada") ============
+function synthInst(seed){const rng=makeRng(seed);const caps=[25,30,40,40,45,50,60,60,70,90];const rooms=caps.map((cap,i)=>({id:"S"+i,b:i<7?"ICEB":"PSA",cap}));
+ const aulas=[],trans=[],used={};for(let t=0;t<26;t++){const dem=20+Math.floor(rng()*60);const nA=2+Math.floor(rng()*2);
+  for(let tr=0;tr<20;tr++){const day=Math.floor(rng()*5),st=Math.floor(rng()*(6-nA+1));let ok=true;for(let k=0;k<nA;k++)if((used[day*6+st+k]||0)>=rooms.length-1)ok=false;if(!ok)continue;
+   for(let k=0;k<nA;k++){const slot=day*6+st+k;used[slot]=(used[slot]||0)+1;aulas.push({slot,dem:Math.max(10,dem+Math.floor(rng()*9)-4)});if(k>0)trans.push([aulas.length-2,aulas.length-1]);}break;}}
+ return buildInst(rooms,aulas,trans);}
+let running=false;
+function runDemo(){if(running)return;running=true;const inst=synthInst(104);const rng=makeRng(Date.now()%100000);const n=inst.aulas.length;const pop=60,nE=13,nM=5;const blocks=buildBlocks(inst,4);
+ const mk=k=>{const d=decode(inst,k,false);return{keys:k,fit:d.fit,gc:d.gc};};
+ let P0=Array.from({length:pop},()=>mk(Array.from({length:n},rng))).sort((a,b)=>a.fit-b.fit);const hist=[P0[0].fit];let stag=0,g=0,stop="";
+ const tick=()=>{if(!document.getElementById("runchart")){running=false;return;}
+  g++;const next=P0.slice(0,nE);for(let i=0;i<nM;i++)next.push(mk(Array.from({length:n},rng)));
+  while(next.length<pop){const e=P0[Math.floor(rng()*nE)],o=P0[nE+Math.floor(rng()*(pop-nE))];next.push(mk(crossoverCompare(blocks,e.keys,e.gc,o.keys,o.gc,P,rng).child));}
+  next.sort((a,b)=>a.fit-b.fit);P0=next;const best=Math.min(hist[hist.length-1],P0[0].fit);stag=best<hist[hist.length-1]-1e-9?0:stag+1;hist.push(best);
+  if(stag>=15)stop=`Parou na geração ${g}: 15 gerações seguidas sem melhora.`;else if(g>=100)stop="Parou no limite de 100 gerações.";
+  drawRun(hist,stag,stop,n);if(stop){running=false;return;}setTimeout(tick,40);};tick();}
+function drawRun(h,stag,stop,n){const el=document.getElementById("runchart");if(!el)return;const W0=640,H0=260,pl=62,pr=14,pt=14,pb=34;
+ const lo=Math.min(...h),hi=Math.max(...h);const span=Math.max(1,hi-lo);const yMin=lo-span*0.08,yMax=hi+span*0.08;const gx=Math.max(20,h.length-1);
+ const X=i=>pl+i/gx*(W0-pl-pr),Y=v=>pt+(yMax-v)/(yMax-yMin)*(H0-pt-pb);let s=`<svg viewBox="0 0 ${W0} ${H0}" width="100%" style="min-width:420px" role="img" aria-label="Curva do melhor fitness por geração">`;
+ for(let k=0;k<=4;k++){const v=yMin+(yMax-yMin)*k/4;s+=`<line x1="${pl}" x2="${W0-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${fmt(v)}</text>`;}
+ for(let k=0;k<=gx;k+=Math.ceil(gx/5/5)*5){s+=`<text x="${X(k)}" y="${H0-12}" text-anchor="middle" font-size="11" fill="var(--muted)">${k}</text>`;}
+ s+=`<text x="${W0-pr}" y="${H0-1}" text-anchor="end" font-size="11" fill="var(--muted)">geração</text>`;
+ s+=`<polyline fill="none" stroke="var(--child)" stroke-width="2.5" points="${h.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`;
+ s+=`<circle cx="${X(h.length-1)}" cy="${Y(h[h.length-1])}" r="4.5" fill="var(--child)"/></svg>`;el.innerHTML=s;
+ document.getElementById("runinfo").innerHTML=`Instância sintética com ${n} aulas. Geração <strong class="mono">${h.length-1}</strong> · melhor fitness <strong class="mono">${fmt1(h[h.length-1])}</strong> (começou em ${fmt1(h[0])}) · gerações sem melhora: <strong class="mono">${stag}</strong>/15. ${stop?`<br><strong>${stop}</strong>`:""}`;}
+
+// ============ Navegação ============
+newChromosome();newPopulation();doCrossover();
+let cur=0;
+function show(i,push=true){cur=Math.max(0,Math.min(SCENES.length-1,i));const sc=SCENES[cur];const r=sc.render();$("#text").innerHTML=r.text;$("#visual").innerHTML=r.visual;
+ document.querySelectorAll("#nav button").forEach((b,k)=>{if(k===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
+ const active=document.querySelector('#nav button[aria-current="step"]');if(active)active.scrollIntoView({block:"nearest",inline:"nearest"});
+ $("#count").textContent=`${cur+1} / ${SCENES.length}`;$("#prev").disabled=cur===0;$("#next").disabled=cur===SCENES.length-1;
+ if(push&&location.hash!=="#"+sc.id)history.replaceState(null,"","#"+sc.id);}
+$("#nav").innerHTML=SCENES.map((s,i)=>`<button data-i="${i}"><span class="n">${i+1}</span>${s.nav}</button>`).join("");
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i);});
+$("#prev").onclick=()=>show(cur-1);$("#next").onclick=()=>show(cur+1);
+document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea"))return;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1);});
+$("#stage").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;
+ if(a==="reroll"){S.seed++;newChromosome();}
+ if(a==="step"){S.step=Math.min(8,S.step+1);}
+ if(a==="all"){S.step=8;}
+ if(a==="restart"){S.step=0;}
+ if(a==="pais"){const r=makeRng(S.xseed*31+S.pe*7+S.pn);let pe=S.pe,pn=S.pn;while(pe===S.pe&&pn===S.pn){pe=Math.floor(r()*NE);pn=NE+Math.floor(r()*(12-NE));}S.pe=pe;S.pn=pn;S.xseed++;doCrossover();}
+ if(a==="xover"){S.xseed++;doCrossover();}
+ if(a==="run"){runDemo();return;}
+ show(cur,false);});
+function fromHash(){const id=location.hash.slice(1);const i=SCENES.findIndex(s=>s.id===id);show(i>=0?i:0,false);}
+window.addEventListener("hashchange",fromHash);fromHash();
+</script>
