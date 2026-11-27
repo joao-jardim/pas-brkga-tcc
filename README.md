@@ -24,6 +24,10 @@ ociosas, preferências não atendidas e trocas de prédio entre aulas seguidas).
 - **Custo por gene** (`Evaluator::compute_gene_cost`): cada aula recebe as próprias penalidades e
   metade do bônus ou penalidade de cada transição consecutiva de que participa. A soma é exatamente
   o fitness.
+- **Busca local de pós-otimização** (`src/localsearch/`): depois que o BRKGA inteligente termina,
+  a melhor solução passa por uma busca de primeira melhora com dois movimentos, mover uma aula
+  para uma sala livre no mesmo horário e trocar as salas de duas aulas do mesmo horário. O custo
+  de cada movimento é calculado de forma incremental. Resultados em `busca_local/RESUMO.md`.
 - **Variantes antigas, mantidas para reprodutibilidade** (`--no-compare-parents`): o crossover
   inteligente guiado por uma nota heurística de 0 a 1 por gene, com mutação guiada opcional
   (`--guided-mut`). Nos testes, nenhuma delas superou o BRKGA padrão calibrado.
@@ -63,8 +67,9 @@ Gera `bin/pas_solver` (requer `clang++` com C++17).
 make run                                           # roda e já gera a grade em HTML
 ```
 
-No modo normal, o programa roda first-fit, best-fit, BRKGA padrão e BRKGA inteligente, imprime a
-tabela comparativa e grava a melhor grade em `grade_horarios.csv`. Para gerar a visualização:
+No modo normal, o programa roda first-fit, best-fit, BRKGA padrão e BRKGA inteligente, aplica a
+busca local à melhor solução do inteligente, imprime a tabela comparativa (com a coluna
+"BRKGA Intel. + busca local") e grava essa grade final em `grade_horarios.csv`. Para gerar a visualização:
 
 ```bash
 python3 export_matriz.py      # -> grade_matriz.csv e grade_horarios.html
@@ -82,6 +87,7 @@ python3 export_matriz.py      # -> grade_matriz.csv e grade_horarios.html
 | `--max-block N` | Tamanho máximo dos blocos indivisíveis |
 | `--compare-parents` / `--no-compare-parents` | Liga (padrão) ou desliga o crossover por comparação de pais |
 | `--guided-mut` / `--no-guided-mut`, `--gm-rate X`, `--gm-threshold X` | Mutação guiada (só no modo pela nota) |
+| `--busca-local` / `--sem-busca-local` | Liga (padrão) ou desliga a busca local de pós-otimização no BRKGA inteligente. No modo `--irace` ela fica desligada, a menos que `--busca-local` seja passado |
 | `--quiet` | Menos saída na tela |
 | `--json-out arquivo` | Grava métricas da execução em JSON |
 | `--irace --algo std\|smart` | Roda um só algoritmo, sem gravar arquivos, e imprime apenas o custo final |

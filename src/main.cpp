@@ -57,8 +57,11 @@ int main(int argc, char *argv[]) {
   bool compare_parents = true;        // false = usa a nota heurística (versão anterior)
 
   // Busca local de pós-otimização aplicada só à melhor solução do BRKGA Inteligente,
-  // depois que ele termina (não altera o BRKGA). Desligada por padrão.
-  bool use_local_search = false;
+  // depois que ele termina (não altera o BRKGA). Ligada por padrão na execução normal;
+  // no modo --irace fica desligada, a menos que --busca-local seja passado, para que a
+  // calibração e os testes do irace continuem medindo só o BRKGA.
+  bool use_local_search = true;
+  bool local_search_flag = false;     // true se --busca-local/--sem-busca-local foi passado
 
   // Modo irace: roda só um algoritmo, não grava arquivos e imprime apenas o custo final
   bool irace_mode = false;
@@ -108,8 +111,10 @@ int main(int argc, char *argv[]) {
       compare_parents = false; // Volta ao crossover guiado pela nota heurística
     } else if (arg == "--busca-local") {
       use_local_search = true;
+      local_search_flag = true;
     } else if (arg == "--sem-busca-local") {
       use_local_search = false;
+      local_search_flag = true;
     } else if (arg == "--algo" && i + 1 < argc) {
       algo = argv[++i];
     } else if (arg == "--irace") {
@@ -193,6 +198,7 @@ int main(int argc, char *argv[]) {
   // (última linha da saída padrão), sem baselines nem arquivos.
   // -------------------------------------------------------------
   if (irace_mode) {
+    if (!local_search_flag) use_local_search = false;
     const pas::BRKGAParams& params = (algo == "smart") ? params_smart : params_std;
     pas::BRKGA<pas::PASDecoder> brkga(decoder, params);
     auto start_run = std::chrono::high_resolution_clock::now();
