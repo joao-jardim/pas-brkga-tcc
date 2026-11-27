@@ -7,7 +7,8 @@ BIN_DIR = bin
 
 SRCS = $(wildcard $(SRC_DIR)/*.cpp) \
        $(wildcard $(SRC_DIR)/problem/*.cpp) \
-       $(wildcard $(SRC_DIR)/decoder/*.cpp)
+       $(wildcard $(SRC_DIR)/decoder/*.cpp) \
+       $(wildcard $(SRC_DIR)/localsearch/*.cpp)
 
 OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(BUILD_DIR)/%.o, $(SRCS))
 TARGET = $(BIN_DIR)/pas_solver

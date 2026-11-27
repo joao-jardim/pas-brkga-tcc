@@ -226,6 +226,47 @@ double Evaluator::compute_cost(const Solution& solution) const {
     return total;
 }
 
+// Custo próprio da aula 'meeting_id' na sala 'room_index' (parcelas 1 a 5 de compute_cost)
+double Evaluator::meeting_room_cost(int meeting_id, int room_index) const {
+    if (room_index == VIRTUAL_ROOM_INDEX) return weight_unallocated_;
+
+    double cost = 0.0;
+    if (violates_hard_restrictions(meeting_id, room_index)) cost += weight_hard_;
+
+    const auto& m = instance_->get_meetings()[meeting_id];
+    const auto& c = instance_->get_classrooms()[room_index];
+    if (m.demand > c.capacity) cost += (m.demand - c.capacity) * weight_capacity_;
+
+    double target_min_occupancy = 0.60 * c.capacity;
+    if (m.demand > 0 && m.demand < target_min_occupancy) {
+        cost += (target_min_occupancy - m.demand) * weight_idle_seat_;
+    }
+
+    for (const auto& p : meeting_preferences_[meeting_id]) {
+        if (p.building.has_value() && p.building.value() != c.building_id) cost += weight_preference_;
+        if (p.floor.has_value() && p.floor.value() != c.floor) cost += weight_preference_;
+        if (p.projector.has_value() && p.projector.value() && !c.projector) cost += weight_preference_;
+        if (p.board.has_value()) {
+            char pref_board = p.board.value();
+            if (pref_board == 'W') pref_board = 'B';
+            if (pref_board != c.board) cost += weight_preference_;
+        }
+    }
+    return cost;
+}
+
+// Valor de uma transição consecutiva (parcela 6 de compute_cost)
+double Evaluator::transition_cost(const ConsecutiveTransition& t, int ra, int rb) const {
+    if (ra == VIRTUAL_ROOM_INDEX || rb == VIRTUAL_ROOM_INDEX) return 0.0;
+    if (ra == rb) return -bonus_same_room_;
+    const auto& classrooms = instance_->get_classrooms();
+    if (classrooms[ra].building_id == classrooms[rb].building_id) return -bonus_same_building_;
+    double cost = 0.0;
+    if (t.is_student) cost += weight_student_displacement_;
+    if (t.is_professor) cost += weight_professor_displacement_;
+    return cost;
+}
+
 // Custo de cada gene: decomposição exata do fitness por aula (ver evaluator.hpp)
 void Evaluator::compute_gene_cost(const Solution& solution, std::vector<float>& gene_cost) const {
     const auto& meetings = instance_->get_meetings();

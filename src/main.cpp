@@ -3,12 +3,14 @@
 
 #include "brkga/brkga.hpp"
 #include "decoder/pas_decoder.hpp"
+#include "localsearch/local_search.hpp"
 #include "problem/evaluator.hpp"
 #include "problem/instance.hpp"
 #include "problem/solution.hpp"
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <sstream>
 #include "nlohmann/json.hpp" 
 
 int main(int argc, char *argv[]) {
@@ -53,6 +55,10 @@ int main(int argc, char *argv[]) {
   double rho_max = 0.7306;            // Herança do elite quando o bloco é MELHOR no elite
   int max_block = 4;                  // Tamanho máximo dos blocos indivisíveis
   bool compare_parents = true;        // false = usa a nota heurística (versão anterior)
+
+  // Busca local de pós-otimização aplicada só à melhor solução do BRKGA Inteligente,
+  // depois que ele termina (não altera o BRKGA). Desligada por padrão.
+  bool use_local_search = false;
 
   // Modo irace: roda só um algoritmo, não grava arquivos e imprime apenas o custo final
   bool irace_mode = false;
@@ -100,6 +106,10 @@ int main(int argc, char *argv[]) {
       compare_parents = true;
     } else if (arg == "--no-compare-parents") {
       compare_parents = false; // Volta ao crossover guiado pela nota heurística
+    } else if (arg == "--busca-local") {
+      use_local_search = true;
+    } else if (arg == "--sem-busca-local") {
+      use_local_search = false;
     } else if (arg == "--algo" && i + 1 < argc) {
       algo = argv[++i];
     } else if (arg == "--irace") {
@@ -185,8 +195,23 @@ int main(int argc, char *argv[]) {
   if (irace_mode) {
     const pas::BRKGAParams& params = (algo == "smart") ? params_smart : params_std;
     pas::BRKGA<pas::PASDecoder> brkga(decoder, params);
+    auto start_run = std::chrono::high_resolution_clock::now();
     pas::Individual best = brkga.run(false);
-    std::cout << std::setprecision(10) << best.fitness << "\n";
+    double run_time = std::chrono::duration<double>(std::chrono::high_resolution_clock::now() - start_run).count();
+    double final_cost = best.fitness;
+    if (use_local_search && algo == "smart") {
+      pas::Solution sol(instance);
+      decoder.decode(best.chromosome, sol);
+      pas::LocalSearchStats ls = pas::local_search(sol, instance, evaluator);
+      final_cost = ls.cost_after;
+      // Diagnóstico em stderr (o irace lê só a última linha da saída padrão)
+      std::cerr << std::setprecision(10) << "busca_local antes=" << ls.cost_before
+                << " depois=" << ls.cost_after << " tempo_brkga=" << run_time
+                << " tempo_busca=" << ls.time_sec << " movimentos=" << ls.moves
+                << " saidas_virtual=" << ls.moves_from_virtual << " trocas=" << ls.swaps
+                << " passadas=" << ls.passes << " delta_ok=" << (ls.delta_ok ? 1 : 0) << "\n";
+    }
+    std::cout << std::setprecision(10) << final_cost << "\n";
     return 0;
   }
 
@@ -242,6 +267,15 @@ int main(int argc, char *argv[]) {
   pas::Solution best_solution(instance);
   decoder.decode(smart_ind.chromosome, best_solution);
 
+  // 5.3. Busca local de pós-otimização sobre a melhor solução do Inteligente (opcional)
+  pas::Solution ls_solution = best_solution;
+  pas::LocalSearchStats ls_stats;
+  if (use_local_search) {
+    ls_stats = pas::local_search(ls_solution, instance, evaluator);
+  }
+  // Solução final exibida e exportada: a do Inteligente, com a busca local se ligada
+  const pas::Solution& final_solution = use_local_search ? ls_solution : best_solution;
+
   // -------------------------------------------------------------
   // 7. Avaliação e Comparativo Quádruplo
   // -------------------------------------------------------------
@@ -249,98 +283,121 @@ int main(int argc, char *argv[]) {
   auto bf_bd = evaluator.evaluate(bestfit_sol);
   auto std_bd = evaluator.evaluate(std_solution);
   auto smart_bd = evaluator.evaluate(best_solution);
+  auto ls_bd = evaluator.evaluate(ls_solution);
+
+  // Coluna extra "BRKGA Intel. + busca local" (só quando a opção está ligada)
+  auto ls_col = [&](const std::string& value) {
+    if (!use_local_search) return std::string();
+    std::ostringstream os;
+    os << " | " << std::left << std::setw(27) << value;
+    return os.str();
+  };
+  auto ls_num = [&](double value, int precision) {
+    std::ostringstream os;
+    os << std::fixed << std::setprecision(precision) << value;
+    return ls_col(os.str());
+  };
 
   if (!quiet) {
-    std::cout << "\n======================================================================================================================\n";
+    std::cout << "\n" << std::string(use_local_search ? 148 : 118, '=') << "\n";
     std::cout << "             COMPARATIVO GERAL: FIRST-FIT vs BEST-FIT vs BRKGA PADRÃO vs BRKGA INTELIGENTE             \n";
-    std::cout << "======================================================================================================================\n";
+    std::cout << std::string(use_local_search ? 148 : 118, '=') << "\n";
     std::cout << std::left << std::setw(29) << "Métrica"
               << " | " << std::setw(20) << "First-Fit (Ingênua)"
               << " | " << std::setw(19) << "Best-Fit (Gulosa)"
               << " | " << std::setw(20) << "BRKGA (Padrão)"
-              << " | " << std::setw(20) << "BRKGA (Inteligente)" << " |\n";
-    std::cout << std::string(118, '-') << "\n";
+              << " | " << std::setw(20) << "BRKGA (Inteligente)"
+              << ls_col("BRKGA Intel. + busca local") << " |\n";
+    std::cout << std::string(use_local_search ? 148 : 118, '-') << "\n";
 
   std::cout << std::left << std::setw(28) << "Aulas na Sala Virtual"
             << " | " << std::setw(19) << ff_bd.unallocated_count
             << " | " << std::setw(19) << bf_bd.unallocated_count
             << " | " << std::setw(19) << std_bd.unallocated_count
             << " | " << std::setw(20) << smart_bd.unallocated_count
-            << " |\n";
+            << ls_num(ls_bd.unallocated_count, 0) << " |\n";
 
   std::cout << std::left << std::setw(28) << "Aulas Alocadas em Salas"
             << " | " << std::setw(19) << (instance.num_meetings() - ff_bd.unallocated_count)
             << " | " << std::setw(19) << (instance.num_meetings() - bf_bd.unallocated_count)
             << " | " << std::setw(19) << (instance.num_meetings() - std_bd.unallocated_count)
             << " | " << std::setw(20) << (instance.num_meetings() - smart_bd.unallocated_count)
-            << " |\n";
+            << ls_num(instance.num_meetings() - ls_bd.unallocated_count, 0) << " |\n";
 
   std::cout << std::left << std::setw(29) << "Alunos Excedentes (Em pé)"
             << " | " << std::setw(19) << ff_bd.capacity_violations
             << " | " << std::setw(19) << bf_bd.capacity_violations
             << " | " << std::setw(19) << std_bd.capacity_violations
             << " | " << std::setw(20) << smart_bd.capacity_violations
-            << " |\n";
+            << ls_num(ls_bd.capacity_violations, 0) << " |\n";
 
   std::cout << std::left << std::setw(28) << "Ociosidade < 60% cap"
             << " | " << std::setw(19) << ff_bd.high_waste_count
             << " | " << std::setw(19) << bf_bd.high_waste_count
             << " | " << std::setw(19) << std_bd.high_waste_count
             << " | " << std::setw(20) << smart_bd.high_waste_count
-            << " |\n";
+            << ls_num(ls_bd.high_waste_count, 0) << " |\n";
 
   std::cout << std::left << std::setw(29) << "Preferências Violadas"
             << " | " << std::setw(19) << ff_bd.preference_violations
             << " | " << std::setw(19) << bf_bd.preference_violations
             << " | " << std::setw(19) << std_bd.preference_violations
             << " | " << std::setw(20) << smart_bd.preference_violations
-            << " |\n";
+            << ls_num(ls_bd.preference_violations, 0) << " |\n";
 
   std::cout << std::left << std::setw(29) << "Trocas Prédio (Alunos)"
             << " | " << std::setw(19) << ff_bd.student_displacement_count
             << " | " << std::setw(19) << bf_bd.student_displacement_count
             << " | " << std::setw(19) << std_bd.student_displacement_count
             << " | " << std::setw(20) << smart_bd.student_displacement_count
-            << " |\n";
+            << ls_num(ls_bd.student_displacement_count, 0) << " |\n";
 
   std::cout << std::left << std::setw(29) << "Trocas Prédio (Profs)"
             << " | " << std::setw(19) << ff_bd.professor_displacement_count
             << " | " << std::setw(19) << bf_bd.professor_displacement_count
             << " | " << std::setw(19) << std_bd.professor_displacement_count
             << " | " << std::setw(20) << smart_bd.professor_displacement_count
-            << " |\n";
+            << ls_num(ls_bd.professor_displacement_count, 0) << " |\n";
 
   std::cout << std::left << std::setw(28) << "Mesma Sala Mantida"
             << " | " << std::setw(19) << ff_bd.same_room_count
             << " | " << std::setw(19) << bf_bd.same_room_count
             << " | " << std::setw(19) << std_bd.same_room_count
             << " | " << std::setw(20) << smart_bd.same_room_count
-            << " |\n";
+            << ls_num(ls_bd.same_room_count, 0) << " |\n";
 
   std::cout << std::left << std::setw(28) << "CUSTO TOTAL (FITNESS)"
             << " | " << std::setw(19) << std::fixed << std::setprecision(2) << ff_bd.total_cost
             << " | " << std::setw(19) << bf_bd.total_cost
             << " | " << std::setw(19) << std_bd.total_cost
             << " | " << std::setw(20) << smart_bd.total_cost
-            << " |\n";
+            << ls_num(ls_bd.total_cost, 2) << " |\n";
 
   std::cout << std::left << std::setw(30) << "Tempo de Execução"
             << " | " << std::setw(19) << (std::to_string(ff_time * 1000.0).substr(0, 5) + " ms")
             << " | " << std::setw(19) << (std::to_string(bf_time * 1000.0).substr(0, 5) + " ms")
             << " | " << std::setw(19) << (std::to_string(std_time).substr(0, 4) + " s")
             << " | " << std::setw(20) << (std::to_string(smart_time).substr(0, 4) + " s")
+            << ls_col(std::to_string(smart_time + ls_stats.time_sec).substr(0, 4) + " s (busca: " +
+                      std::to_string(ls_stats.time_sec * 1000.0).substr(0, 5) + " ms)")
             << " |\n";
-  std::cout << "======================================================================================================================\n";
+  std::cout << std::string(use_local_search ? 148 : 118, '=') << "\n";
+  if (use_local_search) {
+    std::cout << "Busca local: " << ls_stats.moves << " movimentos (" << ls_stats.moves_from_virtual
+              << " saindo da sala virtual), " << ls_stats.swaps << " trocas, " << ls_stats.passes
+              << " passadas; delta conferido com o custo completo: "
+              << (ls_stats.delta_ok ? "sim" : "NAO") << "\n";
+  }
     // -------------------------------------------------------------
     // 8. Visualização da Matriz de Ocupação da Grade
     // -------------------------------------------------------------
-    best_solution.print_occupancy_matrix();
+    final_solution.print_occupancy_matrix();
 
     // -------------------------------------------------------------
     // 9. Exportação da grade final otimizada para CSV
     // -------------------------------------------------------------
     std::string csv_file = "grade_horarios.csv";
-    if (best_solution.export_to_csv(csv_file)) {
+    if (final_solution.export_to_csv(csv_file)) {
       std::cout << "\n[OK] Grade otimizada salva com sucesso em: " << csv_file
                 << "\n";
     }
@@ -370,6 +427,9 @@ int main(int argc, char *argv[]) {
     root["best_fit"] = export_bd(bf_bd, bf_time);
     root["brkga_std"] = export_bd(std_bd, std_time);
     root["brkga_smart"] = export_bd(smart_bd, smart_time);
+    if (use_local_search) {
+      root["brkga_smart_ls"] = export_bd(ls_bd, smart_time + ls_stats.time_sec);
+    }
 
     // Course-period breakdown for smart solution
     struct CPStats {

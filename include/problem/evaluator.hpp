@@ -75,6 +75,12 @@ public:
     // Verifica se a atribuição de uma sala a um encontro respeita as regras duras (restrictions)
     bool violates_hard_restrictions(int meeting_id, int room_index) const;
 
+    // Parcelas do custo usadas pela busca local (mesmas fórmulas de compute_cost):
+    // custo próprio da aula na sala (sala virtual, regra dura, capacidade, ociosidade, preferências)
+    double meeting_room_cost(int meeting_id, int room_index) const;
+    // valor de uma transição consecutiva dadas as salas das duas aulas (0 se alguma for virtual)
+    double transition_cost(const ConsecutiveTransition& t, int room_a, int room_b) const;
+
 private:
     const Instance* instance_;
 
