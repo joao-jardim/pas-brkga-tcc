@@ -38,3 +38,9 @@ run-full: all
 	./$(TARGET) Instancias/instance.json
 
 .PHONY: all clean run run-full
+
+# Ferramenta para avaliar uma alocação pronta (ex.: a alocação manual) com a mesma função de custo
+avaliar: $(filter-out $(BUILD_DIR)/main.o, $(OBJS)) | $(BIN_DIR)
+	$(CXX) $(CXXFLAGS) tools/avaliar_alocacao.cpp $^ -o $(BIN_DIR)/avaliar_alocacao
+
+.PHONY: avaliar

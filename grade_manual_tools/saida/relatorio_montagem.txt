@@ -1,0 +1,52 @@
+Turmas nos CSVs (cursos do ICEB): 694 | presentes na alocação manual: 491
+Aulas na instância 2026/2: 704 | horários-aula: 1446 | demanda total: 27089
+Reservas (ocupação por outros cursos): 363 sala-horário | por prefixo: {'EFD': 125, 'MSC': 91, 'CGP': 63, 'CPA': 43, 'FAR': 12, 'ABI': 4, 'EDU': 4, 'BCC': 4, 'EMA': 4, 'ACL': 3, 'MIF': 3, 'RED': 3, 'ART': 2, 'EAD': 2}
+Células em salas fora da instância: {}
+Sala ICEB-SL020 incluída com capacidade ESTIMADA de 50 lugares (mediana das salas do ICEB)
+Turma em 2+ salas no mesmo horário (tratada como turma dividida, vagas repartidas): 42 horários
+   dia 2 horário 2: 'BCC323-11' em ICEB-SL007 e PSA-SL206
+   dia 2 horário 2: 'QUI213-21' em PSA-SL209 e PSA-SL210
+   dia 2 horário 3: 'BCC323-11' em ICEB-SL007 e PSA-SL206
+   dia 2 horário 3: 'QUI213-21' em PSA-SL209 e PSA-SL210
+   dia 2 horário 4: 'FIS340-11' em ICEB-SL005 e ICEB-SL019
+   dia 2 horário 5: 'FIS340-11' em ICEB-SL005 e ICEB-SL019
+   dia 3 horário 2: 'BCC104-1/2' em ICEB-SL003 e PSA-SL207
+   dia 3 horário 3: 'BCC104-1/2' em ICEB-SL003 e PSA-SL207
+   dia 3 horário 7: 'FIS109-93' em ICEB-SL005 e PSA-SL105
+   dia 3 horário 8: 'FIS109-93' em ICEB-SL005 e PSA-SL105
+   dia 3 horário 11: 'MTM123-1' em ICEB-SL007 e ICEB-SL010
+   dia 3 horário 12: 'MTM123-1' em ICEB-SL007 e ICEB-SL010
+   dia 3 horário 13: 'BCC105-2' em ICEB-SL002 e PSA-SL209
+   dia 3 horário 14: 'BCC105-2' em ICEB-SL002 e PSA-SL209
+   dia 3 horário 15: 'QUI273-11' em ICEB-SL019 e PSA-SL206
+   dia 3 horário 16: 'QUI273-11' em ICEB-SL019 e PSA-SL206
+   dia 4 horário 2: 'EDU256-16' em ICEB-SL009 e PSA-SL201
+   dia 4 horário 2: 'BCC323-11' em ICEB-SL014 e PSA-SL205
+   dia 4 horário 3: 'EDU256-16' em ICEB-SL009 e PSA-SL201
+   dia 4 horário 3: 'BCC323-11' em ICEB-SL014 e PSA-SL205
+   dia 4 horário 11: 'FIS831-11' em ICEB-SL014 e ICEB-SL020
+   dia 4 horário 12: 'FIS831-11' em ICEB-SL014 e ICEB-SL020
+   dia 4 horário 13: 'CBI614' em PSA-SL102 e PSA-SL208
+   dia 4 horário 14: 'CBI614' em PSA-SL102 e PSA-SL208
+   dia 4 horário 15: 'LET966' em PSA-SL201 e PSA-SL203
+   dia 4 horário 16: 'LET966' em PSA-SL201 e PSA-SL203
+   dia 5 horário 4: 'BCC201-33' em ICEB-SL009 e PSA-SL206 e PSA-SL209
+   dia 5 horário 5: 'BCC201-33' em ICEB-SL009 e PSA-SL206 e PSA-SL209
+   dia 5 horário 7: 'FIS109-93' em ICEB-SL003 e PSA-SL204
+   dia 5 horário 8: 'FIS109-93' em ICEB-SL003 e PSA-SL204
+   dia 5 horário 9: 'FIS109-96' em ICEB-SL002 e PSA-SL205
+   dia 5 horário 10: 'FIS109-96' em ICEB-SL002 e PSA-SL205
+   dia 5 horário 15: 'QUI229-11' em ICEB-SL002 e PSA-SL213
+   dia 5 horário 16: 'QUI229-11' em ICEB-SL002 e PSA-SL213
+   dia 6 horário 2: 'MTM730-80' em ICEB-SL007 e PSA-SL101
+   dia 6 horário 3: 'MTM730-80' em ICEB-SL007 e PSA-SL101
+   dia 6 horário 4: 'MTM730-43' em ICEB-SL004 e PSA-SL204
+   dia 6 horário 4: 'MTM125-83' em ICEB-SL009 e PSA-SL101
+   dia 6 horário 5: 'MTM730-43' em ICEB-SL004 e PSA-SL204
+   dia 6 horário 5: 'MTM125-83' em ICEB-SL009 e PSA-SL101
+   dia 6 horário 7: 'MTM124-63' em ICEB-SL018 e PSA-SL205
+   dia 6 horário 8: 'MTM124-63' em ICEB-SL018 e PSA-SL205
+Células com demanda estimada (turma não identificada): 32
+Professores novos (não estavam na instance.json): 45
+Preferências: 0 | restrições: 0
+Turmas dos CSVs que não aparecem em sala nenhuma (laboratórios, outros prédios): 203
