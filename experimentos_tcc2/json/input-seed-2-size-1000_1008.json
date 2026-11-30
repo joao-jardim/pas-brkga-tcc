@@ -1,0 +1,799 @@
+{
+  "best_fit": {
+    "capacity_violations": 451,
+    "fitness": 87666.2,
+    "high_waste": 347,
+    "preference_violations": 0,
+    "professor_displacements": 0,
+    "same_building": 14,
+    "same_room": 10,
+    "student_displacements": 11,
+    "time_sec": 0.001369458,
+    "unallocated": 3
+  },
+  "brkga_smart": {
+    "capacity_violations": 344,
+    "fitness": 33109.600000000006,
+    "high_waste": 339,
+    "preference_violations": 0,
+    "professor_displacements": 0,
+    "same_building": 7,
+    "same_room": 28,
+    "student_displacements": 0,
+    "time_sec": 22.03389225,
+    "unallocated": 1
+  },
+  "brkga_smart_ls": {
+    "capacity_violations": 344,
+    "fitness": 32999.8,
+    "high_waste": 358,
+    "preference_violations": 0,
+    "professor_displacements": 0,
+    "same_building": 7,
+    "same_room": 28,
+    "student_displacements": 0,
+    "time_sec": 22.036162084,
+    "unallocated": 1
+  },
+  "brkga_std": {
+    "capacity_violations": 341,
+    "fitness": 33616.600000000006,
+    "high_waste": 348,
+    "preference_violations": 0,
+    "professor_displacements": 0,
+    "same_building": 11,
+    "same_room": 24,
+    "student_displacements": 0,
+    "time_sec": 23.462890708,
+    "unallocated": 1
+  },
+  "course_period_breakdown": {
+    "BIA": {
+      "0": {
+        "capacity_violations": 22,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 55,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "1": {
+        "capacity_violations": 9,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 11,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "2": {
+        "capacity_violations": 6,
+        "different_building_count": 0,
+        "same_building_count": 1,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 1,
+        "unallocated": 0
+      },
+      "3": {
+        "capacity_violations": 8,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "5": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      }
+    },
+    "CBB": {
+      "0": {
+        "capacity_violations": 20,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 21,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "1": {
+        "capacity_violations": 5,
+        "different_building_count": 0,
+        "same_building_count": 1,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 1,
+        "unallocated": 0
+      },
+      "2": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 3,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "3": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 1,
+        "total_meetings": 17,
+        "transitions_count": 1,
+        "unallocated": 0
+      },
+      "4": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 9,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "5": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 5,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "7": {
+        "capacity_violations": 4,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 12,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "8": {
+        "capacity_violations": 9,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 9,
+        "transitions_count": 0,
+        "unallocated": 0
+      }
+    },
+    "CBL": {
+      "0": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 17,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "2": {
+        "capacity_violations": 7,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 3,
+        "total_meetings": 18,
+        "transitions_count": 3,
+        "unallocated": 0
+      },
+      "4": {
+        "capacity_violations": 5,
+        "different_building_count": 0,
+        "same_building_count": 1,
+        "same_room_count": 6,
+        "total_meetings": 21,
+        "transitions_count": 7,
+        "unallocated": 0
+      },
+      "5": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 1,
+        "total_meetings": 6,
+        "transitions_count": 1,
+        "unallocated": 0
+      },
+      "6": {
+        "capacity_violations": 2,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "7": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "9": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 1,
+        "transitions_count": 0,
+        "unallocated": 0
+      }
+    },
+    "COM": {
+      "0": {
+        "capacity_violations": 16,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 40,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "1": {
+        "capacity_violations": 10,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 1,
+        "total_meetings": 11,
+        "transitions_count": 1,
+        "unallocated": 0
+      },
+      "2": {
+        "capacity_violations": 9,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 8,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "3": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 14,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "4": {
+        "capacity_violations": 6,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 1,
+        "total_meetings": 11,
+        "transitions_count": 1,
+        "unallocated": 0
+      },
+      "5": {
+        "capacity_violations": 8,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 1,
+        "total_meetings": 13,
+        "transitions_count": 1,
+        "unallocated": 0
+      },
+      "6": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 8,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "7": {
+        "capacity_violations": 4,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      }
+    },
+    "EST": {
+      "0": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 22,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "1": {
+        "capacity_violations": 10,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 7,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "2": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 10,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "3": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 2,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "4": {
+        "capacity_violations": 10,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 2,
+        "total_meetings": 12,
+        "transitions_count": 2,
+        "unallocated": 0
+      },
+      "6": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 1,
+        "total_meetings": 7,
+        "transitions_count": 1,
+        "unallocated": 0
+      },
+      "7": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 5,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "8": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      }
+    },
+    "FSB": {
+      "0": {
+        "capacity_violations": 13,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 23,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "1": {
+        "capacity_violations": 10,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 9,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "2": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "3": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 1,
+        "same_room_count": 2,
+        "total_meetings": 14,
+        "transitions_count": 3,
+        "unallocated": 0
+      },
+      "5": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "6": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 2,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "7": {
+        "capacity_violations": 9,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 1,
+        "total_meetings": 5,
+        "transitions_count": 1,
+        "unallocated": 0
+      }
+    },
+    "FSL": {
+      "0": {
+        "capacity_violations": 15,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 14,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "1": {
+        "capacity_violations": 17,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 9,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "2": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 8,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "3": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 6,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "4": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 2,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "5": {
+        "capacity_violations": 2,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 7,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "6": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 2,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "7": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 2,
+        "transitions_count": 0,
+        "unallocated": 0
+      }
+    },
+    "MTB": {
+      "0": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 12,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "1": {
+        "capacity_violations": 18,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 1,
+        "total_meetings": 7,
+        "transitions_count": 1,
+        "unallocated": 0
+      },
+      "2": {
+        "capacity_violations": 10,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "3": {
+        "capacity_violations": 6,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 8,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "4": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 5,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "5": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 8,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "7": {
+        "capacity_violations": 14,
+        "different_building_count": 0,
+        "same_building_count": 1,
+        "same_room_count": 0,
+        "total_meetings": 10,
+        "transitions_count": 1,
+        "unallocated": 0
+      },
+      "8": {
+        "capacity_violations": 4,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 2,
+        "transitions_count": 0,
+        "unallocated": 0
+      }
+    },
+    "MTL": {
+      "0": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 8,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "1": {
+        "capacity_violations": 18,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 1,
+        "total_meetings": 12,
+        "transitions_count": 1,
+        "unallocated": 0
+      },
+      "2": {
+        "capacity_violations": 10,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "3": {
+        "capacity_violations": 7,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 2,
+        "total_meetings": 13,
+        "transitions_count": 2,
+        "unallocated": 0
+      },
+      "4": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 5,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "5": {
+        "capacity_violations": 8,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 12,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "6": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 5,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "7": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 1,
+        "total_meetings": 10,
+        "transitions_count": 1,
+        "unallocated": 0
+      }
+    },
+    "QLI": {
+      "0": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 12,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "1": {
+        "capacity_violations": 7,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 6,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "2": {
+        "capacity_violations": 16,
+        "different_building_count": 0,
+        "same_building_count": 1,
+        "same_room_count": 1,
+        "total_meetings": 14,
+        "transitions_count": 2,
+        "unallocated": 0
+      },
+      "4": {
+        "capacity_violations": 2,
+        "different_building_count": 0,
+        "same_building_count": 1,
+        "same_room_count": 3,
+        "total_meetings": 15,
+        "transitions_count": 4,
+        "unallocated": 0
+      },
+      "5": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "6": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 8,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "8": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 2,
+        "transitions_count": 0,
+        "unallocated": 0
+      }
+    },
+    "QUI": {
+      "0": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 1,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "1": {
+        "capacity_violations": 10,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 3,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "2": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "3": {
+        "capacity_violations": 6,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 2,
+        "transitions_count": 0,
+        "unallocated": 0
+      },
+      "6": {
+        "capacity_violations": 0,
+        "different_building_count": 0,
+        "same_building_count": 0,
+        "same_room_count": 0,
+        "total_meetings": 4,
+        "transitions_count": 0,
+        "unallocated": 0
+      }
+    }
+  },
+  "first_fit": {
+    "capacity_violations": 2031,
+    "fitness": 95169.8,
+    "high_waste": 399,
+    "preference_violations": 0,
+    "professor_displacements": 0,
+    "same_building": 22,
+    "same_room": 3,
+    "student_displacements": 10,
+    "time_sec": 0.000208875,
+    "unallocated": 2
+  },
+  "instance": "/Users/joaojardim/Documents/UFOP/9periodo/tcc2/codigo/Instancias/input-seed-2-size-1000.json",
+  "seed": 1008
+}
