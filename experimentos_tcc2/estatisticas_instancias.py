@@ -13,6 +13,19 @@ for n in nomes:
     res = collections.Counter((r["dayOfWeek"], r["scheduleID"]) for r in d.get("reservations", []))
     uso = collections.Counter((m["dayOfWeek"], s) for m in M for s in m["schedules"])
     exc = {k: v - (len(C) - res.get(k, 0)) for k, v in uso.items() if v > len(C) - res.get(k, 0)}
+    # limite inferior de aulas sem sala: agrupa os horários sobrecarregados seguidos de cada dia
+    # e soma o maior excesso de cada grupo (uma aula não ocupa dois grupos separados)
+    sem_sala_min = 0
+    for dia in {k[0] for k in exc}:
+        hs = sorted(h for (dd, h) in exc if dd == dia)
+        grupo = [hs[0]]
+        for h in hs[1:] + [None]:
+            if h is not None and h == grupo[-1] + 1:
+                grupo.append(h)
+                continue
+            sem_sala_min += max(exc[(dia, x)] for x in grupo)
+            if h is not None:
+                grupo = [h]
     # aulas consecutivas (mesma regra do código)
     byday = collections.defaultdict(list)
     for i, m in enumerate(M):
@@ -35,4 +48,4 @@ for n in nomes:
     print(";".join(map(str, [n, len(M), sum(len(m["schedules"]) for m in M), sum(dem), round(sum(dem)/len(M),1),
         len(profs), sum(1 for m in M if any(m["professors"])), len(C), sum(caps), len(d.get("reservations", [])),
         len(d.get("preferences", [])), len(d.get("restrictions", [])), tt, ta, tp, tb,
-        "?", len(exc), dict(sorted(dias.items())), min(caps), max(caps), max(dem), sum(1 for x in dem if x > max(caps))])))
+        sem_sala_min, len(exc), dict(sorted(dias.items())), min(caps), max(caps), max(dem), sum(1 for x in dem if x > max(caps))])))
