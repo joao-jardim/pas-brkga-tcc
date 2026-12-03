@@ -1,14 +1,14 @@
 {
   "best_fit": {
     "capacity_violations": 456,
-    "fitness": 12458.800000000001,
-    "high_waste": 293,
+    "fitness": 12273.600000000002,
+    "high_waste": 292,
     "preference_violations": 0,
     "professor_displacements": 0,
-    "same_building": 21,
-    "same_room": 7,
-    "student_displacements": 15,
-    "time_sec": 0.001597542,
+    "same_building": 22,
+    "same_room": 8,
+    "student_displacements": 13,
+    "time_sec": 0.002110458,
     "unallocated": 0
   },
   "brkga_smart": {

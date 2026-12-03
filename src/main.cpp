@@ -242,9 +242,10 @@ int main(int argc, char *argv[]) {
 
   // 4.2. Best-Fit Sequencial (Gulosa: escolhe a melhor sala por capacidade e preferências)
   auto start_bf = std::chrono::high_resolution_clock::now();
-  pas::Solution bestfit_sol(instance);
-  std::vector<double> neutral_chromosome(instance.num_meetings(), 0.5);
-  decoder.decode(neutral_chromosome, bestfit_sol);
+  // Percorre as aulas exatamente na ordem da instância (0 a M-1). Antes, o best-fit era obtido
+  // decodificando um cromossomo com todas as chaves iguais, mas o std::sort não preserva a ordem
+  // de chaves iguais e trocava duas aulas de lugar.
+  pas::Solution bestfit_sol = decoder.generate_best_fit_baseline();
   auto end_bf = std::chrono::high_resolution_clock::now();
   double bf_time = std::chrono::duration<double>(end_bf - start_bf).count();
 
