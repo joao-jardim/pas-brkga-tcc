@@ -1,0 +1,12 @@
+Aulas lidas: 704 de 704
+Aulas sem sala                    0
+Alunos acima da capacidade        292
+Aulas com ocupação < 60%          204
+Preferências não atendidas        0
+Trocas de prédio (alunos)         156
+Trocas de prédio (professores)    17
+Pares na mesma sala               66
+Pares no mesmo prédio             289
+Restrições obrigatórias violadas  0
+Custo dos pares consecutivos      28335.00
+Custo total                       36283.00

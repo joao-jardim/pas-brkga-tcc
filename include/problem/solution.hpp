@@ -2,63 +2,47 @@
 #define PAS_PROBLEM_SOLUTION_HPP
 
 #include "problem/instance.hpp"
-#include <vector>
+
 #include <string>
-#include <iostream>
+#include <vector>
 
 namespace pas {
 
+// Alocação das aulas nas salas. Mantém a sala de cada aula e a ocupação de cada sala por dia e
+// horário, para que a disponibilidade seja consultada sem percorrer as outras aulas.
 class Solution {
 public:
     explicit Solution(const Instance& instance);
 
-    // Reseta a solução para o estado inicial (todos os encontros na Sala Virtual)
+    // Volta todas as aulas para a sala virtual.
     void reset();
 
-    // Consulta e atribuição
-    int get_room(int meeting_id) const { return room_of_meeting_[meeting_id]; }
-    bool is_virtual(int meeting_id) const { return room_of_meeting_[meeting_id] == VIRTUAL_ROOM_INDEX; }
+    int get_room(int meeting) const { return room_of_meeting_[meeting]; }
 
-    // Verifica se uma sala física está livre em todos os horários e dia do encontro
-    // e se não viola nenhuma reserva fixa da instituição
-    bool is_room_available(int meeting_id, int room_index) const;
+    // Indica se a sala está livre (sem reserva e sem outra aula) em todos os horários da aula.
+    bool is_room_available(int meeting, int room) const;
 
-    // Aloca o encontro em uma sala física (0 a C-1) ou na Sala Virtual (VIRTUAL_ROOM_INDEX = -1)
-    bool assign(int meeting_id, int room_index);
+    // Aloca a aula na sala, liberando a anterior. Devolve false, com a aula na sala virtual, se
+    // a sala não estiver disponível.
+    bool assign(int meeting, int room);
+    void unassign(int meeting) { assign(meeting, VIRTUAL_ROOM_INDEX); }
 
-    // Desaloca o encontro (move de volta para a Sala Virtual)
-    void unassign(int meeting_id);
+    // Número de salas com aula ou reserva no dia e horário.
+    int count_occupied_rooms(int day, int slot) const;
 
-    // Getters de estado
-    const std::vector<int>& get_room_assignments() const { return room_of_meeting_; }
-    int num_meetings() const { return static_cast<int>(room_of_meeting_.size()); }
-    int count_unallocated() const; // Quantos encontros estão na Sala Virtual
-
-    // Consulta de ocupação da grade: grid_[dia (1..7)][horario (1..16)][sala_idx (0..C-1)] = meeting_id
-    int get_occupant(int day_of_week, int schedule_id, int room_index) const;
-
-    // Impressão limpa e legível no terminal da ocupação por horário
-    void print_occupancy_matrix() const;
-
-    // Amostra detalhada de uma sala específica (Grade semanal daquela sala)
-    void print_classroom_schedule(int room_index) const;
-
-    // Exporta a Grade Geral completa para um arquivo CSV legível no Excel / Numbers
+    // Grava uma linha por aula e horário.
     bool export_to_csv(const std::string& filename) const;
 
-    // Exportação em formato legível de resumo
-    void print_allocation_summary() const;
-
 private:
+    static constexpr int FREE = -1;
+
     const Instance* instance_;
-    std::vector<int> room_of_meeting_; // room_of_meeting_[m] = room_index (-1 para Sala Virtual)
+    std::vector<int> room_of_meeting_;
+    std::vector<std::vector<std::vector<int>>> grid_;  // [dia][horário][sala] = aula ou FREE
 
-    // Grid 3D de ocupação física: [dia 0..7][horario 0..16][sala 0..C-1]
-    std::vector<std::vector<std::vector<int>>> grid_;
-
-    void clear_grid();
+    void fill_grid(int meeting, int room, int value);
 };
 
-} // namespace pas
+}  // namespace pas
 
-#endif // PAS_PROBLEM_SOLUTION_HPP
+#endif  // PAS_PROBLEM_SOLUTION_HPP

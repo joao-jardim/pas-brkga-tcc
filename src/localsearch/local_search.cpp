@@ -1,6 +1,9 @@
 #include "localsearch/local_search.hpp"
+
+#include "utils/timer.hpp"
+
 #include <algorithm>
-#include <chrono>
+#include <cassert>
 #include <cmath>
 #include <map>
 #include <utility>
@@ -9,115 +12,130 @@
 namespace pas {
 
 namespace {
-constexpr double EPS = 1e-9;
-}
 
-LocalSearchStats local_search(Solution& solution, const Instance& instance,
-                              const Evaluator& evaluator) {
-    auto start = std::chrono::high_resolution_clock::now();
-    LocalSearchStats st;
-    st.cost_before = evaluator.compute_cost(solution);
+constexpr double MIN_IMPROVEMENT = 1e-9;
 
-    const auto& meetings = instance.get_meetings();
-    const auto& transitions = instance.get_consecutive_transitions();
-    const int m_count = instance.num_meetings();
-    const int n_rooms = instance.num_classrooms();
-
-    // Transições de que cada aula participa
-    std::vector<std::vector<int>> trans_of(m_count);
-    for (int t = 0; t < static_cast<int>(transitions.size()); ++t) {
-        trans_of[transitions[t].meeting_a].push_back(t);
-        trans_of[transitions[t].meeting_b].push_back(t);
-    }
-
-    // Grupos de aulas com o mesmo dia e exatamente os mesmos horários (candidatas à troca)
-    std::map<std::pair<int, std::vector<int>>, std::vector<int>> groups;
-    for (int m = 0; m < m_count; ++m) {
-        std::vector<int> sch = meetings[m].schedules;
-        std::sort(sch.begin(), sch.end());
-        groups[{meetings[m].day_of_week, sch}].push_back(m);
-    }
-
-    // Valor das transições 'ts' com as salas atuais, exceto as aulas a/b que recebem ra/rb
-    auto trans_value = [&](const std::vector<int>& ts, int a, int ra, int b, int rb) {
-        double v = 0.0;
-        for (int t : ts) {
-            const auto& tr = transitions[t];
-            auto room = [&](int x) {
-                if (x == a) return ra;
-                if (x == b) return rb;
-                return solution.get_room(x);
-            };
-            v += evaluator.transition_cost(tr, room(tr.meeting_a), room(tr.meeting_b));
+class LocalSearch {
+public:
+    LocalSearch(Solution& solution, const Instance& instance, const Evaluator& evaluator)
+        : solution_(solution), instance_(instance), evaluator_(evaluator),
+          pairs_(instance.get_consecutive_pairs()), pairs_of_(instance.num_meetings()) {
+        for (int p = 0; p < static_cast<int>(pairs_.size()); ++p) {
+            pairs_of_[pairs_[p].meeting_a].push_back(p);
+            pairs_of_[pairs_[p].meeting_b].push_back(p);
         }
-        return v;
-    };
+        for (int m = 0; m < instance.num_meetings(); ++m) {
+            std::vector<int> slots = instance.get_meetings()[m].schedules;
+            std::sort(slots.begin(), slots.end());
+            same_time_[{instance.get_meetings()[m].day_of_week, slots}].push_back(m);
+        }
+    }
 
-    double delta_sum = 0.0;
-    bool improved = true;
-    while (improved) {
-        improved = false;
-        st.passes++;
+    LocalSearchStats run() {
+        const Timer timer;
+        const double initial_cost = evaluator_.compute_cost(solution_);
+        bool improved = true;
+        while (improved) {
+            improved = move_meetings();
+            improved = swap_meetings() || improved;
+        }
+        assert(std::fabs(evaluator_.compute_cost(solution_) - (initial_cost + total_delta_)) < 1e-6);
+        (void)initial_cost;
+        stats_.time = timer.seconds();
+        return stats_;
+    }
 
-        // Vizinhança 1: mover uma aula para outra sala física livre
-        for (int m = 0; m < m_count; ++m) {
-            for (int r = 0; r < n_rooms; ++r) {
-                int cur = solution.get_room(m);
-                if (r == cur) continue;
-                if (!solution.is_room_available(m, r) || evaluator.violates_hard_restrictions(m, r)) continue;
+private:
+    Solution& solution_;
+    const Instance& instance_;
+    const Evaluator& evaluator_;
+    const std::vector<ConsecutivePair>& pairs_;
+    std::vector<std::vector<int>> pairs_of_;  // índices dos pares de cada aula
+    std::map<std::pair<int, std::vector<int>>, std::vector<int>> same_time_;  // (dia, horários) -> aulas
+    LocalSearchStats stats_;
+    double total_delta_ = 0.0;
 
-                double delta = evaluator.meeting_room_cost(m, r) - evaluator.meeting_room_cost(m, cur)
-                             + trans_value(trans_of[m], m, r, -1, -1)
-                             - trans_value(trans_of[m], m, cur, -1, -1);
-                if (delta < -EPS) {
-                    solution.assign(m, r);
-                    delta_sum += delta;
-                    st.moves++;
-                    if (cur == VIRTUAL_ROOM_INDEX) st.moves_from_virtual++;
+    bool move_meetings() {
+        bool improved = false;
+        for (int m = 0; m < instance_.num_meetings(); ++m) {
+            for (int room = 0; room < instance_.num_classrooms(); ++room) {
+                const int current = solution_.get_room(m);
+                if (room == current || !solution_.is_room_available(m, room) ||
+                    evaluator_.violates_restrictions(m, room)) {
+                    continue;
+                }
+                const double delta = evaluator_.meeting_cost(m, room) - evaluator_.meeting_cost(m, current) +
+                                     pairs_cost(pairs_of_[m], m, room) - pairs_cost(pairs_of_[m], m, current);
+                if (delta < -MIN_IMPROVEMENT) {
+                    solution_.assign(m, room);
+                    total_delta_ += delta;
+                    ++stats_.moves;
                     improved = true;
                 }
             }
         }
+        return improved;
+    }
 
-        // Vizinhança 2: trocar as salas de duas aulas com os mesmos horários
-        for (const auto& g : groups) {
-            const auto& ms = g.second;
-            for (size_t i = 0; i < ms.size(); ++i) {
-                for (size_t j = i + 1; j < ms.size(); ++j) {
-                    int a = ms[i], b = ms[j];
-                    int ra = solution.get_room(a), rb = solution.get_room(b);
-                    if (ra == VIRTUAL_ROOM_INDEX || rb == VIRTUAL_ROOM_INDEX || ra == rb) continue;
-                    if (evaluator.violates_hard_restrictions(a, rb) ||
-                        evaluator.violates_hard_restrictions(b, ra)) continue;
-
-                    // União das transições das duas aulas (sem contar duas vezes)
-                    std::vector<int> ts = trans_of[a];
-                    ts.insert(ts.end(), trans_of[b].begin(), trans_of[b].end());
-                    std::sort(ts.begin(), ts.end());
-                    ts.erase(std::unique(ts.begin(), ts.end()), ts.end());
-
-                    double delta = evaluator.meeting_room_cost(a, rb) + evaluator.meeting_room_cost(b, ra)
-                                 - evaluator.meeting_room_cost(a, ra) - evaluator.meeting_room_cost(b, rb)
-                                 + trans_value(ts, a, rb, b, ra)
-                                 - trans_value(ts, a, ra, b, rb);
-                    if (delta < -EPS) {
-                        solution.unassign(a);
-                        solution.unassign(b);
-                        solution.assign(a, rb);
-                        solution.assign(b, ra);
-                        delta_sum += delta;
-                        st.swaps++;
-                        improved = true;
-                    }
+    bool swap_meetings() {
+        bool improved = false;
+        for (const auto& [time, meetings] : same_time_) {
+            for (size_t i = 0; i < meetings.size(); ++i) {
+                for (size_t j = i + 1; j < meetings.size(); ++j) {
+                    improved = try_swap(meetings[i], meetings[j]) || improved;
                 }
             }
         }
+        return improved;
     }
 
-    st.cost_after = evaluator.compute_cost(solution);
-    st.delta_ok = std::fabs(st.cost_after - (st.cost_before + delta_sum)) < 1e-6;
-    st.time_sec = std::chrono::duration<double>(std::chrono::high_resolution_clock::now() - start).count();
-    return st;
+    bool try_swap(int a, int b) {
+        const int room_a = solution_.get_room(a);
+        const int room_b = solution_.get_room(b);
+        if (room_a == VIRTUAL_ROOM_INDEX || room_b == VIRTUAL_ROOM_INDEX || room_a == room_b ||
+            evaluator_.violates_restrictions(a, room_b) || evaluator_.violates_restrictions(b, room_a)) {
+            return false;
+        }
+
+        // Aulas com os mesmos horários não formam par entre si, então nenhum par se repete.
+        std::vector<int> pairs = pairs_of_[a];
+        pairs.insert(pairs.end(), pairs_of_[b].begin(), pairs_of_[b].end());
+        std::sort(pairs.begin(), pairs.end());
+
+        const double delta = evaluator_.meeting_cost(a, room_b) + evaluator_.meeting_cost(b, room_a) -
+                             evaluator_.meeting_cost(a, room_a) - evaluator_.meeting_cost(b, room_b) +
+                             pairs_cost(pairs, a, room_b, b, room_a) - pairs_cost(pairs, a, room_a, b, room_b);
+        if (delta >= -MIN_IMPROVEMENT) return false;
+
+        solution_.unassign(a);
+        solution_.unassign(b);
+        solution_.assign(a, room_b);
+        solution_.assign(b, room_a);
+        total_delta_ += delta;
+        ++stats_.swaps;
+        return true;
+    }
+
+    // Custo dos pares supondo a aula a na sala room_a e a aula b na sala room_b.
+    double pairs_cost(const std::vector<int>& pairs, int a, int room_a, int b = -1,
+                      int room_b = VIRTUAL_ROOM_INDEX) const {
+        const auto room_of = [&](int meeting) {
+            if (meeting == a) return room_a;
+            if (meeting == b) return room_b;
+            return solution_.get_room(meeting);
+        };
+        double cost = 0.0;
+        for (int p : pairs) {
+            cost += evaluator_.pair_cost(pairs_[p], room_of(pairs_[p].meeting_a), room_of(pairs_[p].meeting_b));
+        }
+        return cost;
+    }
+};
+
+}  // namespace
+
+LocalSearchStats local_search(Solution& solution, const Instance& instance, const Evaluator& evaluator) {
+    return LocalSearch(solution, instance, evaluator).run();
 }
 
-} // namespace pas
+}  // namespace pas

@@ -1,215 +1,114 @@
 #include "decoder/pas_decoder.hpp"
+
 #include <algorithm>
+#include <limits>
+#include <utility>
 
 namespace pas {
 
-// Construtor: armazena ponteiros e pré-filtra preferências aplicáveis para cada encontro
 PASDecoder::PASDecoder(const Instance& instance, const Evaluator& evaluator)
-    : instance_(&instance), evaluator_(&evaluator) {
-    
-    int m_count = instance_->num_meetings();
-    meeting_preferences_.assign(m_count, {});
+    : instance_(&instance), evaluator_(&evaluator) {}
 
-    const auto& prefs = instance_->get_preferences();
-    const auto& meetings = instance_->get_meetings();
-
-    for (int i = 0; i < m_count; ++i) {
-        const auto& m = meetings[i];
-        for (const auto& p : prefs) {
-            bool applies = false;
-            if (p.category == "professor") {
-                for (const auto& prof_code : m.professors) {
-                    if (prof_code == p.category_code) {
-                        applies = true;
-                        break;
-                    }
-                }
-            } else if (p.category == "class") {
-                if (p.category_code == m.subject_code) {
-                    applies = true;
-                } else {
-                    for (const auto& cls : m.classes) {
-                        std::string full_code = m.subject_code + "-" + cls;
-                        if (p.category_code == full_code) {
-                            applies = true;
-                            break;
-                        }
-                    }
-                }
-            }
-
-            if (applies) {
-                meeting_preferences_[i].push_back(p);
-            }
-        }
-    }
+bool PASDecoder::is_viable(const Solution& solution, int meeting, int room) const {
+    return solution.is_room_available(meeting, room) && !evaluator_->violates_restrictions(meeting, room);
 }
 
-// Avalia o custo marginal (impacto na qualidade) de colocar o encontro 'm_id' na sala 'r_idx'.
-// É usada pela heurística construtiva para escolher a melhor sala disponível para aquela aula.
-double PASDecoder::evaluate_marginal_cost(int m_id, int r_idx, const Solution& solution) const {
-    const auto& m = instance_->get_meetings()[m_id];
-    const auto& c = instance_->get_classrooms()[r_idx];
-    double cost = 0.0;
+// Aumento do custo ao alocar a aula na sala, dadas as aulas já alocadas. Os pares com aulas na
+// sala virtual ficam de fora, pois custariam o mesmo em qualquer sala. Quando o par tem alunos e
+// professor em comum, só a troca dos alunos é considerada aqui.
+double PASDecoder::marginal_cost(const Solution& solution, int meeting, int room) const {
+    const auto& rooms = instance_->get_classrooms();
+    double cost = evaluator_->seat_cost(meeting, room);
 
-    // 1. Heurística de Melhor Encaixe de Capacidade (Best-Fit):
-    if (m.demand > c.capacity) {
-        // Se a sala for menor que a turma, gera custo proporcional ao excesso de alunos
-        cost += (m.demand - c.capacity) * 20.0;
-    } else {
-        // Ociosidade proporcional por espaço vazio até completar 60% da capacidade
-        double target_min_occupancy = 0.60 * c.capacity;
-        if (m.demand > 0 && m.demand < target_min_occupancy) {
-            cost += (target_min_occupancy - m.demand) * 1.0;
-        }
-        // Desempate fino: prefere a menor sala viável que comporte a turma sem desperdiçar espaço
-        cost += (c.capacity - m.demand) * 0.001;
-    }
+    // Entre salas de mesmo custo, prefere a que deixa menos lugares livres.
+    const int free_seats = rooms[room].capacity - instance_->get_meetings()[meeting].demand;
+    if (free_seats >= 0) cost += free_seats * 0.001;
 
-    // 2. Continuidade e Locação (Bônus de proximidade e penalidade balanceada de deslocamento):
-    for (const auto& t : instance_->get_consecutive_transitions()) {
-        int other_m = -1;
-        if (t.meeting_a == m_id) other_m = t.meeting_b;
-        else if (t.meeting_b == m_id) other_m = t.meeting_a;
+    for (const auto& pair : instance_->get_consecutive_pairs()) {
+        int neighbor;
+        if (pair.meeting_a == meeting) neighbor = pair.meeting_b;
+        else if (pair.meeting_b == meeting) neighbor = pair.meeting_a;
+        else continue;
 
-        if (other_m != -1) {
-            int other_r = solution.get_room(other_m);
-            if (other_r != VIRTUAL_ROOM_INDEX) {
-                if (other_r == r_idx) {
-                    cost -= 60.0; // Bônus de mesma sala mantida!
-                } else {
-                    const auto& other_c = instance_->get_classrooms()[other_r];
-                    if (other_c.building_id == c.building_id) {
-                        cost -= 25.0; // Bônus de continuidade no mesmo prédio!
-                    } else {
-                        cost += (t.is_student ? 50.0 : 20.0); // Penalidade por troca de campus ICEB <-> PSA
-                    }
-                }
-            }
+        const int neighbor_room = solution.get_room(neighbor);
+        if (neighbor_room == VIRTUAL_ROOM_INDEX || neighbor_room == room) continue;
+
+        if (rooms[neighbor_room].building_id == rooms[room].building_id) {
+            cost += weight::ROOM_CHANGE;
+        } else {
+            cost += weight::ROOM_CHANGE + weight::BUILDING_CHANGE +
+                    (pair.is_student ? weight::STUDENT_MOVE : weight::PROFESSOR_MOVE);
         }
     }
 
-    // 3. Respeito às preferências do professor ou turma:
-    for (const auto& p : meeting_preferences_[m_id]) {
-        if (p.building.has_value() && p.building.value() != c.building_id) cost += 10.0;
-        if (p.floor.has_value() && p.floor.value() != c.floor) cost += 10.0;
-        if (p.projector.has_value() && p.projector.value() && !c.projector) cost += 10.0;
-        if (p.board.has_value()) {
-            char pb = p.board.value();
-            if (pb == 'W') pb = 'B';
-            if (pb != c.board) cost += 10.0;
-        }
-    }
-
+    cost += evaluator_->count_unmet_preferences(meeting, room) * weight::PREFERENCE;
     return cost;
 }
 
-// DECODIFICAÇÃO DO BRKGA:
-// Transforma o vetor de chaves aleatórias [0, 1)^M em uma solução física completa do PAS.
-// Complexidade: O(M * log M + M * C), executando em menos de 1 milissegundo.
-double PASDecoder::decode(const Chromosome& chromosome, Solution& solution) const {
-    // 1. Zera a solução: todas as aulas começam desalocadas
-    solution.reset();
-    int num_m = instance_->num_meetings();
-
-    // 2. ORDENAÇÃO POR CHAVES:
-    // Cada encontro 'i' possui uma chave aleatória 'chromosome[i]'.
-    // Encontros com chaves maiores ganham prioridade mais alta para escolher sala primeiro.
-    std::vector<std::pair<double, int>> ranked_meetings(num_m);
-    for (int i = 0; i < num_m; ++i) {
-        ranked_meetings[i] = {chromosome[i], i};
+int PASDecoder::find_best_room(const Solution& solution, int meeting) const {
+    int best_room = VIRTUAL_ROOM_INDEX;
+    double best_cost = std::numeric_limits<double>::infinity();
+    for (int r = 0; r < instance_->num_classrooms(); ++r) {
+        if (!is_viable(solution, meeting, r)) continue;
+        const double cost = marginal_cost(solution, meeting, r);
+        if (cost < best_cost) {
+            best_cost = cost;
+            best_room = r;
+        }
     }
+    return best_room;
+}
 
-    // Ordena decrescente: chave maior vem primeiro
-    std::sort(ranked_meetings.begin(), ranked_meetings.end(),
-              [](const std::pair<double, int>& a, const std::pair<double, int>& b) {
-                  return a.first > b.first;
-              });
-
-    // 3. CONSTRUÇÃO GULOSA (BEST-FIT):
-    // Percorre as aulas na ordem de prioridade definida pelas chaves
-    int num_rooms = instance_->num_classrooms();
-
-    for (int i = 0; i < num_m; ++i) {
-        int m_id = ranked_meetings[i].second;
-
-        int best_room = VIRTUAL_ROOM_INDEX;
-        double best_marginal_cost = 1e9;
-
-        // Varre todas as salas físicas do ICEB buscando a melhor opção
-        for (int r = 0; r < num_rooms; ++r) {
-            // Verifica se a sala está livre naquele horário e não viola regras duras
-            if (solution.is_room_available(m_id, r) && !evaluator_->violates_hard_restrictions(m_id, r)) {
-                double marginal = evaluate_marginal_cost(m_id, r, solution);
-                // Guarda a sala que apresentar o menor custo marginal (melhor encaixe)
-                if (marginal < best_marginal_cost) {
-                    best_marginal_cost = marginal;
-                    best_room = r;
-                }
+Solution PASDecoder::first_fit() const {
+    Solution solution(*instance_);
+    for (int m = 0; m < instance_->num_meetings(); ++m) {
+        for (int r = 0; r < instance_->num_classrooms(); ++r) {
+            if (is_viable(solution, m, r)) {
+                solution.assign(m, r);
+                break;
             }
         }
-
-        // Aloca na melhor sala física encontrada;
-        // Se nenhuma sala física estava livre/compatível, best_room permanece VIRTUAL_ROOM_INDEX (-1)
-        solution.assign(m_id, best_room);
     }
+    return solution;
+}
 
-    // 4. Retorna a nota de qualidade (fitness) calculada pelo Avaliador
+Solution PASDecoder::best_fit() const {
+    Solution solution(*instance_);
+    for (int m = 0; m < instance_->num_meetings(); ++m) {
+        solution.assign(m, find_best_room(solution, m));
+    }
+    return solution;
+}
+
+Solution PASDecoder::build_solution(const Chromosome& chromosome) const {
+    std::vector<std::pair<double, int>> order(chromosome.size());
+    for (size_t i = 0; i < chromosome.size(); ++i) order[i] = {chromosome[i], static_cast<int>(i)};
+    std::sort(order.begin(), order.end(),
+              [](const auto& a, const auto& b) { return a.first > b.first; });
+
+    Solution solution(*instance_);
+    for (const auto& [key, meeting] : order) {
+        solution.assign(meeting, find_best_room(solution, meeting));
+    }
+    return solution;
+}
+
+double PASDecoder::decode(const Chromosome& chromosome) const {
+    return evaluator_->compute_cost(build_solution(chromosome));
+}
+
+double PASDecoder::decode_with_gene_cost(const Chromosome& chromosome,
+                                         std::vector<float>& gene_cost) const {
+    const Solution solution = build_solution(chromosome);
+    evaluator_->compute_gene_cost(solution, gene_cost);
     return evaluator_->compute_cost(solution);
 }
 
-// Sobrecarga rápida: cria uma solução temporária interna e retorna apenas o fitness
-double PASDecoder::decode(const Chromosome& chromosome) const {
-    Solution temp_sol(*instance_);
-    return decode(chromosome, temp_sol);
+double PASDecoder::decode_with_gene_score(const Chromosome& chromosome,
+                                          std::vector<float>& gene_score) const {
+    const Solution solution = build_solution(chromosome);
+    evaluator_->compute_gene_score(solution, gene_score);
+    return evaluator_->compute_cost(solution);
 }
 
-
-
-
-double PASDecoder::decode(const Chromosome& chromosome, Solution& solution, std::vector<float>& gene_quality) const {
-    double cost = decode(chromosome, solution);
-    evaluator_->compute_gene_quality(solution, gene_quality);
-    return cost;
-}
-
-double PASDecoder::decode(const Chromosome& chromosome, std::vector<float>& gene_quality) const {
-    Solution temp_sol(*instance_);
-    double cost = decode(chromosome, temp_sol);
-    evaluator_->compute_gene_quality(temp_sol, gene_quality);
-    return cost;
-}
-
-double PASDecoder::decode_gene_cost(const Chromosome& chromosome, std::vector<float>& gene_cost) const {
-    Solution temp_sol(*instance_);
-    double cost = decode(chromosome, temp_sol);
-    evaluator_->compute_gene_cost(temp_sol, gene_cost);
-    return cost;
-}
-
-// Construtor guloso puro Best-Fit: percorre as aulas na ordem original (0 a M-1)
-// e aloca cada uma na melhor sala física disponível minimizando o custo marginal.
-Solution PASDecoder::generate_best_fit_baseline() const {
-    Solution sol(*instance_);
-    int num_m = instance_->num_meetings();
-    int num_rooms = instance_->num_classrooms();
-
-    for (int m_id = 0; m_id < num_m; ++m_id) {
-        int best_room = VIRTUAL_ROOM_INDEX;
-        double best_marginal_cost = 1e9;
-
-        for (int r = 0; r < num_rooms; ++r) {
-            if (sol.is_room_available(m_id, r) && !evaluator_->violates_hard_restrictions(m_id, r)) {
-                double marginal = evaluate_marginal_cost(m_id, r, sol);
-                if (marginal < best_marginal_cost) {
-                    best_marginal_cost = marginal;
-                    best_room = r;
-                }
-            }
-        }
-        sol.assign(m_id, best_room);
-    }
-    return sol;
-}
-
-} // namespace pas
+}  // namespace pas

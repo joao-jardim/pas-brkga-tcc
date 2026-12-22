@@ -1,38 +1,32 @@
 #!/bin/bash
-###############################################################################
-# target-runner do irace para o PAS-BRKGA
-#
-# Chamado pelo irace como:
-#   target-runner <config_id> <instance_id> <seed> <instance_path> [parâmetros...]
-#
-# O algoritmo (std ou smart) vem da variável PAS_ALGO, definida pelos
-# wrappers target-runner-std e target-runner-smart.
-# Imprime na saída padrão apenas o custo final (quanto menor, melhor).
-###############################################################################
-set -e
+# Executa uma configuração e imprime o custo final. O irace chama este script com:
+#   target-runner <configuração> <id da instância> <semente> <instância> [parâmetros...]
+# A variante calibrada vem da variável PAS_VARIANTE, definida por run_irace.sh.
+set -euo pipefail
 
-CONFIG_ID="$1"
-INSTANCE_ID="$2"
 SEED="$3"
 INSTANCE="$4"
 shift 4
 
-ALGO="${PAS_ALGO:-smart}"
-GENERATIONS=100   # Limite fixo de gerações para todas as configurações
+case "${PAS_VARIANTE:?defina PAS_VARIANTE (std, smart, blocks ou compare)}" in
+  std)     VARIANT=(--algo std) ;;
+  smart)   VARIANT=(--algo smart --no-compare-parents) ;;
+  compare) VARIANT=(--algo smart --compare-parents) ;;
+  blocks)  VARIANT=(--algo smart --no-compare-parents) ;;
+  *)       echo "Variante desconhecida: $PAS_VARIANTE" >&2; exit 1 ;;
+esac
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SOLVER="$SCRIPT_DIR/../bin/pas_solver"
+# Com rho_min = rho_max, a chance de herdar do elite não depende da nota do bloco.
+PARAMS=()
+while [ $# -gt 0 ]; do
+  if [ "$1" = "--rho-fixed" ]; then
+    PARAMS+=(--rho-min "$2" --rho-max "$2")
+    shift
+  else
+    PARAMS+=("$1")
+  fi
+  shift
+done
 
-if [ ! -x "$SOLVER" ]; then
-  echo "Erro: executável não encontrado em $SOLVER (rode make)" >&2
-  exit 1
-fi
-
-COST=$("$SOLVER" "$INSTANCE" --irace --algo "$ALGO" --gen "$GENERATIONS" --seed "$SEED" "$@" | tail -n 1)
-
-if ! [[ "$COST" =~ ^-?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$ ]]; then
-  echo "Erro: saída inválida do solver para config $CONFIG_ID, instância $INSTANCE_ID: '$COST'" >&2
-  exit 1
-fi
-
-echo "$COST"
+SOLVER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../bin/pas_solver"
+exec "$SOLVER" "$INSTANCE" --irace --gen 100 --seed "$SEED" "${VARIANT[@]}" ${PARAMS[@]+"${PARAMS[@]}"}

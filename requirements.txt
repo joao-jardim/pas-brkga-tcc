@@ -1,0 +1,2 @@
+scipy   # testes de Wilcoxon (scripts/experimentos.py e irace/comparar_configuracoes.py)
+pypdf   # leitura dos PDFs da alocação manual (scripts/alocacao_manual.py)

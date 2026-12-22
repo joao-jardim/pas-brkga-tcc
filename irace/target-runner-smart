@@ -1,4 +1,0 @@
-#!/bin/bash
-# Wrapper: calibra o BRKGA INTELIGENTE
-export PAS_ALGO=smart
-exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/target-runner" "$@" --no-compare-parents

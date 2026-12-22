@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade de horários do ICEB</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 1.5rem; color: #222; }
+  h1 { font-size: 1.3rem; }
+  form { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+  select { font: inherit; padding: 0.2rem; }
+  .tabela { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.8rem; }
+  th, td { border: 1px solid #bbb; padding: 0.3rem; vertical-align: top; }
+  th { background: #eee; white-space: nowrap; }
+  .aula { padding: 0.25rem; margin-bottom: 0.25rem; border-left: 4px solid; }
+  .iceb { background: #e3eefa; border-color: #2b6cb0; }
+  .psa { background: #e4f4e8; border-color: #2f855a; }
+  .sem-sala { background: #fbe4e4; border-color: #c53030; }
+</style>
+</head>
+<body>
+<h1>Grade de horários do ICEB</h1>
+<form>
+  <label>Ver por
+    <select id="modo">
+      <option value="curso">curso e período</option>
+      <option value="sala">sala</option>
+    </select>
+  </label>
+  <label id="campo-curso">Curso <select id="curso"></select></label>
+  <label id="campo-periodo">Período <select id="periodo"></select></label>
+  <label id="campo-sala">Sala <select id="sala"></select></label>
+</form>
+<div class="tabela"><table id="grade"></table></div>
+<script>
+const dados = /*DADOS*/;
+const campo = id => document.getElementById(id);
+
+function preencher(select, opcoes) {
+  select.replaceChildren(...opcoes.map(([valor, texto]) => new Option(texto, valor)));
+}
+
+function elemento(tag, texto = "", classe = "") {
+  const e = document.createElement(tag);
+  e.textContent = texto;
+  e.className = classe;
+  return e;
+}
+
+function periodosDoCurso(curso) {
+  const periodos = new Set();
+  for (const aula of dados.aulas) {
+    for (const item of aula.cursos) {
+      const [codigo, periodo] = item.split("-");
+      if (codigo === curso) periodos.add(Number(periodo));
+    }
+  }
+  return [...periodos].sort((a, b) => (a || 99) - (b || 99))
+    .map(p => [p, p === 0 ? "Optativas" : `${p}º`]);
+}
+
+function criarAula(aula) {
+  const semSala = aula.sala === "Sem sala";
+  const div = elemento("div", "", "aula " + (semSala ? "sem-sala" : aula.sala.startsWith("ICEB") ? "iceb" : "psa"));
+  const lugares = semSala ? "" : ` de ${aula.capacidade} lugares`;
+  div.append(elemento("strong", aula.sala), elemento("div", aula.nome),
+             elemento("div", `${aula.codigo}, turma ${aula.turma}`),
+             elemento("div", `${aula.demanda} alunos${lugares}`));
+  return div;
+}
+
+function mostrar() {
+  const porCurso = campo("modo").value === "curso";
+  campo("campo-curso").hidden = campo("campo-periodo").hidden = !porCurso;
+  campo("campo-sala").hidden = porCurso;
+
+  const grupo = `${campo("curso").value}-${campo("periodo").value}`;
+  const aulas = dados.aulas.filter(a => porCurso ? a.cursos.includes(grupo) : a.sala === campo("sala").value);
+
+  const cabecalho = elemento("tr");
+  cabecalho.append(elemento("th", "Horário"), ...Object.values(dados.dias).map(d => elemento("th", d)));
+  const linhas = Object.entries(dados.horarios).map(([horario, rotulo]) => {
+    const tr = elemento("tr");
+    tr.append(elemento("th", rotulo));
+    for (const dia of Object.keys(dados.dias)) {
+      const td = elemento("td");
+      td.append(...aulas.filter(a => a.dia === Number(dia) && a.horario === Number(horario)).map(criarAula));
+      tr.append(td);
+    }
+    return tr;
+  });
+  campo("grade").replaceChildren(cabecalho, ...linhas);
+}
+
+function trocarCurso() {
+  preencher(campo("periodo"), periodosDoCurso(campo("curso").value));
+  mostrar();
+}
+
+preencher(campo("curso"), Object.entries(dados.cursos).filter(([codigo]) => periodosDoCurso(codigo).length));
+preencher(campo("sala"), [...new Set(dados.aulas.map(a => a.sala))].sort().map(s => [s, s]));
+campo("curso").addEventListener("change", trocarCurso);
+for (const id of ["modo", "periodo", "sala"]) campo(id).addEventListener("change", mostrar);
+trocarCurso();
+</script>
+</body>
+</html>

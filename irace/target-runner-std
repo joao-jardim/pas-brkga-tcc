@@ -1,4 +1,0 @@
-#!/bin/bash
-# Wrapper: calibra o BRKGA PADRÃO
-export PAS_ALGO=std
-exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/target-runner" "$@"

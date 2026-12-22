@@ -1,5 +1,4 @@
-# Parâmetros do BRKGA com BLOCOS INDIVISÍVEIS e chance FIXA de herdar do elite
-# (crossover inteligente sem a probabilidade adaptativa pela nota)
+# BRKGA com blocos e chance fixa de herdar do pai elite
 # nome          flag               tipo  faixa
 pop             "--pop "           i     (50, 200)
 elite           "--elite "         r     (0.10, 0.30)

@@ -1,0 +1,15 @@
+# Configuração comum a todas as variantes. O arquivo de parâmetros e a pasta de execução são
+# definidos por run_irace.sh.
+targetRunner       = "./target-runner"
+logFile            = "./irace.Rdata"
+
+# As instâncias sintéticas 8, 9 e 10 são usadas na calibração; as de 1 a 7, só nos testes.
+trainInstancesDir  = "../Instancias"
+trainInstancesFile = "./instances-train.txt"
+
+maxExperiments     = 1000
+parallel           = 6
+
+# Os custos das instâncias têm escalas muito diferentes, então as configurações são comparadas
+# pela classificação (teste de Friedman).
+testType           = "F-test"

@@ -1,4 +1,4 @@
-# Parâmetros do BRKGA PADRÃO (crossover uniforme com rho_e fixo)
+# BRKGA padrão
 # nome        flag              tipo  faixa
 pop           "--pop "          i     (50, 200)
 elite         "--elite "        r     (0.10, 0.30)

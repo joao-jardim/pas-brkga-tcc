@@ -1,153 +1,198 @@
-# PAS-BRKGA: Problema de Alocação de Salas (ICEB/UFOP)
+# PAS-BRKGA: alocação de salas do ICEB/UFOP
 
-Implementação em C++17 de um Algoritmo Genético de Chaves Aleatórias Enviesadas (BRKGA) para o
-Problema de Alocação de Salas (PAS) do Instituto de Ciências Exatas e Biológicas da UFOP.
+Implementação em C++17 do método apresentado na monografia *Um BRKGA com cruzamento orientado pelo
+custo para a alocação de salas do ICEB/UFOP*, de João Victor Ramalho de Sousa Pereira Jardim,
+orientada por Pablo Munhoz (UFOP, 2026).
 
-O dia e o horário de cada aula são dados pela instância. O algoritmo decide **em qual sala** cada aula
-acontece, minimizando uma função de custo (aulas sem sala, alunos acima da capacidade, cadeiras
-ociosas, preferências não atendidas e trocas de prédio entre aulas seguidas).
+O dia e o horário de cada aula já vêm definidos na instância. O método escolhe a sala de cada aula
+de forma a minimizar a soma das penalidades abaixo.
 
-## Visão geral do método
+| Situação | Penalidade |
+|---|---|
+| Aula sem sala (alocada na sala virtual) | 25.000 |
+| Aluno acima da capacidade da sala | 20 por aluno |
+| Lugar que falta para a sala atingir 60% de ocupação | 1 por lugar |
+| Preferência não atendida | 10 por atributo |
+| Aulas consecutivas em salas diferentes do mesmo prédio | 35 |
+| Aulas consecutivas em prédios diferentes | 35 + 25, mais 50 se têm alunos em comum e 20 se têm professor em comum |
+| Aulas consecutivas com ao menos uma delas sem sala | 35 + 25 |
 
-- **Cromossomo:** um vetor de chaves aleatórias em [0, 1), uma por aula (prioridade da aula).
-- **Decodificador:** ordena as aulas pela chave (maior primeiro) e aloca cada uma, de forma gulosa,
-  na sala livre de menor custo marginal (best-fit). Se nenhuma sala servir, a aula vai para a sala
-  virtual (não alocada).
-- **Duas variantes do BRKGA:**
-  - **Padrão:** crossover uniforme, gene a gene, com chance fixa `rho_e` de herdar do pai elite.
-  - **Inteligente por comparação de pais (padrão do programa):** aulas consecutivas da mesma turma
-    formam blocos indivisíveis (até `max_block` aulas). Para cada bloco, o custo real do bloco
-    (a fatia do fitness que cabe àquelas aulas) é comparado nos dois pais:
-    - bloco melhor no elite: herda do elite com chance `rho_max`;
-    - empate: herda do elite com chance `rho_e`;
-    - bloco pior no elite: herda do elite com chance `rho_min`.
-- **Custo por gene** (`Evaluator::compute_gene_cost`): cada aula recebe as próprias penalidades e
-  metade do bônus ou penalidade de cada transição consecutiva de que participa. A soma é exatamente
-  o fitness.
-- **Busca local de pós-otimização** (`src/localsearch/`): depois que o BRKGA inteligente termina,
-  a melhor solução passa por uma busca de primeira melhora com dois movimentos, mover uma aula
-  para uma sala livre no mesmo horário e trocar as salas de duas aulas do mesmo horário. O custo
-  de cada movimento é calculado de forma incremental. Resultados em `busca_local/RESUMO.md`.
-- **Variantes antigas, mantidas para reprodutibilidade** (`--no-compare-parents`): o crossover
-  inteligente guiado por uma nota heurística de 0 a 1 por gene, com mutação guiada opcional
-  (`--guided-mut`). Nos testes, nenhuma delas superou o BRKGA padrão calibrado.
+Os pesos estão em [evaluator.hpp](include/problem/evaluator.hpp).
 
-## Estrutura do projeto
+## Início rápido
 
-```
-codigo/
-├── include/
-│   ├── brkga/        brkga.hpp (motor do BRKGA e crossovers), population.hpp
-│   ├── problem/      instance.hpp, solution.hpp, evaluator.hpp (função de custo e custo por gene)
-│   ├── decoder/      pas_decoder.hpp (cromossomo -> solução)
-│   ├── utils/        random.hpp, timer.hpp
-│   └── nlohmann/     biblioteca JSON (header-only)
-├── src/              main.cpp (linha de comando) e implementações .cpp
-├── Instancias/       instâncias JSON (seeds 1 a 10, instance.json) e curriculum.json
-├── irace/            calibração com o irace e teste final (ver abaixo)
-├── export_matriz.py  gera grade_matriz.csv e grade_horarios.html a partir de grade_horarios.csv
-├── run_experiments.py + gerar_dashboard.py   bateria com todas as instâncias -> dashboard HTML
-├── resultados_finais.md   tabelas finais do TCC (geradas por irace/tabelas_finais.R)
-└── antigos/          resultados de versões anteriores, mantidos para registro
-```
-
-## Como compilar
+É preciso um compilador com C++17 e o `make`. Os scripts usam Python 3.9 ou mais recente.
 
 ```bash
 make
-```
-
-Gera `bin/pas_solver` (requer `clang++` com C++17).
-
-## Como executar
-
-```bash
-./bin/pas_solver                                   # instância padrão (seed 9), semente 42
 ./bin/pas_solver Instancias/input-seed-4-size-1000.json --seed 7
-make run                                           # roda e já gera a grade em HTML
+python3 scripts/grade.py html saida/grade_horarios.csv
 ```
 
-No modo normal, o programa roda first-fit, best-fit, BRKGA padrão e BRKGA inteligente, aplica a
-busca local à melhor solução do inteligente, imprime a tabela comparativa (com a coluna
-"BRKGA Intel. + busca local") e grava essa grade final em `grade_horarios.csv`. Para gerar a visualização:
+O programa roda todos os métodos, mostra a comparação e grava a grade final em
+`saida/grade_horarios.csv`. O último comando gera uma página para consultar essa grade no navegador.
+`make run` faz tudo isso com a instância padrão (`input-seed-9`).
 
-```bash
-python3 export_matriz.py      # -> grade_matriz.csv e grade_horarios.html
-```
+Em um Apple M2, com quatro execuções em paralelo, cada BRKGA leva cerca de 25 segundos nas instâncias
+sintéticas e dois minutos em `instance.json` e `instance-2026-2.json`.
 
-### Opções de linha de comando
+## Método
 
-| Opção | Efeito |
+1. **Cromossomo.** Cada aula tem uma chave aleatória em [0, 1), que define a sua prioridade.
+2. **Decodificador.** As aulas são alocadas da maior chave para a menor, cada uma na sala livre de menor
+   custo marginal. Sem sala viável, a aula vai para a sala virtual.
+3. **Cruzamento.**
+   - No **BRKGA padrão**, cada gene vem do pai elite com probabilidade `rho_e`.
+   - No **BRKGA inteligente**, aulas consecutivas com alunos em comum formam blocos herdados inteiros. O
+     custo de cada bloco é comparado nos dois pais, e a probabilidade de herdar do elite é `rho_max` se o
+     bloco dele for melhor, `rho_e` se for igual e `rho_min` se for pior.
+4. **Busca local.** A melhor solução do BRKGA inteligente é refinada movendo aulas para salas livres e
+   trocando as salas de duas aulas de mesmo horário.
+
+O first-fit e o best-fit, que percorrem as aulas na ordem da instância, servem de referência. O código
+mantém ainda a primeira versão do cruzamento inteligente (`--no-compare-parents`), guiada por uma nota
+heurística de cada gene no pai elite, que aparece na calibração.
+
+## Organização
+
+| Pasta | Conteúdo |
 |---|---|
-| `--seed N` | Semente do gerador aleatório (padrão 42) |
-| `--gen N` | Limite de gerações (padrão 100) |
-| `--pop N`, `--elite X`, `--mutant X`, `--stagnation N` | Sobrescrevem população, fração elite, fração de mutantes e gerações sem melhora (nos dois BRKGAs) |
-| `--rho-e X` | Chance de herdar do elite no BRKGA padrão e no empate do modo por comparação |
-| `--rho-min X`, `--rho-max X` | Chances do crossover inteligente (ver visão geral) |
-| `--max-block N` | Tamanho máximo dos blocos indivisíveis |
-| `--compare-parents` / `--no-compare-parents` | Liga (padrão) ou desliga o crossover por comparação de pais |
-| `--guided-mut` / `--no-guided-mut`, `--gm-rate X`, `--gm-threshold X` | Mutação guiada (só no modo pela nota) |
-| `--busca-local` / `--sem-busca-local` | Liga (padrão) ou desliga a busca local de pós-otimização no BRKGA inteligente. No modo `--irace` ela fica desligada, a menos que `--busca-local` seja passado |
-| `--quiet` | Menos saída na tela |
-| `--json-out arquivo` | Grava métricas da execução em JSON |
-| `--irace --algo std\|smart` | Roda um só algoritmo, sem gravar arquivos, e imprime apenas o custo final |
+| `include/`, `src/` | código em C++, dividido nos módulos abaixo |
+| `Instancias/` | instâncias e `curriculum.json`, com as disciplinas de cada curso e período |
+| `scripts/` | experimentos, montagem da instância de 2026/2 e visualização da grade |
+| `irace/` | calibração dos parâmetros |
+| `resultados/` | resultados apresentados na monografia |
 
-### Parâmetros padrão (calibrados pelo irace)
+| Módulo | Responsabilidade |
+|---|---|
+| `problem` | leitura da instância, solução, função de custo e limite inferior |
+| `decoder` | first-fit, best-fit e decodificador |
+| `brkga` | população, cruzamentos e formação dos blocos, sem conhecer o problema |
+| `localsearch` | busca local |
+| `app` | opções da linha de comando e relatórios |
+| `utils` | gerador aleatório e cronômetro |
 
-| | BRKGA padrão | BRKGA inteligente por comparação |
-|---|---|---|
-| População | 194 | 198 |
-| Fração elite | 0,1573 | 0,2096 |
-| Fração de mutantes | 0,0601 | 0,0808 |
-| Gerações sem melhora | 36 | 15 |
-| Herança do elite | `rho_e` 0,6703 | melhor 0,7306 / empate 0,6028 / pior 0,518 |
-| Bloco máximo | — | 4 |
-| Limite de gerações | 100 | 100 |
+`include/nlohmann/json.hpp` é a biblioteca [JSON for Modern C++](https://github.com/nlohmann/json).
 
-## Calibração e teste (pasta `irace/`)
+### Instâncias
 
-Requer R e o pacote irace (`install.packages("irace")`).
+| Arquivo | Descrição |
+|---|---|
+| `instance-2026-2.json` | instância real, montada a partir da alocação manual do ICEB de 2026/2 |
+| `instance.json` | instância do ICEB de 2020/1, em que ao menos 41 aulas ficam sem sala |
+| `input-seed-1` a `7-size-1000.json` | sintéticas usadas nos testes |
+| `input-seed-8` a `10-size-1000.json` | sintéticas usadas só na calibração |
+| `input-seed-1-size-2.json` | duas aulas, para testes rápidos |
 
-- **Treino:** instâncias seed 8, 9 e 10. **Teste:** seeds 1 a 7, nunca vistas pelo irace.
-- Orçamento de 1000 execuções por variante, teste de Friedman, 6 execuções em paralelo, 100 gerações.
+O `curriculum.json` precisa estar na mesma pasta da instância. É por ele que o programa sabe quais
+turmas têm alunos em comum.
 
-| Variante | Arquivos | Comando |
-|---|---|---|
-| BRKGA padrão | `parameters-std.txt`, `scenario-std.txt` | `bash irace/run_irace.sh std` |
-| Inteligente pela nota | `parameters-smart.txt`, `scenario-smart.txt` | `bash irace/run_irace.sh smart` |
-| Só blocos (chance fixa) | `parameters-blocks.txt`, `scenario-blocks.txt` | `bash irace/run_irace.sh blocks` |
-| Inteligente por comparação | `parameters-compare.txt`, `scenario-compare.txt` | `bash irace/run_irace.sh compare` |
+## Uso
 
-Os registros de cada calibração ficam em `irace/exec-<variante>/irace.log`. Cada calibração leva
-de 1 a 7 horas.
-
-Teste final e tabelas:
+`./bin/pas_solver --help` lista todas as opções. Além do modo normal, há três outros:
 
 ```bash
-python3 irace/test_configs.py --runs 10        # roda todas as configurações -> irace/test_results.csv
-Rscript irace/analyze_test.R                   # resumo e testes de Wilcoxon no terminal
-Rscript irace/tabelas_finais.R                 # tabelas em Markdown -> resultados_finais.md
+./bin/pas_solver Instancias/instance.json --resumo
 ```
 
-`test_configs.py --only <config>` roda só uma configuração e mantém as demais já salvas no CSV.
+```bash
+./bin/pas_solver Instancias/instance-2026-2.json --avaliar resultados/alocacao_manual/alocacao_manual_2026_2.csv
+```
 
-## Resultados principais
+```bash
+./bin/pas_solver Instancias/input-seed-4-size-1000.json --irace --algo smart
+```
 
-Instâncias de teste (seeds 1 a 7), 10 sementes cada, comparação pareada com o BRKGA padrão calibrado
-(detalhes em `resultados_finais.md`):
+- `--resumo` descreve a instância e calcula o mínimo de aulas sem sala e o limite inferior do custo, os
+  números das tabelas de características e de limites do Capítulo 5 da monografia.
+- `--avaliar` calcula o custo de uma alocação pronta.
+- `--irace` roda um único BRKGA e imprime só o custo.
 
-| Configuração | Diferença média de custo | Vitórias | p (Wilcoxon) |
+Os parâmetros padrão são os calibrados pelo irace:
+
+| Parâmetro | Opção | BRKGA padrão | BRKGA inteligente |
 |---|---|---|---|
-| BRKGA padrão (parâmetros originais) | +2,75% | 0/70 | 3,6 × 10⁻¹³ |
-| Inteligente pela nota (irace) | −0,33% | 35/70 | 0,69 |
-| Só blocos (irace) | −0,36% | 43/70 | 0,16 |
-| **Inteligente por comparação de pais (irace)** | **−2,67%** | **70/70** | **3,6 × 10⁻¹³** |
+| População | `--pop` | 194 | 198 |
+| Fração de elite | `--elite` | 0,1573 | 0,2096 |
+| Fração de mutantes | `--mutant` | 0,0601 | 0,0808 |
+| Gerações sem melhora até parar | `--stagnation` | 36 | 15 |
+| `rho_e` | `--rho-e` | 0,6703 | 0,6028 |
+| `rho_min` | `--rho-min` | | 0,518 |
+| `rho_max` | `--rho-max` | | 0,7306 |
+| Tamanho máximo do bloco | `--max-block` | | 4 |
+| Limite de gerações | `--gen` | 100 | 100 |
 
-O ganho do crossover por comparação de pais é maior nas instâncias com folga de salas (cerca de
-−7,5% nas seeds 4 e 6), onde o custo vem de cadeiras ociosas e trocas de prédio.
+## Reprodução dos resultados
 
-## Reprodutibilidade
+```bash
+pip install -r requirements.txt
+```
 
-Todas as execuções usam sementes fixas: o mesmo comando gera sempre o mesmo resultado. As
-configurações antigas continuam disponíveis com `--no-compare-parents` (já incluído em
-`irace/test_configs.py` e nos wrappers `target-runner-smart` e `target-runner-blocks`).
+Os experimentos usam 9 instâncias e as sementes 1001 a 1010.
+
+| Comando | Resultado |
+|---|---|
+| `python3 scripts/experimentos.py tabelas` | médias por instância e testes de Wilcoxon |
+| `python3 scripts/experimentos.py convergencia saida/convergencia` | dados dos gráficos de convergência |
+| `python3 scripts/experimentos.py conferir` | repete as 90 execuções e compara com os resultados salvos |
+| `python3 scripts/experimentos.py --resultados PASTA rodar` | executa tudo e grava em outra pasta |
+
+Para conferir só uma parte:
+
+```bash
+python3 scripts/experimentos.py conferir --instancias input-seed-4-size-1000 --sementes 1001 1002
+```
+
+Em `resultados/`:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `execucoes.csv` | métricas de cada método em cada execução |
+| `historico.csv` | melhor custo, pior custo da elite e custo médio por geração |
+| `calibracao.md` | comparação das configurações calibradas |
+| `alocacao_manual/` | alocação manual de 2026/2, sua avaliação e a grade do método no Apêndice B |
+
+A mesma semente gera sempre o mesmo resultado no mesmo ambiente. Os resultados salvos foram obtidos com o
+Apple Clang 17 em um Apple M2. Outro compilador ou processador pode levar a soluções diferentes,
+porque a ordenação de empates e o arredondamento das somas variam. Os tempos dependem da máquina e foram
+medidos com quatro execuções em paralelo.
+
+### Alocação manual de 2026/2
+
+A instância real foi montada a partir dos PDFs da alocação manual e dos CSVs de oferta de disciplinas,
+que não estão no repositório. Com eles em `PASTA`:
+
+```bash
+python3 scripts/alocacao_manual.py ler-pdfs PASTA/alocacoes saida/celulas.csv
+```
+
+```bash
+python3 scripts/alocacao_manual.py montar PASTA saida/celulas.csv Instancias/instance.json saida
+```
+
+As regras usadas estão descritas no início do script, e os casos estimados, em
+`resultados/alocacao_manual/relatorio_montagem.txt`. As tabelas do Apêndice B são geradas por:
+
+```bash
+python3 scripts/grade.py latex resultados/alocacao_manual/grade_metodo_semente1006_2026_2.csv Instancias/instance-2026-2.json
+```
+
+### Calibração
+
+Requer R com o pacote irace. Cada variante teve 1000 execuções nas instâncias sintéticas 8, 9 e 10, e os
+registros estão em `irace/exec-<variante>/`.
+
+| Comando | Resultado |
+|---|---|
+| `irace/run_irace.sh --check std` | testa a configuração sem calibrar |
+| `irace/run_irace.sh std` | calibra uma variante, se não houver calibração salva dela |
+| `python3 irace/comparar_configuracoes.py conferir` | repete os testes das configurações e compara com `test_results.csv` |
+| `python3 irace/comparar_configuracoes.py tabelas` | gera `resultados/calibracao.md` |
+
+As variantes são `std` (BRKGA padrão), `smart` (nota heurística), `blocks` (blocos com probabilidade fixa)
+e `compare` (comparação de pais).
+
+A calibração foi feita com uma versão anterior da função de custo, em que manter a sala ou o prédio entre
+aulas consecutivas dava um bônus. A versão atual equivale à anterior somada a 60 por par de aulas
+consecutivas, portanto ordena as soluções da mesma forma. Os testes das configurações calibradas foram
+refeitos com a versão atual.

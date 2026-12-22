@@ -1,4 +1,0 @@
-#!/bin/bash
-# Wrapper: calibra o BRKGA inteligente por comparação de pais (custo real do bloco).
-export PAS_ALGO=smart
-exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/target-runner" "$@" --compare-parents --no-guided-mut

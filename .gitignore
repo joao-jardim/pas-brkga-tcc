@@ -1,9 +1,8 @@
-# Arquivos gerados pela compilação
+# Gerados pela compilação e pela execução
 build/
 bin/
+saida/
+__pycache__/
 
-# Sistema
 .DS_Store
-
-# Configurações locais do Claude Code
 .claude/settings.local.json

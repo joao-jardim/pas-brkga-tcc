@@ -1,4 +1,4 @@
-# Parâmetros do BRKGA INTELIGENTE (crossover adaptativo por blocos + mutação guiada opcional)
+# BRKGA inteligente pela nota heurística
 # nome          flag               tipo  faixa                                  condição
 pop             "--pop "           i     (50, 200)
 elite           "--elite "         r     (0.10, 0.30)

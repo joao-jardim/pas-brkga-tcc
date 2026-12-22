@@ -1,10 +1,10 @@
-# Parâmetros do BRKGA INTELIGENTE POR COMPARAÇÃO DE PAIS (custo real do bloco no elite vs no não-elite)
+# BRKGA inteligente por comparação de pais
 # nome          flag               tipo  faixa
 pop             "--pop "           i     (50, 200)
 elite           "--elite "         r     (0.10, 0.30)
 mutant          "--mutant "        r     (0.05, 0.30)
 stagnation      "--stagnation "    i     (10, 50)
-rho_min         "--rho-min "       r     (0.10, 0.60)   # bloco PIOR no elite
+rho_min         "--rho-min "       r     (0.10, 0.60)   # bloco pior no elite
 rho_e           "--rho-e "         r     (0.50, 0.90)   # empate
-rho_max         "--rho-max "       r     (0.70, 0.99)   # bloco MELHOR no elite
+rho_max         "--rho-max "       r     (0.70, 0.99)   # bloco melhor no elite
 max_block       "--max-block "     i     (1, 5)

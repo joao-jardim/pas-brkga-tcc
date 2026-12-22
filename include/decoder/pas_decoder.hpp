@@ -1,54 +1,50 @@
 #ifndef PAS_DECODER_PAS_DECODER_HPP
 #define PAS_DECODER_PAS_DECODER_HPP
 
+#include "brkga/population.hpp"
+#include "problem/evaluator.hpp"
 #include "problem/instance.hpp"
 #include "problem/solution.hpp"
-#include "problem/evaluator.hpp"
+
 #include <vector>
-#include <utility>
 
 namespace pas {
 
-// Tipo canônico para o cromossomo no BRKGA: vetor de números reais em [0, 1)
-using Chromosome = std::vector<double>;
-
+// Constrói soluções alocando uma aula por vez. Reúne os métodos construtivos de referência e o
+// decodificador do BRKGA, que difere do best-fit apenas na ordem em que as aulas são alocadas.
 class PASDecoder {
 public:
     PASDecoder(const Instance& instance, const Evaluator& evaluator);
 
-    // Tamanho necessário do cromossomo (exatamente o número de encontros M)
     int chromosome_size() const { return instance_->num_meetings(); }
-
-    // Retorna a lista de transições consecutivas da instância (para linkage / blocos do BRKGA)
-    const std::vector<ConsecutiveTransition>& get_consecutive_transitions() const {
-        return instance_->get_consecutive_transitions();
+    const std::vector<ConsecutivePair>& get_consecutive_pairs() const {
+        return instance_->get_consecutive_pairs();
     }
 
-    // Gera a solução construtiva pura Best-Fit (ordem sequencial original, sem meta-heurística)
-    Solution generate_best_fit_baseline() const;
+    // Percorre as aulas na ordem da instância e usa a primeira sala viável de cada uma.
+    Solution first_fit() const;
 
-    // Decodifica o cromossomo construindo a solução e retornando o fitness (custo)
-    double decode(const Chromosome& chromosome, Solution& solution) const;
-    double decode(const Chromosome& chromosome, Solution& solution, std::vector<float>& gene_quality) const;
+    // Percorre as aulas na ordem da instância e usa a sala viável de menor custo marginal.
+    Solution best_fit() const;
 
-    // Versão rápida que retorna apenas o fitness (usada internamente na evolução)
+    // Aloca as aulas por ordem decrescente de chave, cada uma na sala de menor custo marginal.
+    Solution build_solution(const Chromosome& chromosome) const;
+
+    // Decodificam o cromossomo e devolvem o custo; as duas últimas também preenchem o custo ou a
+    // nota de cada gene.
     double decode(const Chromosome& chromosome) const;
-    double decode(const Chromosome& chromosome, std::vector<float>& gene_quality) const;
-
-    // Decodifica e devolve o custo de cada gene (decomposição exata do fitness)
-    double decode_gene_cost(const Chromosome& chromosome, std::vector<float>& gene_cost) const;
+    double decode_with_gene_cost(const Chromosome& chromosome, std::vector<float>& gene_cost) const;
+    double decode_with_gene_score(const Chromosome& chromosome, std::vector<float>& gene_score) const;
 
 private:
     const Instance* instance_;
     const Evaluator* evaluator_;
 
-    // Pré-computação de preferências por encontro para cálculo rápido de custo marginal
-    std::vector<std::vector<Preference>> meeting_preferences_;
-
-    // Avalia o custo marginal de alocar o encontro 'm_id' na sala física 'r_idx'
-    double evaluate_marginal_cost(int m_id, int r_idx, const Solution& solution) const;
+    bool is_viable(const Solution& solution, int meeting, int room) const;
+    int find_best_room(const Solution& solution, int meeting) const;
+    double marginal_cost(const Solution& solution, int meeting, int room) const;
 };
 
-} // namespace pas
+}  // namespace pas
 
-#endif // PAS_DECODER_PAS_DECODER_HPP
+#endif  // PAS_DECODER_PAS_DECODER_HPP
